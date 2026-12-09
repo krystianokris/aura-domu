@@ -1175,6 +1175,19 @@
     "Pranie": "Pranie",
     "Stuknij ponownie, aby przełączyć": "Ťuknite znova pre prepnutie",
     "Pytaj przed przełączeniem": "Potvrdiť pred prepnutím",
-    "Wentylatory": "Ventilátory"
+    "Wentylatory": "Ventilátory",
+    "Prognoza PV na dziś": "Predpoveď FVE na dnes",
+    "Prognoza PV na jutro": "Predpoveď FVE na zajtra",
+    "Reszta dnia": "Zvyšok dňa",
+    "Dotąd z paneli": "Zatiaľ z panelov",
+    "Moc teraz wg prognozy": "Výkon teraz (predpoveď)",
+    "Następna godzina": "Ďalšia hodina",
+    "Pojutrze": "Pozajtra",
+    "{n}% prognozy na dziś": "{n} % dnešnej predpovede",
+    "Czujniki z energy_page.forecast": "Senzory z energy_page.forecast",
+    "Z integracji {n}": "Z integrácie {n}",
+    "Prognoza PV": "Predpoveď FVE",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Očakávaná výroba z panelov na dnes a zajtra, na karte Energia. Iné senzory nastavíte v YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Zobraziť predpoveď FVE"
   }
 }
