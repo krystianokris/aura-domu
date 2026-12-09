@@ -1174,6 +1174,13 @@
     "Drzwi i okna": "ประตูและหน้าต่าง",
     "Stuknij ponownie, aby przełączyć": "แตะอีกครั้งเพื่อสลับ",
     "Pytaj przed przełączeniem": "ยืนยันก่อนสลับ",
-    "Wentylatory": "พัดลม"
+    "Wentylatory": "พัดลม",
+    "Zwierzęta": "สัตว์เลี้ยง",
+    "Bateria lokalizatora": "แบตเตอรี่ตัวติดตาม",
+    "Naładuj albo wymień baterię": "ชาร์จหรือเปลี่ยนแบตเตอรี่",
+    "Pokaż na mapie": "แสดงบนแผนที่",
+    "Wybierz zwierzęta": "เลือกสัตว์เลี้ยง",
+    "Widoczne": "แสดง",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA"
   }
 }

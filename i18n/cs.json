@@ -1174,6 +1174,13 @@
     "Drzwi i okna": "Dveře a okna",
     "Stuknij ponownie, aby przełączyć": "Klepněte znovu pro přepnutí",
     "Pytaj przed przełączeniem": "Potvrdit před přepnutím",
-    "Wentylatory": "Ventilátory"
+    "Wentylatory": "Ventilátory",
+    "Zwierzęta": "Zvířata",
+    "Bateria lokalizatora": "Baterie lokátoru",
+    "Naładuj albo wymień baterię": "Nabijte nebo vyměňte baterii",
+    "Pokaż na mapie": "Zobrazit na mapě",
+    "Wybierz zwierzęta": "Vybrat zvířata",
+    "Widoczne": "Zobrazeno",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor nebo dvířka pro kočku, zobrazené na kartě Osoby jako člen domácnosti. Bez výběru: lokátory zvířat nalezené v HA."
   }
 }

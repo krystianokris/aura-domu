@@ -1146,6 +1146,13 @@
     "Drzwi i okna": "Πόρτες και παράθυρα",
     "Stuknij ponownie, aby przełączyć": "Πατήστε ξανά για εναλλαγή",
     "Pytaj przed przełączeniem": "Επιβεβαίωση πριν την εναλλαγή",
-    "Wentylatory": "Ανεμιστήρες"
+    "Wentylatory": "Ανεμιστήρες",
+    "Zwierzęta": "Κατοικίδια",
+    "Bateria lokalizatora": "Μπαταρία ιχνηλάτη",
+    "Naładuj albo wymień baterię": "Φορτίστε ή αλλάξτε την μπαταρία",
+    "Pokaż na mapie": "Εμφάνιση στον χάρτη",
+    "Wybierz zwierzęta": "Επιλογή κατοικίδιων",
+    "Widoczne": "Ορατά",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Ιχνηλάτης GPS ή πορτάκι γάτας, εμφανίζεται στην καρτέλα Άτομα σαν μέλος του σπιτιού. Χωρίς επιλογή: ιχνηλάτες κατοικίδιων που βρέθηκαν στο HA."
   }
 }
