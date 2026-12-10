@@ -1251,7 +1251,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionstasten auf der Kachel (höchstens 4)",
     "Domyślne": "Standard",
     "Rodzaje odpadów": "Müllarten",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Art antippen, dann Name, Farbe oder Symbol ändern. Leeres Feld: Name aus dem Kalender.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Jede Art aus deinem Müllkalender erscheint hier. Art antippen, dann Name, Farbe oder Symbol ändern.",
     "Kolor": "Farbe",
     "Nazwa": "Name",
     "Przywróć: {n}": "Zurücksetzen: {n}",
@@ -1271,6 +1271,7 @@
     "odpady wielkogabarytowe": "Sperrmüll",
     "elektroodpady": "Elektroschrott",
     "odpady niebezpieczne": "Schadstoffe",
-    "Wybrane: {n}": "Gewählt: {n}"
+    "Wybrane: {n}": "Gewählt: {n}",
+    "W kalendarzu: {n}": "Im Kalender: {n}"
   }
 }

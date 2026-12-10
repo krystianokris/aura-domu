@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknappar på brickan (högst 4)",
     "Domyślne": "Standard",
     "Rodzaje odpadów": "Avfallstyper",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Välj en typ, sedan namn, färg eller ikon. Tomt fält: namn från kalendern.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Varje typ från din avfallskalender visas här. Tryck på en typ och ändra namn, färg eller ikon.",
     "Kolor": "Färg",
     "Nazwa": "Namn",
     "Przywróć: {n}": "Återställ: {n}",
@@ -1245,7 +1245,8 @@
     "odpady wielkogabarytowe": "grovavfall",
     "elektroodpady": "elavfall",
     "odpady niebezpieczne": "farligt avfall",
-    "Wybrane: {n}": "Valda: {n}"
+    "Wybrane: {n}": "Valda: {n}",
+    "W kalendarzu: {n}": "I kalendern: {n}"
   },
   "countries": {
     "Australia": "Australien",

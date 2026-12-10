@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Кнопки положения на плитке (не больше 4)",
     "Domyślne": "По умолчанию",
     "Rodzaje odpadów": "Виды отходов",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Выберите вид, затем название, цвет или значок. Пустое поле: название из календаря.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Здесь появляется каждый вид из календаря вывоза. Нажмите на вид и измените название, цвет или значок.",
     "Kolor": "Цвет",
     "Nazwa": "Название",
     "Przywróć: {n}": "Сбросить: {n}",
@@ -1245,6 +1245,7 @@
     "odpady wielkogabarytowe": "крупногабаритные отходы",
     "elektroodpady": "электроника",
     "odpady niebezpieczne": "опасные отходы",
-    "Wybrane: {n}": "Выбрано: {n}"
+    "Wybrane: {n}": "Выбрано: {n}",
+    "W kalendarzu: {n}": "В календаре: {n}"
   }
 }

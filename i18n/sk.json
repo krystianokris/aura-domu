@@ -1254,7 +1254,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačidlá polohy na dlaždici (najviac 4)",
     "Domyślne": "Predvolené",
     "Rodzaje odpadów": "Druhy odpadu",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Vyberte druh, potom názov, farbu alebo ikonu. Prázdne pole: názov z kalendára.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Každý druh z kalendára odpadu sa zobrazí tu. Ťuknite na druh a zmeňte názov, farbu alebo ikonu.",
     "Kolor": "Farba",
     "Nazwa": "Názov",
     "Przywróć: {n}": "Obnoviť: {n}",
@@ -1274,6 +1274,7 @@
     "odpady wielkogabarytowe": "objemný odpad",
     "elektroodpady": "elektroodpad",
     "odpady niebezpieczne": "nebezpečný odpad",
-    "Wybrane: {n}": "Vybrané: {n}"
+    "Wybrane: {n}": "Vybrané: {n}",
+    "W kalendarzu: {n}": "V kalendári: {n}"
   }
 }

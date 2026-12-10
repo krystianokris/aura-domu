@@ -1251,7 +1251,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positieknoppen op de tegel (maximaal 4)",
     "Domyślne": "Standaard",
     "Rodzaje odpadów": "Afvalsoorten",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Kies een soort, dan naam, kleur of icoon. Leeg veld: naam uit de kalender.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Elke soort uit je afvalkalender staat hier. Tik op een soort en wijzig naam, kleur of icoon.",
     "Kolor": "Kleur",
     "Nazwa": "Naam",
     "Przywróć: {n}": "Herstellen: {n}",
@@ -1271,6 +1271,7 @@
     "odpady wielkogabarytowe": "grofvuil",
     "elektroodpady": "elektronica",
     "odpady niebezpieczne": "klein chemisch afval",
-    "Wybrane: {n}": "Gekozen: {n}"
+    "Wybrane: {n}": "Gekozen: {n}",
+    "W kalendarzu: {n}": "In de kalender: {n}"
   }
 }

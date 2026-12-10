@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Κουμπιά θέσης στο πλακίδιο (έως 4)",
     "Domyślne": "Προεπιλογή",
     "Rodzaje odpadów": "Είδη απορριμμάτων",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Επιλέξτε είδος και μετά όνομα, χρώμα ή εικονίδιο. Κενό πεδίο: όνομα από το ημερολόγιο.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Κάθε είδος από το ημερολόγιο απορριμμάτων εμφανίζεται εδώ. Πατήστε ένα είδος και αλλάξτε όνομα, χρώμα ή εικονίδιο.",
     "Kolor": "Χρώμα",
     "Nazwa": "Όνομα",
     "Przywróć: {n}": "Επαναφορά: {n}",
@@ -1245,6 +1245,7 @@
     "odpady wielkogabarytowe": "ογκώδη απορρίμματα",
     "elektroodpady": "ηλεκτρονικά απόβλητα",
     "odpady niebezpieczne": "επικίνδυνα απόβλητα",
-    "Wybrane: {n}": "Επιλεγμένα: {n}"
+    "Wybrane: {n}": "Επιλεγμένα: {n}",
+    "W kalendarzu: {n}": "Στο ημερολόγιο: {n}"
   }
 }

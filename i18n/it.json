@@ -1254,7 +1254,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Pulsanti di posizione sul riquadro (massimo 4)",
     "Domyślne": "Predefiniti",
     "Rodzaje odpadów": "Tipi di rifiuti",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Scegli un tipo, poi nome, colore o icona. Campo vuoto: nome dal calendario.",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Ogni tipo dal calendario dei rifiuti compare qui. Tocca un tipo, poi cambia nome, colore o icona.",
     "Kolor": "Colore",
     "Nazwa": "Nome",
     "Przywróć: {n}": "Ripristina: {n}",
@@ -1274,6 +1274,7 @@
     "odpady wielkogabarytowe": "ingombranti",
     "elektroodpady": "RAEE",
     "odpady niebezpieczne": "rifiuti pericolosi",
-    "Wybrane: {n}": "Scelti: {n}"
+    "Wybrane: {n}": "Scelti: {n}",
+    "W kalendarzu: {n}": "Nel calendario: {n}"
   }
 }
