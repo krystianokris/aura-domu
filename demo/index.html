@@ -14,7 +14,7 @@ const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.19.20');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.19.21');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
 const iso = t => new Date(t).toISOString();
@@ -31,6 +31,8 @@ const bin = (id, on, dc, name) => put(id, on ? 'on' : 'off', {device_class: dc, 
 put('light.salon_sufit', 'on', {friendly_name: L('Sufit', 'Ceiling'), brightness: 150, supported_color_modes: ['brightness']});
 put('switch.salon_lampa', 'on', {friendly_name: L('Lampa podłogowa', 'Floor lamp')});
 put('switch.salon_tv_swiatlo', 'off', {friendly_name: L('Światło TV', 'TV light')});
+put('switch.salon_gniazdko_lampa', 'on', {friendly_name: L('Lampa do czytania', 'Reading lamp'), device_class: 'outlet'});
+put('switch.salon_gniazdko_tv', 'on', {friendly_name: L('Gniazdko TV', 'TV socket'), device_class: 'outlet'});
 put('switch.kuchnia_glowne', 'on', {friendly_name: L('Światło główne', 'Main light')});
 put('light.kuchnia_led', 'on', {friendly_name: L('LED blat', 'Worktop LED'), brightness: 90, supported_color_modes: ['brightness']});
 put('switch.kuchnia_okap', 'off', {friendly_name: L('Okap', 'Cooker hood')});
@@ -167,7 +169,7 @@ const hourly = Array.from({length: 26}, (_, i) => { const t = new Date(now + i *
 const daily = [['partlycloudy', 9, 3, 0.2], ['rainy', 8, 4, 6.5], ['cloudy', 7, 2, 0], ['sunny', 10, 1, 0], ['partlycloudy', 11, 4, 0], ['rainy', 9, 5, 3.1]].map(([c, hi, lo, p], i) => ({datetime: new Date(now + i * D).toISOString(), condition: c, temperature: hi, templow: lo, precipitation: p}));
 
 // --- kosze (Waste Collection Schedule) ---
-put('sensor.waste_collection_schedule_bin', 'Black jutro', {friendly_name: L('Odbiór odpadów', 'Waste collection'), [day(1)]: 'Black, Brown', [day(8)]: 'Green', [day(15)]: 'Black', [day(22)]: 'Green, Brown'});
+put('sensor.waste_collection_schedule_bin', 'Black jutro', {friendly_name: L('Odbiór odpadów', 'Waste collection'), ...(q.has('bins_today') ? {[day(0)]: 'Green'} : {}), [day(1)]: 'Black, Brown', [day(8)]: 'Green', [day(15)]: 'Black', [day(22)]: 'Green, Brown'});
 
 // --- sceny ---
 for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Film', 'Movie')], ['dobranoc', L('Dobranoc', 'Good night')], ['wyjscie', L('Wyjście', 'Away')]]) put(`scene.${id}`, iso(now - (id === 'wieczor' ? 2 : 30) * H), {friendly_name: name});
@@ -208,6 +210,7 @@ const config = {
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',
       lights: [{entity: 'light.salon_sufit', name: L('Sufit', 'Ceiling')}, {entity: 'switch.salon_lampa', name: L('Lampa podłogowa', 'Floor lamp')}, {entity: 'switch.salon_tv_swiatlo', name: L('Światło TV', 'TV light')}],
+      sockets: [{entity: 'switch.salon_gniazdko_lampa', name: L('Lampa do czytania', 'Reading lamp')}, {entity: 'switch.salon_gniazdko_tv', name: L('Gniazdko TV', 'TV socket')}],
       climate: [{entity: 'climate.salon', name: L('Termostat', 'Thermostat')}], media: [{entity: 'media_player.salon_tv', name: L('Telewizor', 'TV')}], covers: [{entity: 'cover.salon_roleta', name: L('Roleta', 'Blind')}, {entity: 'cover.salon_taras', name: L('Roleta tarasowa', 'Patio blind')}], cameras: [{entity: 'camera.salon', name: L('Kamera', 'Camera')}],
       sensors: [{entity: 'sensor.salon_pm25', name: L('Pyły PM2.5', 'PM2.5'), type: 'pm'}, {entity: 'binary_sensor.salon_okno', name: L('Okno', 'Window'), type: 'window'}],
       devices: [{type: 'purifier', name: L('Oczyszczacz', 'Air purifier'), entity: 'fan.oczyszczacz', pm25: 'sensor.salon_pm25', filter: 'sensor.oczyszczacz_filtr'}, {type: 'vacuum', name: L('Robot sprzątający', 'Robot vacuum'), entity: 'vacuum.robot'}]},
@@ -231,7 +234,7 @@ const config = {
   ],
   climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom')}],
   // ?heating=rooms: mieszkanie bez kotła (same głowice), do zrzutu ekranu zakładki Ogrzewanie w mieszkaniu
-  heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), boiler_name: L('Kocioł', 'Boiler'), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
+  heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), boiler_name: L('Kocioł', 'Boiler'), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
     rooms: [{name: L('Salon', 'Living room'), climate: 'climate.salon', sub: L('Termostat', 'Thermostat'), humidity: 'sensor.salon_wilgotnosc'}, {name: L('Kuchnia', 'Kitchen'), climate: 'climate.kuchnia_glowica', humidity: 'sensor.kuchnia_wilgotnosc'}, {name: L('Pokój dziecka', "Kids' room"), climate: 'climate.dziecko_glowica', humidity: 'sensor.dziecko_wilgotnosc'}]},
   energy_page: {power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3', water_yday: 'sensor.woda_wczoraj',
     devices: [{name: L('Pralka', 'Washer'), today: 'sensor.pralka_energia', power: 'sensor.pralka_moc'}, {name: L('Lodówka', 'Fridge'), today: 'sensor.lodowka_energia'}]},
@@ -248,7 +251,7 @@ const config = {
     : {entity}),
   air_quality: {entities: ['sensor.stacja_aqi', 'sensor.stacja_pm2_5', 'sensor.stacja_pm10', 'sensor.stacja_no2', 'sensor.stacja_o3', 'sensor.stacja_so2']},
   notices: q.has('own_notices') ? ['sensor.moje_komunikaty'] : undefined,
-  bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}},
+  bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
 };
 
 return {S, config, hourly, daily, cal};
