@@ -170,6 +170,12 @@
     ],
     "0.19.22 PRs #51 #71 #72": [
       "i18n.test.mjs"
+    ],
+    "0.19.23 PR #74": [
+      "notices.test.mjs",
+      "notices-sources.test.mjs",
+      "notices-updates.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
