@@ -1249,6 +1249,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "De sensoren zonder meting zijn verborgen. Toon ze via „Aanpassen”.",
     "Domowy komfort": "Wooncomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positieknoppen op de tegel (maximaal 4)",
-    "Domyślne": "Standaard"
+    "Domyślne": "Standaard",
+    "Pompa ciepła": "Warmtepomp",
+    "Stan pracy": "Bedrijfstoestand",
+    "Modulacja": "Modulatie",
+    "Temperatura zasilania": "Aanvoertemperatuur",
+    "Temperatura powrotu": "Retourtemperatuur",
+    "Zadana temperatura zasilania": "Gewenste aanvoertemperatuur",
+    "Ciepła woda": "Warm water",
+    "Ciepło dziś": "Warmte vandaag",
+    "Wydajność (COP)": "Rendement (COP)",
+    "Odszranianie": "Ontdooien",
+    "Grzałka elektryczna": "Elektrisch bijverwarmingselement",
+    "Usterka": "Storing",
+    "aktywne": "actief",
+    "nie": "nee",
+    "COP dziś (wyliczony)": "COP vandaag (berekend)",
+    "według pompy ciepła": "volgens de warmtepomp",
+    "Nie pokazuj": "Niet tonen",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Kies de sensoren van de warmtepomp in Instellingen.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Alleen als je met een warmtepomp verwarmt. Het tabblad Verwarming krijgt dan een tegel met de gegevens.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Kies welke sensor wat toont. Regels zonder sensor verschijnen niet op het tabblad Verwarming.",
+    "Praca pompy ciepła dziś": "Looptijd warmtepomp vandaag"
   }
 }

@@ -1223,6 +1223,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Οι αισθητήρες χωρίς μέτρηση είναι κρυμμένοι. Εμφανίστε τους στο «Προσαρμογή».",
     "Domowy komfort": "Οικιακή άνεση",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Κουμπιά θέσης στο πλακίδιο (έως 4)",
-    "Domyślne": "Προεπιλογή"
+    "Domyślne": "Προεπιλογή",
+    "Pompa ciepła": "Αντλία θερμότητας",
+    "Stan pracy": "Κατάσταση λειτουργίας",
+    "Modulacja": "Διαμόρφωση",
+    "Temperatura zasilania": "Θερμοκρασία προσαγωγής",
+    "Temperatura powrotu": "Θερμοκρασία επιστροφής",
+    "Zadana temperatura zasilania": "Επιθυμητή θερμοκρασία προσαγωγής",
+    "Ciepła woda": "Ζεστό νερό",
+    "Ciepło dziś": "Θερμότητα σήμερα",
+    "Wydajność (COP)": "Απόδοση (COP)",
+    "Odszranianie": "Απόψυξη",
+    "Grzałka elektryczna": "Ηλεκτρική αντίσταση",
+    "Usterka": "Βλάβη",
+    "aktywne": "ενεργό",
+    "nie": "όχι",
+    "COP dziś (wyliczony)": "COP σήμερα (υπολογισμένο)",
+    "według pompy ciepła": "σύμφωνα με την αντλία θερμότητας",
+    "Nie pokazuj": "Να μην εμφανίζεται",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Επιλέξτε τους αισθητήρες της αντλίας θερμότητας στις Ρυθμίσεις.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Μόνο αν θερμαίνεστε με αντλία θερμότητας. Η καρτέλα Θέρμανση παίρνει τότε ένα πλακίδιο με τα δεδομένα της.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Επιλέξτε ποιος αισθητήρας δείχνει τι. Γραμμές χωρίς αισθητήρα δεν εμφανίζονται στην καρτέλα Θέρμανση.",
+    "Praca pompy ciepła dziś": "Λειτουργία αντλίας θερμότητας σήμερα"
   }
 }

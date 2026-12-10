@@ -1252,6 +1252,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "I sensori senza lettura sono nascosti. Mostrali in “Personalizza”.",
     "Domowy komfort": "Comfort di casa",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Pulsanti di posizione sul riquadro (massimo 4)",
-    "Domyślne": "Predefiniti"
+    "Domyślne": "Predefiniti",
+    "Pompa ciepła": "Pompa di calore",
+    "Stan pracy": "Stato di funzionamento",
+    "Modulacja": "Modulazione",
+    "Temperatura zasilania": "Temperatura di mandata",
+    "Temperatura powrotu": "Temperatura di ritorno",
+    "Zadana temperatura zasilania": "Mandata desiderata",
+    "Ciepła woda": "Acqua calda",
+    "Ciepło dziś": "Calore oggi",
+    "Wydajność (COP)": "Efficienza (COP)",
+    "Odszranianie": "Sbrinamento",
+    "Grzałka elektryczna": "Resistenza elettrica",
+    "Usterka": "Guasto",
+    "aktywne": "attivo",
+    "nie": "no",
+    "COP dziś (wyliczony)": "COP oggi (calcolato)",
+    "według pompy ciepła": "secondo la pompa di calore",
+    "Nie pokazuj": "Non mostrare",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Scegli i sensori della pompa di calore nelle Impostazioni.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Solo se riscaldi con una pompa di calore. La scheda Riscaldamento riceve allora un riquadro con i suoi dati.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Scegli quale sensore mostra cosa. Le righe senza sensore non compaiono nella scheda Riscaldamento.",
+    "Praca pompy ciepła dziś": "Funzionamento pompa di calore oggi"
   }
 }

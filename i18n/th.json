@@ -1251,6 +1251,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "เซ็นเซอร์ที่ไม่มีค่าถูกซ่อนอยู่ แสดงได้ใน “ปรับแต่ง”",
     "Domowy komfort": "ความสบายในบ้าน",
     "Przyciski pozycji na kafelku (najwyżej 4)": "ปุ่มตำแหน่งบนการ์ด (ไม่เกิน 4)",
-    "Domyślne": "ค่าเริ่มต้น"
+    "Domyślne": "ค่าเริ่มต้น",
+    "Pompa ciepła": "ปั๊มความร้อน",
+    "Stan pracy": "สถานะการทำงาน",
+    "Modulacja": "การปรับระดับ",
+    "Temperatura zasilania": "อุณหภูมิน้ำขาไป",
+    "Temperatura powrotu": "อุณหภูมิน้ำขากลับ",
+    "Zadana temperatura zasilania": "อุณหภูมิน้ำขาไปที่ตั้งไว้",
+    "Ciepła woda": "น้ำร้อน",
+    "Ciepło dziś": "ความร้อนวันนี้",
+    "Wydajność (COP)": "ประสิทธิภาพ (COP)",
+    "Odszranianie": "ละลายน้ำแข็ง",
+    "Grzałka elektryczna": "ฮีตเตอร์ไฟฟ้าเสริม",
+    "Usterka": "ขัดข้อง",
+    "aktywne": "ทำงาน",
+    "nie": "ไม่",
+    "COP dziś (wyliczony)": "COP วันนี้ (คำนวณ)",
+    "według pompy ciepła": "ตามปั๊มความร้อน",
+    "Nie pokazuj": "ไม่แสดง",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "เลือกเซนเซอร์ของปั๊มความร้อนในการตั้งค่า",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "เฉพาะเมื่อคุณใช้ปั๊มความร้อนทำความร้อน แท็บการทำความร้อนจะมีไทล์แสดงข้อมูลของมัน",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "เลือกว่าเซนเซอร์ใดแสดงอะไร แถวที่ไม่มีเซนเซอร์จะไม่ปรากฏในแท็บการทำความร้อน",
+    "Praca pompy ciepła dziś": "เวลาทำงานของปั๊มความร้อนวันนี้"
   }
 }
