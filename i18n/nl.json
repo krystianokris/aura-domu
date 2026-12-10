@@ -1251,6 +1251,8 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positieknoppen op de tegel (maximaal 4)",
     "Domyślne": "Standaard",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "‘{n}’ lijkt op een lamp. Als licht tonen?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wordt nu als licht getoond. Wijzigen kan via ‘Aanpassen’."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wordt nu als licht getoond. Wijzigen kan via ‘Aanpassen’.",
+    "Kafelki w zakładce Ogrzewanie": "Tegels op het tabblad Verwarming",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Zet tegels uit die je niet nodig hebt. Opgeslagen in je HA-account."
   }
 }

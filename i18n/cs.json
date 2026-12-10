@@ -1253,6 +1253,8 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačítka polohy na dlaždici (nejvýše 4)",
     "Domyślne": "Výchozí",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ vypadá jako lampa. Zobrazit jako světlo?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazeno jako světlo. Změníte to v „Přizpůsobit“."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazeno jako světlo. Změníte to v „Přizpůsobit“.",
+    "Kafelki w zakładce Ogrzewanie": "Dlaždice na kartě Topení",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Vypněte dlaždice, které nepotřebujete. Uloženo ve vašem účtu HA."
   }
 }

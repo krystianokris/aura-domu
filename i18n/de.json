@@ -1251,6 +1251,8 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionstasten auf der Kachel (höchstens 4)",
     "Domyślne": "Standard",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ sieht nach einer Lampe aus. Als Licht anzeigen?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wird jetzt als Licht angezeigt. Ändern kannst du das unter „Anpassen“."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wird jetzt als Licht angezeigt. Ändern kannst du das unter „Anpassen“.",
+    "Kafelki w zakładce Ogrzewanie": "Kacheln im Reiter Heizung",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Schalte Kacheln aus, die du nicht brauchst. Gespeichert in deinem HA-Konto."
   }
 }

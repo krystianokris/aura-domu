@@ -1253,6 +1253,8 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "ปุ่มตำแหน่งบนการ์ด (ไม่เกิน 4)",
     "Domyślne": "ค่าเริ่มต้น",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "“{n}” ดูเหมือนโคมไฟ แสดงเป็นไฟไหม?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "แสดงเป็นไฟแล้ว เปลี่ยนได้ใน “ปรับแต่ง”"
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "แสดงเป็นไฟแล้ว เปลี่ยนได้ใน “ปรับแต่ง”",
+    "Kafelki w zakładce Ogrzewanie": "ไทล์ในแท็บระบบทำความร้อน",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "ปิดไทล์ที่คุณไม่ต้องการ บันทึกในบัญชี HA ของคุณ"
   }
 }

@@ -1254,6 +1254,8 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačidlá polohy na dlaždici (najviac 4)",
     "Domyślne": "Predvolené",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ vyzerá ako lampa. Zobraziť ako svetlo?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazené ako svetlo. Zmeníte to v „Prispôsobiť“."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazené ako svetlo. Zmeníte to v „Prispôsobiť“.",
+    "Kafelki w zakładce Ogrzewanie": "Dlaždice na karte Kúrenie",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Vypnite dlaždice, ktoré nepotrebujete. Uložené vo vašom účte HA."
   }
 }
