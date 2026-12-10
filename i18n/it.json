@@ -1254,7 +1254,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Pulsanti di posizione sul riquadro (massimo 4)",
     "Domyślne": "Predefiniti",
     "Rodzaje odpadów": "Tipi di rifiuti",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Ogni tipo dal calendario dei rifiuti compare qui. Tocca un tipo, poi cambia nome, colore o icona.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "I tipi dal calendario dei rifiuti compaiono da soli. Ne manca uno? Scrivi una parola dal nome dell'evento e aggiungilo. Tocca un tipo per cambiare nome, colore o icona.",
     "Kolor": "Colore",
     "Nazwa": "Nome",
     "Przywróć: {n}": "Ripristina: {n}",
@@ -1275,6 +1275,9 @@
     "elektroodpady": "RAEE",
     "odpady niebezpieczne": "rifiuti pericolosi",
     "Wybrane: {n}": "Scelti: {n}",
-    "W kalendarzu: {n}": "Nel calendario: {n}"
+    "W kalendarzu: {n}": "Nel calendario: {n}",
+    "Dodaj rodzaj": "Aggiungi tipo",
+    "Słowo z nazwy terminu, np. Bio": "Parola dal nome dell'evento, es. Umido",
+    "Słowo kluczowe: {n}": "Parola chiave: {n}"
   }
 }

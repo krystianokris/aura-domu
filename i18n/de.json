@@ -1251,7 +1251,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionstasten auf der Kachel (höchstens 4)",
     "Domyślne": "Standard",
     "Rodzaje odpadów": "Müllarten",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Jede Art aus deinem Müllkalender erscheint hier. Art antippen, dann Name, Farbe oder Symbol ändern.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Arten aus deinem Müllkalender erscheinen von selbst. Fehlt eine? Ein Wort aus dem Terminnamen eingeben und hinzufügen. Art antippen, um Name, Farbe oder Symbol zu ändern.",
     "Kolor": "Farbe",
     "Nazwa": "Name",
     "Przywróć: {n}": "Zurücksetzen: {n}",
@@ -1272,6 +1272,9 @@
     "elektroodpady": "Elektroschrott",
     "odpady niebezpieczne": "Schadstoffe",
     "Wybrane: {n}": "Gewählt: {n}",
-    "W kalendarzu: {n}": "Im Kalender: {n}"
+    "W kalendarzu: {n}": "Im Kalender: {n}",
+    "Dodaj rodzaj": "Art hinzufügen",
+    "Słowo z nazwy terminu, np. Bio": "Wort aus dem Terminnamen, z. B. Bio",
+    "Słowo kluczowe: {n}": "Stichwort: {n}"
   }
 }

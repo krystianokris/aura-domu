@@ -1253,7 +1253,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačítka polohy na dlaždici (nejvýše 4)",
     "Domyślne": "Výchozí",
     "Rodzaje odpadów": "Druhy odpadu",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Každý druh z kalendáře odpadu se zobrazí zde. Klepněte na druh a změňte název, barvu nebo ikonu.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Druhy z kalendáře odpadu se zobrazí samy. Některý chybí? Zadejte slovo z názvu události a přidejte ho. Klepnutím na druh změníte název, barvu nebo ikonu.",
     "Kolor": "Barva",
     "Nazwa": "Název",
     "Przywróć: {n}": "Obnovit: {n}",
@@ -1274,6 +1274,9 @@
     "elektroodpady": "elektroodpad",
     "odpady niebezpieczne": "nebezpečný odpad",
     "Wybrane: {n}": "Vybráno: {n}",
-    "W kalendarzu: {n}": "V kalendáři: {n}"
+    "W kalendarzu: {n}": "V kalendáři: {n}",
+    "Dodaj rodzaj": "Přidat druh",
+    "Słowo z nazwy terminu, np. Bio": "Slovo z názvu události, např. Bio",
+    "Słowo kluczowe: {n}": "Klíčové slovo: {n}"
   }
 }

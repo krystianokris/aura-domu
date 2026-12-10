@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Boutons de position sur la tuile (4 au maximum)",
     "Domyślne": "Par défaut",
     "Rodzaje odpadów": "Types de déchets",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Chaque type de votre calendrier des déchets apparaît ici. Touchez un type, puis changez son nom, sa couleur ou son icône.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Les types de votre calendrier des déchets apparaissent tout seuls. Il en manque un ? Saisissez un mot du nom de l'événement et ajoutez-le. Touchez un type pour changer son nom, sa couleur ou son icône.",
     "Kolor": "Couleur",
     "Nazwa": "Nom",
     "Przywróć: {n}": "Réinitialiser : {n}",
@@ -1246,6 +1246,9 @@
     "elektroodpady": "déchets électroniques",
     "odpady niebezpieczne": "déchets dangereux",
     "Wybrane: {n}": "Choisis : {n}",
-    "W kalendarzu: {n}": "Dans le calendrier : {n}"
+    "W kalendarzu: {n}": "Dans le calendrier : {n}",
+    "Dodaj rodzaj": "Ajouter un type",
+    "Słowo z nazwy terminu, np. Bio": "Mot du nom de l'événement, p. ex. Bio",
+    "Słowo kluczowe: {n}": "Mot-clé : {n}"
   }
 }

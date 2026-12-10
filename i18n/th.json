@@ -1253,7 +1253,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "ปุ่มตำแหน่งบนการ์ด (ไม่เกิน 4)",
     "Domyślne": "ค่าเริ่มต้น",
     "Rodzaje odpadów": "ประเภทขยะ",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "ประเภทขยะทุกแบบจากปฏิทินจะแสดงที่นี่ แตะประเภท แล้วเปลี่ยนชื่อ สี หรือไอคอน",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "ประเภทจากปฏิทินขยะจะแสดงเอง ถ้าขาด ให้พิมพ์คำจากชื่อกิจกรรมแล้วเพิ่ม แตะประเภทเพื่อเปลี่ยนชื่อ สี หรือไอคอน",
     "Kolor": "สี",
     "Nazwa": "ชื่อ",
     "Przywróć: {n}": "รีเซ็ต: {n}",
@@ -1274,6 +1274,9 @@
     "elektroodpady": "ขยะอิเล็กทรอนิกส์",
     "odpady niebezpieczne": "ขยะอันตราย",
     "Wybrane: {n}": "ที่เลือก: {n}",
-    "W kalendarzu: {n}": "ในปฏิทิน: {n}"
+    "W kalendarzu: {n}": "ในปฏิทิน: {n}",
+    "Dodaj rodzaj": "เพิ่มประเภท",
+    "Słowo z nazwy terminu, np. Bio": "คำจากชื่อกิจกรรม เช่น Bio",
+    "Słowo kluczowe: {n}": "คำสำคัญ: {n}"
   }
 }

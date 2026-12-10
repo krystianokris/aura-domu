@@ -1252,7 +1252,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Butoane de poziție pe card (cel mult 4)",
     "Domyślne": "Implicit",
     "Rodzaje odpadów": "Tipuri de deșeuri",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Fiecare tip din calendarul de deșeuri apare aici. Atingeți un tip, apoi schimbați numele, culoarea sau pictograma.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Tipurile din calendarul de deșeuri apar singure. Lipsește unul? Scrieți un cuvânt din numele evenimentului și adăugați-l. Atingeți un tip pentru a schimba numele, culoarea sau pictograma.",
     "Kolor": "Culoare",
     "Nazwa": "Nume",
     "Przywróć: {n}": "Resetează: {n}",
@@ -1273,7 +1273,10 @@
     "elektroodpady": "deșeuri electronice",
     "odpady niebezpieczne": "deșeuri periculoase",
     "Wybrane: {n}": "Alese: {n}",
-    "W kalendarzu: {n}": "În calendar: {n}"
+    "W kalendarzu: {n}": "În calendar: {n}",
+    "Dodaj rodzaj": "Adaugă tip",
+    "Słowo z nazwy terminu, np. Bio": "Cuvânt din numele evenimentului, de ex. Bio",
+    "Słowo kluczowe: {n}": "Cuvânt cheie: {n}"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

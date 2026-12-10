@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknapper på flisen (højst 4)",
     "Domyślne": "Standard",
     "Rodzaje odpadów": "Affaldstyper",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Hver type fra din affaldskalender vises her. Tryk på en type, og skift navn, farve eller ikon.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Typer fra din affaldskalender vises af sig selv. Mangler der en? Skriv et ord fra begivenhedens navn, og tilføj den. Tryk på en type for at ændre navn, farve eller ikon.",
     "Kolor": "Farve",
     "Nazwa": "Navn",
     "Przywróć: {n}": "Nulstil: {n}",
@@ -1246,6 +1246,9 @@
     "elektroodpady": "elektronikaffald",
     "odpady niebezpieczne": "farligt affald",
     "Wybrane: {n}": "Valgt: {n}",
-    "W kalendarzu: {n}": "I kalenderen: {n}"
+    "W kalendarzu: {n}": "I kalenderen: {n}",
+    "Dodaj rodzaj": "Tilføj type",
+    "Słowo z nazwy terminu, np. Bio": "Ord fra begivenhedens navn, fx Bio",
+    "Słowo kluczowe: {n}": "Nøgleord: {n}"
   }
 }

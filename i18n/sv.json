@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknappar på brickan (högst 4)",
     "Domyślne": "Standard",
     "Rodzaje odpadów": "Avfallstyper",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Varje typ från din avfallskalender visas här. Tryck på en typ och ändra namn, färg eller ikon.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Typer från din avfallskalender visas av sig själva. Saknas någon? Skriv ett ord från händelsens namn och lägg till. Tryck på en typ för att ändra namn, färg eller ikon.",
     "Kolor": "Färg",
     "Nazwa": "Namn",
     "Przywróć: {n}": "Återställ: {n}",
@@ -1246,7 +1246,10 @@
     "elektroodpady": "elavfall",
     "odpady niebezpieczne": "farligt avfall",
     "Wybrane: {n}": "Valda: {n}",
-    "W kalendarzu: {n}": "I kalendern: {n}"
+    "W kalendarzu: {n}": "I kalendern: {n}",
+    "Dodaj rodzaj": "Lägg till typ",
+    "Słowo z nazwy terminu, np. Bio": "Ord från händelsens namn, t.ex. Mat",
+    "Słowo kluczowe: {n}": "Nyckelord: {n}"
   },
   "countries": {
     "Australia": "Australien",

@@ -1251,7 +1251,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positieknoppen op de tegel (maximaal 4)",
     "Domyślne": "Standaard",
     "Rodzaje odpadów": "Afvalsoorten",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Elke soort uit je afvalkalender staat hier. Tik op een soort en wijzig naam, kleur of icoon.",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Soorten uit je afvalkalender verschijnen vanzelf. Mist er een? Typ een woord uit de afspraaknaam en voeg toe. Tik op een soort om naam, kleur of icoon te wijzigen.",
     "Kolor": "Kleur",
     "Nazwa": "Naam",
     "Przywróć: {n}": "Herstellen: {n}",
@@ -1272,6 +1272,9 @@
     "elektroodpady": "elektronica",
     "odpady niebezpieczne": "klein chemisch afval",
     "Wybrane: {n}": "Gekozen: {n}",
-    "W kalendarzu: {n}": "In de kalender: {n}"
+    "W kalendarzu: {n}": "In de kalender: {n}",
+    "Dodaj rodzaj": "Soort toevoegen",
+    "Słowo z nazwy terminu, np. Bio": "Woord uit de afspraaknaam, bijv. GFT",
+    "Słowo kluczowe: {n}": "Trefwoord: {n}"
   }
 }
