@@ -1231,6 +1231,11 @@
     "Ogień": "Fire",
     "Gotowanie": "Cooking",
     "Kąpiel": "Bath",
-    "Pranie": "Laundry"
+    "Pranie": "Laundry",
+    "w zakładce Kalendarz": "in the Calendar tab",
+    "Gdzie pokazać kosze": "Where to show bins",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Without a tab of their own the menu is shorter. The Home card stays.",
+    "W zakładce Kalendarz": "In the Calendar tab",
+    "Osobna zakładka": "Own tab"
   }
 }

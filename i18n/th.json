@@ -1251,6 +1251,11 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "เซ็นเซอร์ที่ไม่มีค่าถูกซ่อนอยู่ แสดงได้ใน “ปรับแต่ง”",
     "Domowy komfort": "ความสบายในบ้าน",
     "Przyciski pozycji na kafelku (najwyżej 4)": "ปุ่มตำแหน่งบนการ์ด (ไม่เกิน 4)",
-    "Domyślne": "ค่าเริ่มต้น"
+    "Domyślne": "ค่าเริ่มต้น",
+    "w zakładce Kalendarz": "ในแท็บปฏิทิน",
+    "Gdzie pokazać kosze": "แสดงถังขยะที่ไหน",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "ไม่มีแท็บแยก เมนูจะสั้นลง การ์ดบนหน้าหลักยังอยู่",
+    "W zakładce Kalendarz": "ในแท็บปฏิทิน",
+    "Osobna zakładka": "แท็บแยก"
   }
 }
