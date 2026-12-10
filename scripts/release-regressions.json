@@ -162,6 +162,11 @@
       "cover-presets-37.test.mjs",
       "i18n.test.mjs",
       "picker.test.mjs"
+    ],
+    "0.19.21 PRs #73 #76 #77 #80 #81": [
+      "cover-slider.test.mjs",
+      "settings-toggle-order.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

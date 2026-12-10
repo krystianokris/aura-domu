@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.21
+
+- PL: **Kosze:** po dzisiejszym odbiorze można od razu pokazywać następny. Ustawienia → Dom i domownicy → Dzisiejszy odbiór: cały dzień (jak dotąd), do 9:00, do 12:00 albo do 15:00.
+- EN: **Bins:** after today's collection the next one can be shown right away. Settings → Home and household → Today's collection: all day (as before), until 9:00, 12:00 or 15:00.
+- PL: **Ogrzewanie:** kafelki Tryb ogrzewania, Praca kotła dziś i Plan ogrzewania można osobno ukryć (Ustawienia → Kafelki w zakładce Ogrzewanie).
+- EN: **Heating:** the Heating mode, Boiler runtime today and Heating plan tiles can be hidden one by one (Settings → Tiles on the Heating tab).
+- PL: **Pokoje:** gdy gniazdko ma w nazwie słowo „lampa” lub podobne, Aura zapyta, czy pokazywać je jako światło.
+- EN: **Rooms:** when a smart plug has a lamp word in its name, Aura asks whether to show it as a light.
+- PL: **Rolety:** suwak pozycji w osobnym rzędzie na całą szerokość kafelka.
+- EN: **Blinds:** the position slider has its own full-width row on the tile.
+- PL: **Ustawienia:** pogrubione nagłówki, jeden rozmiar przycisków, a w parach wł./wył. najpierw wybór „na tak”.
+- EN: **Settings:** bold headings, one button size, and the positive choice first in on/off pairs.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.20
 
 - PL: **Nowy język: portugalski** (Português).
