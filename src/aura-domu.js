@@ -20,15 +20,17 @@ const AURA_CSS = `
 .settings-search .set-search{padding-inline-start:38px}
 .settings-search .set-empty{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;max-width:none}
 .settings-search .set-empty[hidden]{display:none}
-.settings-layout.searching :is(.settings-top,.settings-side,[data-settings-section]){display:contents}
+.settings-layout.searching :is(.settings-top,.settings-side,.settings-bottom){display:contents}
 .settings-layout.searching .settings-links,.settings-layout .search-miss{display:none!important}
 .settings-layout.searching .tile{min-height:0}
 .settings-links button{white-space:nowrap}
-.cards.settings-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+.cards.settings-layout{grid-template-columns:minmax(0,1fr);gap:24px}
 .settings-top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 .settings-side{display:grid;gap:16px}.settings-top.solo{grid-template-columns:minmax(0,1fr)}.settings-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.settings-bottom .tile{min-height:0}
 .settings-top .tile{min-height:0}
-.settings-layout [data-settings-section]{scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
+.settings-layout [data-settings-section]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
+.settings-sec-head{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em;margin:4px 0 -2px}
+.settings-sec-head svg{width:20px;height:20px;color:var(--accent)}
 #security [data-sec]{scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
 .sec-flash{animation:sec-flash 2.4s ease-out}@keyframes sec-flash{0%,40%{box-shadow:0 0 0 3px var(--hot)}100%{box-shadow:0 0 0 3px transparent}}
 .settings-layout [data-settings-section]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -1548,6 +1550,7 @@ const EN = {
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','Informacja':'Info','Aktualizacje':'Updates','Dostępne aktualizacje: {n}':'Updates available: {n}','Koniec programu: do zamknięcia':'Appliance finished: keep until dismissed','Bez tego komunikat znika po 12 godz.':'Otherwise the notice disappears after 12 h.','Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.':'Only for administrators. Tapping opens Settings → Updates.','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
+  'Wygląd':'Appearance','Zaawansowane':'Advanced',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -8568,14 +8571,22 @@ class AuraDomu extends HTMLElement {
     // tekst wpisany w pola importu i wyszukiwania przeżywa odświeżenie ekranu
     const typed = this.$('.prefs-in')?.value, before = this.signatures['#settings-body'];
     const jump = (key,label,glyph) => `<button class="mini" data-act="settings-jump" data-val="${key}">${icon(glyph)}${escapeHTML(T(label))}</button>`;
-    const section = (key,body) => `<section data-settings-section="${key}" tabindex="-1">${body}</section>`;
+    const section = (key,label,glyph,body) => `<section data-settings-section="${key}" aria-labelledby="set-sec-${key}" tabindex="-1"><h2 class="settings-sec-head" id="set-sec-${key}">${icon(glyph)}${escapeHTML(T(label))}</h2>${body}</section>`;
+    const appearance = `<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${tabs}`;
+    const homeSec = `${homeTile}${noticeTile}${homeData}${roomTile}${this.homeTypeTile()}`;
+    const heatingSec = `${this.heatTilesTile()}${this.houseTempTile()}`;
+    const devicesSec = `${devs}${this.sportTile()}`;
+    const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
     this.setHTML('#settings-body',`<div class="cards settings-layout">
       <nav class="settings-links" aria-label="${escapeHTML(T('Ustawienia'))}">
-        ${jump('screen','Ten ekran','sun')}${jump('home','Karty na Domu','home')}${jump('tabs','Zakładki w menu','rooms')}${jump('devices','Urządzenia w Aura','device')}
+        ${jump('appearance','Wygląd','sun')}${jump('home','Dom','home')}${jump('energy','Energia','bolt')}${jump('heating','Ogrzewanie','fire')}${jump('devices','Urządzenia','device')}${jump('advanced','Zaawansowane','tune')}
       </nav>
-      <div class="settings-top${calendarTile ? '' : ' solo'}">${section('screen',screen)}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>
-      ${section('home',homeTile + homeData + noticeTile)}${section('tabs',tabs)}${this.sportTile()}${roomTile}${this.houseTempTile()}${this.homeTypeTile()}${this.heatTilesTile()}${energyTile}${aura}${section('devices',devs)}${gen}
-      <div class="settings-bottom">${dash}${ha}</div>
+      ${section('appearance','Wygląd','sun',appearance)}
+      ${section('home','Dom','home',homeSec)}
+      ${section('energy','Energia','bolt',energyTile)}
+      ${section('heating','Ogrzewanie','fire',heatingSec)}
+      ${section('devices','Urządzenia','device',devicesSec)}
+      ${section('advanced','Zaawansowane','tune',advancedSec)}
     </div>`);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
@@ -8600,13 +8611,18 @@ class AuraDomu extends HTMLElement {
     const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
     layout.classList.toggle('searching',on);
     let found = 0;
-    for (const tile of layout.querySelectorAll('article.tile')) {
-      const show = !on || hit(tile), parts = [...tile.querySelectorAll('.ui-pref')];
-      tile.classList.toggle('search-miss',!show);
-      // lange Kacheln: nur passende Zeilen, außer der Titel passt schon
-      const narrow = show && on && parts.length && !hit(tile.querySelector('.label')) && parts.some(hit);
-      for (const part of parts) part.classList.toggle('search-miss',Boolean(narrow) && !hit(part));
-      if (show) found++;
+    for (const sec of layout.querySelectorAll('[data-settings-section]')) {
+      const secHit = on && hit(sec.querySelector('.settings-sec-head'));
+      let secShown = 0;
+      for (const tile of sec.querySelectorAll('article.tile')) {
+        const show = !on || secHit || hit(tile), parts = [...tile.querySelectorAll('.ui-pref')];
+        tile.classList.toggle('search-miss',!show);
+        // lange Kacheln: nur passende Zeilen, außer der Titel passt schon
+        const narrow = show && on && !secHit && parts.length && !hit(tile.querySelector('.label')) && parts.some(hit);
+        for (const part of parts) part.classList.toggle('search-miss',Boolean(narrow) && !hit(part));
+        if (show) { found++; secShown++; }
+      }
+      sec.classList.toggle('search-miss',on && secShown === 0);
     }
     const empty = this.$('.set-empty');
     if (empty) empty.hidden = !on || found > 0;

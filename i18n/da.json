@@ -1287,6 +1287,8 @@
     "Koniec programu: do zamknięcia": "Program færdigt: indtil det lukkes",
     "Bez tego komunikat znika po 12 godz.": "Ellers forsvinder beskeden efter 12 t.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Kun for administratorer. Tryk åbner Indstillinger → Opdateringer.",
-    "Aktualizacje": "Opdateringer"
+    "Aktualizacje": "Opdateringer",
+    "Wygląd": "Udseende",
+    "Zaawansowane": "Avanceret"
   }
 }

@@ -1313,6 +1313,8 @@
     "Koniec programu: do zamknięcia": "Gerät fertig: bis zum Wegklicken",
     "Bez tego komunikat znika po 12 godz.": "Sonst verschwindet der Hinweis nach 12 Std.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Nur für Administratoren. Antippen öffnet Einstellungen → Updates.",
-    "Aktualizacje": "Updates"
+    "Aktualizacje": "Updates",
+    "Wygląd": "Aussehen",
+    "Zaawansowane": "Erweitert"
   }
 }

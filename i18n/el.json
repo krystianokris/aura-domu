@@ -1287,6 +1287,8 @@
     "Koniec programu: do zamknięcia": "Τέλος προγράμματος: μέχρι να κλείσει",
     "Bez tego komunikat znika po 12 godz.": "Αλλιώς η ειδοποίηση χάνεται μετά από 12 ώρες.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Μόνο για διαχειριστές. Το πάτημα ανοίγει Ρυθμίσεις → Ενημερώσεις.",
-    "Aktualizacje": "Ενημερώσεις"
+    "Aktualizacje": "Ενημερώσεις",
+    "Wygląd": "Εμφάνιση",
+    "Zaawansowane": "Για προχωρημένους"
   }
 }

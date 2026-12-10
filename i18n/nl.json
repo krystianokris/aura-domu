@@ -1313,6 +1313,8 @@
     "Koniec programu: do zamknięcia": "Programma klaar: tot wegklikken",
     "Bez tego komunikat znika po 12 godz.": "Anders verdwijnt de melding na 12 uur.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Alleen voor beheerders. Tikken opent Instellingen → Updates.",
-    "Aktualizacje": "Updates"
+    "Aktualizacje": "Updates",
+    "Wygląd": "Weergave",
+    "Zaawansowane": "Geavanceerd"
   }
 }

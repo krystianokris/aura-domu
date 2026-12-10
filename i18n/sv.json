@@ -1287,7 +1287,9 @@
     "Koniec programu: do zamknięcia": "Program klart: tills det stängs",
     "Bez tego komunikat znika po 12 godz.": "Annars försvinner aviseringen efter 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Endast för administratörer. Ett tryck öppnar Inställningar → Uppdateringar.",
-    "Aktualizacje": "Uppdateringar"
+    "Aktualizacje": "Uppdateringar",
+    "Wygląd": "Utseende",
+    "Zaawansowane": "Avancerat"
   },
   "countries": {
     "Australia": "Australien",

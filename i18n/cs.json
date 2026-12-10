@@ -1315,6 +1315,8 @@
     "Koniec programu: do zamknięcia": "Konec programu: do zavření",
     "Bez tego komunikat znika po 12 godz.": "Jinak upozornění zmizí po 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Jen pro správce. Klepnutí otevře Nastavení → Aktualizace.",
-    "Aktualizacje": "Aktualizace"
+    "Aktualizacje": "Aktualizace",
+    "Wygląd": "Vzhled",
+    "Zaawansowane": "Pokročilé"
   }
 }

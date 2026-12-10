@@ -1295,6 +1295,8 @@
     "Ważność: {n}": "Importance: {n}",
     "od {n} godz.": "for {n} h",
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
-    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification."
+    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
+    "Wygląd": "Appearance",
+    "Zaawansowane": "Advanced"
   }
 }
