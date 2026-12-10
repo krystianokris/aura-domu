@@ -1223,7 +1223,9 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Sensorerna utan mätvärde är dolda. Visa dem under ”Anpassa”.",
     "Domowy komfort": "Hemkomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknappar på brickan (högst 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "”{n}” ser ut som en lampa. Visa som lampa?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Visas nu som lampa. Du kan ändra det under ”Anpassa”."
   },
   "countries": {
     "Australia": "Australien",

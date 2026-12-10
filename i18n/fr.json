@@ -1223,6 +1223,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Les capteurs sans mesure sont masqués. Affichez-les dans « Personnaliser ».",
     "Domowy komfort": "Confort de la maison",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Boutons de position sur la tuile (4 au maximum)",
-    "Domyślne": "Par défaut"
+    "Domyślne": "Par défaut",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "« {n} » ressemble à une lampe. L’afficher comme lumière ?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Affiché comme lumière. Modifiable dans « Personnaliser »."
   }
 }

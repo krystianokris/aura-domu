@@ -1223,6 +1223,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Sensorerne uden måling er skjult. Vis dem under „Tilpas”.",
     "Domowy komfort": "Hjemmekomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknapper på flisen (højst 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ ligner en lampe. Vis som lys?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Vises nu som lys. Du kan ændre det under „Tilpas“."
   }
 }
