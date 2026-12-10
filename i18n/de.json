@@ -1249,6 +1249,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Die Sensoren ohne Messwert sind ausgeblendet. Unter „Anpassen“ blendest du sie ein.",
     "Domowy komfort": "Wohnkomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionstasten auf der Kachel (höchstens 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "Kafelki w zakładce Ogrzewanie": "Kacheln im Reiter Heizung",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Schalte Kacheln aus, die du nicht brauchst. Gespeichert in deinem HA-Konto."
   }
 }

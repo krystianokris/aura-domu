@@ -1223,6 +1223,8 @@
     "Pranie": "Стирка",
     "Domowy komfort": "Домашний комфорт",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Кнопки положения на плитке (не больше 4)",
-    "Domyślne": "По умолчанию"
+    "Domyślne": "По умолчанию",
+    "Kafelki w zakładce Ogrzewanie": "Плитки на вкладке «Отопление»",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Отключите плитки, которые вам не нужны. Сохраняется в вашей учётной записи HA."
   }
 }

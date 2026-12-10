@@ -1223,6 +1223,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Sensorerne uden måling er skjult. Vis dem under „Tilpas”.",
     "Domowy komfort": "Hjemmekomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknapper på flisen (højst 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "Kafelki w zakładce Ogrzewanie": "Felter på fanen Opvarmning",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Slå de felter fra, du ikke har brug for. Gemmes på din HA-konto."
   }
 }

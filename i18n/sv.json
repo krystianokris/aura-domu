@@ -1223,7 +1223,9 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Sensorerna utan mätvärde är dolda. Visa dem under ”Anpassa”.",
     "Domowy komfort": "Hemkomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknappar på brickan (högst 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "Kafelki w zakładce Ogrzewanie": "Rutor på fliken Uppvärmning",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Stäng av rutor du inte behöver. Sparas i ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

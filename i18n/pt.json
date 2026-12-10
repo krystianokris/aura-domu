@@ -1223,6 +1223,8 @@
     "Kąpiel": "Banho",
     "Pranie": "Lavandaria",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Botões de posição no cartão (no máximo 4)",
-    "Domyślne": "Predefinição"
+    "Domyślne": "Predefinição",
+    "Kafelki w zakładce Ogrzewanie": "Blocos no separador Aquecimento",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Desative os blocos de que não precisa. Guardado na sua conta HA."
   }
 }

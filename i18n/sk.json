@@ -1252,6 +1252,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Senzory bez hodnoty sú skryté. Zobrazíte ich v „Prispôsobiť”.",
     "Domowy komfort": "Domáci komfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačidlá polohy na dlaždici (najviac 4)",
-    "Domyślne": "Predvolené"
+    "Domyślne": "Predvolené",
+    "Kafelki w zakładce Ogrzewanie": "Dlaždice na karte Kúrenie",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Vypnite dlaždice, ktoré nepotrebujete. Uložené vo vašom účte HA."
   }
 }

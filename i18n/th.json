@@ -1251,6 +1251,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "เซ็นเซอร์ที่ไม่มีค่าถูกซ่อนอยู่ แสดงได้ใน “ปรับแต่ง”",
     "Domowy komfort": "ความสบายในบ้าน",
     "Przyciski pozycji na kafelku (najwyżej 4)": "ปุ่มตำแหน่งบนการ์ด (ไม่เกิน 4)",
-    "Domyślne": "ค่าเริ่มต้น"
+    "Domyślne": "ค่าเริ่มต้น",
+    "Kafelki w zakładce Ogrzewanie": "ไทล์ในแท็บระบบทำความร้อน",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "ปิดไทล์ที่คุณไม่ต้องการ บันทึกในบัญชี HA ของคุณ"
   }
 }

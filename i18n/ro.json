@@ -1250,7 +1250,9 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Senzorii fără citire sunt ascunși. Afișați-i din „Personalizează”.",
     "Domowy komfort": "Confort acasă",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Butoane de poziție pe card (cel mult 4)",
-    "Domyślne": "Implicit"
+    "Domyślne": "Implicit",
+    "Kafelki w zakładce Ogrzewanie": "Plăci în fila Încălzire",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Dezactivați plăcile de care nu aveți nevoie. Salvat în contul dvs. HA."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

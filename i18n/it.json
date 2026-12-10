@@ -1252,6 +1252,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "I sensori senza lettura sono nascosti. Mostrali in “Personalizza”.",
     "Domowy komfort": "Comfort di casa",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Pulsanti di posizione sul riquadro (massimo 4)",
-    "Domyślne": "Predefiniti"
+    "Domyślne": "Predefiniti",
+    "Kafelki w zakładce Ogrzewanie": "Riquadri nella scheda Riscaldamento",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Disattiva i riquadri che non ti servono. Salvato nel tuo account HA."
   }
 }

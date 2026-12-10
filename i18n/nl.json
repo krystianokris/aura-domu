@@ -1249,6 +1249,8 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "De sensoren zonder meting zijn verborgen. Toon ze via „Aanpassen”.",
     "Domowy komfort": "Wooncomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positieknoppen op de tegel (maximaal 4)",
-    "Domyślne": "Standaard"
+    "Domyślne": "Standaard",
+    "Kafelki w zakładce Ogrzewanie": "Tegels op het tabblad Verwarming",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Zet tegels uit die je niet nodig hebt. Opgeslagen in je HA-account."
   }
 }
