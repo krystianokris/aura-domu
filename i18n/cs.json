@@ -1251,6 +1251,10 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Senzory bez hodnoty jsou skryté. Zobrazíte je v „Přizpůsobit”.",
     "Domowy komfort": "Domácí pohodlí",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačítka polohy na dlaždici (nejvýše 4)",
-    "Domyślne": "Výchozí"
+    "Domyślne": "Výchozí",
+    "Dzisiejszy odbiór": "Dnešní svoz",
+    "Cały dzień": "Celý den",
+    "do {t}": "do {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Po této hodině Aura ukáže další svoz místo dnešního."
   }
 }

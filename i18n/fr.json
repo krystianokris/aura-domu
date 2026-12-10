@@ -1223,6 +1223,10 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Les capteurs sans mesure sont masqués. Affichez-les dans « Personnaliser ».",
     "Domowy komfort": "Confort de la maison",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Boutons de position sur la tuile (4 au maximum)",
-    "Domyślne": "Par défaut"
+    "Domyślne": "Par défaut",
+    "Dzisiejszy odbiór": "Collecte du jour",
+    "Cały dzień": "Toute la journée",
+    "do {t}": "jusqu’à {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Après cette heure, Aura affiche la prochaine collecte au lieu de celle du jour."
   }
 }

@@ -1252,6 +1252,10 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "I sensori senza lettura sono nascosti. Mostrali in “Personalizza”.",
     "Domowy komfort": "Comfort di casa",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Pulsanti di posizione sul riquadro (massimo 4)",
-    "Domyślne": "Predefiniti"
+    "Domyślne": "Predefiniti",
+    "Dzisiejszy odbiór": "Raccolta di oggi",
+    "Cały dzień": "Tutto il giorno",
+    "do {t}": "fino alle {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Dopo quest’ora Aura mostra la prossima raccolta invece di quella di oggi."
   }
 }
