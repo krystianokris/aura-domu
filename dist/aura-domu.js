@@ -874,7 +874,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 
 /* ---------- zakładka Kosze ---------- */
 .bins-next{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;min-height:220px}
-.bins-next .card-body{justify-content:center}
+.bins-next .card-body{justify-content:center}#calendar-bins .bins-next + .bin-rows{margin-top:14px}
 .bin-art{display:flex;align-items:flex-end;gap:10px;padding:6px 6px 0 10px}
 .bin-art svg{width:86px;height:auto;overflow:visible;color:var(--ink)}
 .bins-next .bin-art svg{animation:bob 3.2s ease-in-out infinite}
