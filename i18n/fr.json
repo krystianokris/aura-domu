@@ -1225,7 +1225,7 @@
     "Przyciski pozycji na kafelku (najwyżej 4)": "Boutons de position sur la tuile (4 au maximum)",
     "Domyślne": "Par défaut",
     "Rodzaje odpadów": "Types de déchets",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nom, couleur et icône pour chaque type du calendrier. Champ vide : nom du calendrier.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Choisissez un type, puis son nom, sa couleur ou son icône. Champ vide : nom du calendrier.",
     "Kolor": "Couleur",
     "Nazwa": "Nom",
     "Przywróć: {n}": "Réinitialiser : {n}",
