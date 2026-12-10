@@ -1270,6 +1270,7 @@
     "choinki": "Weihnachtsbäume",
     "odpady wielkogabarytowe": "Sperrmüll",
     "elektroodpady": "Elektroschrott",
-    "odpady niebezpieczne": "Schadstoffe"
+    "odpady niebezpieczne": "Schadstoffe",
+    "Wybrane: {n}": "Gewählt: {n}"
   }
 }

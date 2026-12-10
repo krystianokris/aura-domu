@@ -1232,6 +1232,7 @@
     "Gotowanie": "Cooking",
     "Kąpiel": "Bath",
     "Pranie": "Laundry",
+    "Wybrane: {n}": "Chosen: {n}",
     "Rodzaje odpadów": "Waste types",
     "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Pick a type, then its name, colour or icon. Empty field: name from the calendar.",
     "Kolor": "Colour",
