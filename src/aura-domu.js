@@ -532,6 +532,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity[data-off=true] .entity-state{color:var(--muted);font-style:italic}
 .entity[data-off=true] .entity-icon{color:var(--symbol);opacity:.7}
 .note-line{color:var(--muted);font-size:11px;margin-top:8px;max-width:40ch}
+#settings .tile .note-line{margin-bottom:4px;min-width:0;overflow-wrap:anywhere}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .cards.blind-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
@@ -7921,7 +7922,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
       <p class="note-line">${T('Animacje')}</p><div class="modes">${anim('on','Zawsze','spark')}${anim('idle',this.idleDelay() < 6e4 ? T('Stop po {n} s bez dotyku',{n:Math.round(this.idleDelay() / 1000)}) : T('Stop po {n} min bez dotyku',{n:Math.round(this.idleDelay() / 6e4 * 10) / 10}),'clock')}${anim('off','Wyłączone','power')}</div>
-      <p class="note-line">${T('Szybkie menu w pokojach')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
+      <p class="note-line">${T('Szybkie menu w pokojach')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.')}</p>
       <p class="note-line">${T('Górna część Domu (zegar i kula)')}</p><div class="modes">${head('auto','Dopasuj do ekranu','spark')}${head('full','Duża','sun')}${head('compact','Mała','more')}${head('hidden','Ukryta','power')}</div>
       <p class="note-line">${T('Po ukryciu pokazuje się tylko przy zdarzeniu lub alarmie.')}</p>
@@ -7973,7 +7974,7 @@ class AuraDomu extends HTMLElement {
       ${line('Pokoje na Domu',strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),pickBtn('todo_lists',T('Wybierz listy')))}
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
-      ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Ukryty'],[true,'Widoczny']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
+      ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[true,'Widoczny'],[false,'Ukryty']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
       ${line('Kalendarze koszy',`${names(strList(U.bins_calendar),entLabel,'Automatycznie')}. ${T('Możesz wybrać kilka, np. osobny kalendarz dla każdego kosza.')}`,pickBtn('bins_calendar',T('Wybierz kalendarze')))}
