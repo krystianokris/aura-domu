@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.22
+
+- PL: **Kosze w zakładce Kalendarz:** gdy jest zakładka Kalendarz, kosze pokazują się w niej pod wydarzeniami, a osobna zakładka Kosze znika z menu. Karta Kosze na Domu zostaje. Osobną zakładkę przywrócisz w Ustawienia → Dom i domownicy → Gdzie pokazać kosze.
+- EN: **Bins in the Calendar tab:** when there is a Calendar tab, bins show there below the events and the separate Bins tab leaves the menu. The Bins card on Home stays. Bring the own tab back in Settings → Home and household → Where to show bins.
+- PL: **Rodzaje odpadów:** własna nazwa, kolor i ikona dla każdego rodzaju odpadów (Ustawienia → Rodzaje odpadów) i więcej rozpoznawanych rodzajów.
+- EN: **Waste types:** own name, colour and icon per waste type (Settings → Waste types) and more known types.
+- PL: **Układ:** przyciski i teksty nie zasłaniają innych elementów, także na małych ekranach.
+- EN: **Layout:** buttons and texts no longer cover other content, also on small screens.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.21
 
 - PL: **Kosze:** po dzisiejszym odbiorze można od razu pokazywać następny. Ustawienia → Dom i domownicy → Dzisiejszy odbiór: cały dzień (jak dotąd), do 9:00, do 12:00 albo do 15:00.

@@ -167,6 +167,9 @@
       "cover-slider.test.mjs",
       "settings-toggle-order.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.22 PRs #51 #71 #72": [
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
