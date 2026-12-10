@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.24
+
+- PL: **Ustawienia podzielone na sekcje:** zakładka Ustawienia ma teraz sześć przejrzystych sekcji — **Wygląd**, **Dom**, **Energia**, **Ogrzewanie**, **Urządzenia** i **Zaawansowane** (z Pulpitem i Home Assistant na dole). Przyciski skrótów na górze prowadzą prosto do sekcji, a wyszukiwarka ukrywa puste sekcje i znajduje sekcję także po jej nagłówku. Żadne ustawienia ani ich zapis się nie zmieniły.
+- EN: **Settings organised into sections:** the Settings tab now groups its tiles under six clear headings — **Appearance**, **Home**, **Energy**, **Heating**, **Devices** and **Advanced** (with Dashboard and Home Assistant at the bottom). The shortcut buttons at the top jump straight to each section, and search hides empty sections and also matches section headings. No settings or saved preferences changed.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.23
 
 - PL: **Pasek komunikatów na Domu:** nad „Teraz” pokazuje się pasek tylko z tym, co wymaga uwagi, i znika, gdy nic nie ma. Zbiera komunikaty Home Assistanta (`×` usuwa je także w HA), długo otwarte okna, drzwi i bramy (drzwi i bramy na czerwono jako ważne, okna na pomarańczowo jako ostrzeżenie), zakończone programy AGD, dostępne aktualizacje HA (tylko dla administratorów, domyślnie wyłączone) oraz własne czujniki, pomocniki i listy z szablonów.

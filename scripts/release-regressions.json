@@ -176,6 +176,12 @@
       "notices-sources.test.mjs",
       "notices-updates.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.24 Settings sections": [
+      "settings-sections.test.mjs",
+      "settings-toggle-order.test.mjs",
+      "settings-file.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
