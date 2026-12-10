@@ -11,11 +11,13 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Polski</b> · <a href="https://krystianokris.github.io/aura-domu/demo/">Demo w przeglądarce</a></p>
 
+<p align="center"><a href="https://buymeacoffee.com/krystianokris"><img alt="Postaw mi kawę" src="https://img.shields.io/badge/Postaw%20mi%20kaw%C4%99-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="40"></a><br><sub>Aura domu jest darmowa, a wszystkie funkcje są dostępne dla każdego. Jeśli Ci się podoba, możesz postawić mi kawę. To całkowicie dobrowolne. Pomysły, zgłoszenia błędów i tłumaczenia pomagają tak samo. Dziękuję!</sub></p>
+
 ![Aura domu — strona główna](docs/screenshots/home.webp)
 
 Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sceny zamiast zdjęć i kafelki, które przy wejściu na zakładkę wyłaniają się z wklęsłych dołków. Działa na komputerze, tablecie na ścianie i telefonie.
 
-> **Wersja 0.10 (beta).** Czekam na opinie i pomysły — [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Interfejs jest **po polsku, angielsku, niemiecku, rumuńsku, holendersku, francusku, czesku, szwedzku, włosku, grecku, duńsku, tajsku i słowacku**. Karta bierze język z profilu użytkownika HA, a gdy nie jest dostępny, używa angielskiego. Możesz też ustawić `language: pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el` albo `da` lub wybrać język na danym urządzeniu w **Ustawieniach**. Chcesz dodać swój język? Zobacz [przewodnik dla tłumaczy](i18n/README.md) (po angielsku).
+> **Wersja 0.10 (beta).** Czekam na opinie i pomysły — [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Interfejs jest **po polsku, angielsku, niemiecku, rumuńsku, holendersku, francusku, czesku, szwedzku, włosku, grecku, duńsku, tajsku, słowacku, rosyjsku i portugalsku**. Karta bierze język z profilu użytkownika HA, a gdy nie jest dostępny, używa angielskiego. Możesz też ustawić `language: pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el` albo `da` lub wybrać język na danym urządzeniu w **Ustawieniach**. Chcesz dodać swój język? Zobacz [przewodnik dla tłumaczy](i18n/README.md) (po angielsku).
 
 ## Spis treści
 [Co potrafi](#co-potrafi) · [Instalacja](#instalacja) · [Start bez konfiguracji](#start-bez-konfiguracji) · [Konfiguracja](#konfiguracja) · [Opcje](#wszystkie-opcje) · [Pełny ekran](#pulpit-na-cały-ekran) · [FAQ](#faq)
@@ -37,11 +39,15 @@ Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cał
 | ![](docs/screenshots/rooms.webp) | ![](docs/screenshots/room.webp) | ![](docs/screenshots/mobile-room.webp) |
 
 ### Klimat i Ogrzewanie
-Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacje** mają własny panel zbudowany z tego, co urządzenie podaje w HA: tryby (Grzej, Chłodź, Osusz, Wentylator, Auto…), nawiew, kierunek góra–dół i lewo–prawo, presety (Eco, Turbo, Sen…) i włącznik. **Ogrzewanie** pokazuje kocioł (płomień i przepływ w rurach, gdy grzeje), obiegi pokoi z zaworami i podłogówką, tryby **Auto / Komfort / Eco / Boost** (zmiana dopiero po drugim stuknięciu), gaz dziś i czas pracy kotła z historii.
+Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacje** mają własny panel zbudowany z tego, co urządzenie podaje w HA: tryby (Grzej, Chłodź, Osusz, Wentylator, Auto…), nawiew, kierunek góra–dół i lewo–prawo, presety (Eco, Turbo, Sen…) i włącznik. **Ogrzewanie** pokazuje kocioł (płomień i przepływ w rurach, gdy grzeje), obiegi pokoi z zaworami i podłogówką, tryby **Auto / Komfort / Eco / Boost** (zmiana dopiero po drugim stuknięciu), gaz dziś i czas pracy kotła z historii. W **mieszkaniu bez własnego kotła** (same głowice grzejników) zakładka pokazuje tylko pokoje: przegląd ze średnią temperaturą, pokojami, które proszą o ciepło, i najchłodniejszym pokojem, otwarcie zaworu w każdym pokoju i te same tryby dla wszystkich pokoi.
 
 | Klimat | Ogrzewanie |
 |---|---|
 | ![](docs/screenshots/climate.webp) | ![](docs/screenshots/heating.webp) |
+
+| Ogrzewanie w mieszkaniu (same głowice, bez kotła) |
+|---|
+| ![](docs/screenshots/heating-flat.webp) |
 
 ### Rolety
 Osobna zakładka (pojawia się, gdy dom ma rolety): każda roleta jako rysowane okno z roletą opuszczoną do prawdziwej pozycji, suwak pozycji i ▲ ■ ▼, pogrupowane po pokojach i piętrach, do tego **Otwórz wszystkie / 50% / Zamknij wszystkie**. Bramy i drzwi garażowe zostają na Ochronie, więc „Zamknij wszystkie” nigdy ich nie rusza. Na ekranie Dom pojawia się kafelek **Rolety** obok Świateł, Klimatu, Energii i Ochrony.
@@ -56,7 +62,7 @@ Rysowana, animowana scena: słońce, księżyc z gwiazdami, chmury, deszcz, śni
 | ![](docs/screenshots/weather.webp) | ![](docs/screenshots/weather-dark.webp) |
 
 ### Kalendarz
-Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…) na 14 dni, pogrupowane po dniach: wydarzenia całodniowe i kilkudniowe, godzina i miejsce, kolor każdego kalendarza i znacznik *teraz*. Najbliższe dzisiejsze wydarzenie widać też na ekranie Dom. Karta sama bierze wszystkie encje `calendar.*` (oprócz harmonogramu koszy) — albo wybierz je w `calendar`.
+Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…) na 14 dni, pogrupowane po dniach: wydarzenia całodniowe i kilkudniowe, godzina i miejsce, kolor każdego kalendarza i znacznik *teraz*. Najbliższe dzisiejsze wydarzenie widać też na ekranie Dom. Listę najbliższych wydarzeń na Domu włączysz w **Ustawienia → Karty na Domu → Kalendarz** (albo dodając `calendar` do listy `overview` w YAML); karta bierze te same kalendarze co zakładka (**Ustawienia → Dom i domownicy → Wybierz kalendarze**). Karta sama bierze wszystkie encje `calendar.*` (oprócz harmonogramu koszy) — albo wybierz je w `calendar`.
 
 ### Energia, Ochrona, Kosze
 **Energia** — moc teraz, prąd, gaz i woda, cena, zużycie urządzeń. **Ochrona** — tryb ochrony, okna, wycieki, czad, ruch, kamery i baterie czujników (słabe na czerwono). **Kosze** — odbiory z [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule): rysowane kosze w kolorach, „co wystawić”, kiedy i podpowiedź „wystaw w poniedziałek wieczorem”.
@@ -106,7 +112,7 @@ persons:                       # opcjonalnie; domyślnie wszystkie person.* (alb
 ![Osoby](docs/screenshots/persons.webp)
 
 ### Ustawienia
-Motyw (jasny, ciemny, jak w systemie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania i wejście do ustawień Home Assistanta.
+Motyw (jasny, ciemny, jak w systemie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania, **kopia ustawień** (do schowka albo jako plik `.json`, wczytanie z tekstu lub z pliku; kopia zapasowa Home Assistanta też je zawiera) i wejście do ustawień Home Assistanta.
 
 ![Ustawienia](docs/screenshots/settings.webp)
 
@@ -127,7 +133,7 @@ Marketplace i HACS same dodają zasób pulpitu i informują o nowych wersjach. J
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.13`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.20`, typ **Moduł JavaScript**.
 3. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
 ### Dodanie pulpitu
@@ -151,7 +157,7 @@ Samo `type: custom:aura-domu` wystarczy, żeby zobaczyć cały pulpit. Karta bud
 |---|---|
 | **Pokoje** | Każdy obszar: światła (także przełączniki z „światło / lamp / LED” w nazwie, oprócz gniazdek i nazw wskazujących inne urządzenie, np. czajnik albo wentylator), wentylatory, termostaty, multimedia, **kamery** (z podglądem), okna i drzwi, czujniki zalania, ruchu i czadu, oczyszczacze. Temperatura i wilgotność z czujnika pokojowego. Encje diagnostyczne i ukryte są pomijane.; roboty sprzątające oraz pralki, suszarki, zmywarki, ekspresy do kawy i piekarniki z czujnikiem stanu. Wykrywanie działa w każdym języku: Home Connect, Miele i podobne integracje rozpoznaje klucz tłumaczenia czujnika albo jego stany cyklu (`run`, `finished`…), nazwy urządzeń po polsku, angielsku i niemiecku są rozumiane, a modele Bosch/Siemens bez wymownej nazwy rozpoznaje kod modelu. Stan jest tłumaczony przez Home Assistant, a koniec programu pokazuje zdarzenie (*Zmywanie zakończone*, *Kawa gotowa*…). Karta AGD pokazuje drzwi, start, czas trwania, koniec, postęp, wybór programu ze Startem (tylko gdy urządzenie pozwala na zdalny start) oraz Stop/Pauzę w trakcie programu; wartości niedostępne w spoczynku są ukryte. Sprawdzone na prawdziwym sprzęcie ze zmywarką Siemens (Home Connect); pralki, suszarki, ekspresy, piekarniki oraz integracje Miele, SmartThings i LG ThinQ są pokryte testami na realistycznych zestawach encji, opinie z prawdziwych urządzeń mile widziane. |
 | **Ochrona** | Okna, wycieki, czad, ruch, kamery i alarm ze wszystkich obszarów oraz baterie tych czujników.; zamki, bramy i drzwi garażowe; domownicy (`person`). |
-| **Ogrzewanie** | Termostaty grzewcze (bez klimatyzatorów), jeden obieg na pokój, podłogówka osobno. Główny termostat rozpoznany po integracji (np. Nest, Ecobee, Tado). |
+| **Ogrzewanie** | Termostaty grzewcze (bez klimatyzatorów), jeden obieg na pokój, podłogówka osobno. Główny termostat rozpoznany po integracji (np. Nest, Ecobee, Tado). Gdy w HA nie ma źródła ciepła (integracji kotła ani pompy ciepła, termostatu sterującego kotłem jak Nest czy Ecobee, gazu w `energy_page`, encji nazwanej jak kocioł lub palnik), zakładka powstaje bez karty kotła (`system: rooms`) niezależnie od modelu termostatów i jest domyślnie ukryta, bo Klimat pokazuje już każdy termostat; włączysz ją w Ustawieniach → Zakładki w menu. **Ustawienia → Rodzaj domu** (Automatycznie / Dom z kotłem / Mieszkanie bez kotła) ma pierwszeństwo przed rozpoznaniem. |
 | **Pogoda, Kalendarz, Kosze, F1** | Gdy masz encję pogody, kalendarz, Waste Collection Schedule (albo własne `bins.schedule`) albo F1 Sensor. |
 
 > Przypisz urządzenia do obszarów (**Ustawienia → Obszary**), a pokoje ułożą się same.
@@ -241,8 +247,9 @@ Więcej przykładów:
 | `energy_page.invert` | Czujniki mocy liczące odwrotnie (np. magazyn, który pokazuje plus przy ładowaniu). To samo co przycisk ⇅ w **Ustawienia → Czujniki energii**, gdzie wybierzesz też czujniki mocy bez YAML. |
 | `energy_page.forecast` | Kafelek prognozy PV na zakładce Energia: dziś, reszta dnia, jutro i pojutrze, obok tego, co panele dały dotąd (z panelu Energia HA). Aura sama znajduje **Forecast.Solar**, **Solcast** i **Open-Meteo Solar Forecast** (kilka połaci Forecast.Solar sumuje). Własne czujniki: `{today, remaining, tomorrow, day_3, power_now, next_hour}` (kWh albo W). `forecast: false` ukrywa kafelek; każdy może go też wyłączyć w **Ustawienia → Prognoza PV**. |
 | `energy_page.ev` | Samochody: `[{name, soc, power, range, charging}]`. Tesle i inne auta w HA są wykrywane same. Dodaj dowolne z `subtitle, charge_limit, time_to_full, energy_added, plugged_in, state, shift_state, speed, location, locked, sentry, openings {etykieta: encja}, inside_temp, outside_temp, climate_on, tyres {fl, fr, rl, rr}, tyre_unit (bar, psi, kpa), tyre_warnings, odometer, software, update, charger_status, image`, a zakładka Energia pokaże pełną kartę auta z rysunkiem i animacją ładowania oraz jazdy. `card: false` zostawia mały kafelek; `ev: false` ukrywa auta. |
-| `heating_page.boiler_on_power` | Gdy `boiler:` to czujnik mocy (np. Shelly 1PM), kocioł liczy się jako grzejący dopiero powyżej tylu watów. Domyślnie 30. `pump_name` nadaje wierszowi `pump:` własną nazwę. |
-| `bins` | `{calendar, sensor, types, schedule}` — Waste Collection Schedule jest wykrywany sam. **Bez integracji?** Użyj `schedule`: lista koszy z `color`, `type`, `start` (pierwszy odbiór) i `every` (co ile dni) albo `weeks`, albo pojedyncze `dates` — zobacz [`examples/bins.yaml`](examples/bins.yaml). |
+| `heating_page.boiler_on_power` | Gdy `boiler:` to czujnik mocy (np. Shelly 1PM), kocioł liczy się jako grzejący dopiero powyżej tylu watów. Domyślnie 30. `pump_name` nadaje wierszowi `pump:` własną nazwę. Gdy jest `pump:`, aktywne obiegi idą za pompą, więc palnik włączający się i wyłączający nie miga obiegami. Kafelek „Gaz dziś” pokazuje się tylko, gdy jest gaz (`gas_kwh`, `energy_page.gas_today_kwh` albo gaz w panelu Energia HA). `comfort` / `eco` (domyślnie 22/21 i 18/18 °C) ustawiają wszystkie termostaty, więc dopasuj je do swoich ustawień. |
+| `heating_page.system` | `boiler` (domyślnie przy własnym `heating_page`): karta kotła, obiegi i czas pracy kotła. `rooms`: same termostaty pokojowe, dla mieszkania albo ciepła sieciowego bez kotła w HA. `auto`: wybór jak w konfiguracji automatycznej. Ustawione tutaj ma pierwszeństwo przed Ustawieniami → Rodzaj domu. |
+| `bins` | `{calendar, sensor, types, schedule}` — Waste Collection Schedule jest wykrywany sam. `calendar` to jeden kalendarz albo lista (np. osobny kalendarz dla każdego koloru kosza); także w **Ustawienia → Kalendarze koszy**. **Bez integracji?** Użyj `schedule`: lista koszy z `color`, `type`, `start` (pierwszy odbiór) i `every` (co ile dni) albo `weeks`, albo pojedyncze `dates` — zobacz [`examples/bins.yaml`](examples/bins.yaml). |
 | `f1` | Nadpisanie encji F1 Sensor, np. `{led: automation.flagi_f1}`. |
 | `calendar` | `{entities, days}` — kalendarze zakładki Kalendarz (`entity`, `name`, `color`), domyślnie wszystkie `calendar.*` oprócz harmonogramu koszy; `days` 1–60 (domyślnie 14); `calendar: false` wyłącza zakładkę. |
 | `light_switches` | Przełączniki, które sterują światłem, ale nie są rozpoznawane automatycznie (nie mają w nazwie „światło / lampa / LED” albo to lampa w inteligentnym gniazdku), np. `[switch.sonoff_1, switch.kuchnia_sciana]`. Pokazują się jako światła w swoim obszarze, obok tych rozpoznanych po nazwie. Każdy musi mieć przypisany obszar. Przy własnej liście `rooms` dopisz przełącznik do `lights` w danym pokoju. |
@@ -280,7 +287,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Aktualizacja podmienia tylko `aura-domu.js`, więc nie zmieniaj tego pliku ręcznie: zmiany wpisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.13`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.20`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |
@@ -309,13 +316,15 @@ Do ustawień HA wchodzisz wtedy z zakładki **Ustawienia** karty. Żeby edytowa�
 
 **Widzę „Custom element doesn't exist: aura-domu”.** Przeglądarka ma starą wersję w pamięci. Zrób twarde odświeżenie (Ctrl+Shift+R); przy instalacji ręcznej zmień `?v=` w adresie zasobu.
 
+**W przeglądarce działa, a w aplikacji Home Assistant widzę błąd albo starą wersję.** Aplikacja trzyma własną kopię plików pulpitu. Wyczyść ją: **Android:** menu boczne → Ustawienia → Aplikacja towarzysząca → Rozwiązywanie problemów → **Reset frontend cache**. **iPhone/iPad:** menu boczne → Konfiguracja aplikacji → Debugowanie → **Reset frontend cache**. Potem zamknij aplikację całkowicie i otwórz ponownie. Przy instalacji ręcznej po każdej aktualizacji zmień też `?v=` w adresie zasobu.
+
 **Nie widzę jakiejś zakładki.** Zakładka bez danych chowa się sama (np. Kosze bez Waste Collection Schedule). Sprawdź też **Ustawienia → Zakładki w menu**.
 
 **Karta pokazuje za dużo albo za mało w pokoju.** W trybie automatycznym bierze encje z obszarów. Skopiuj **Gotową konfigurację**, usuń zbędne i dopisz brakujące — wtedy pokazuje tylko Twoją listę.
 
 **Pogoda pokazuje „pochmurno”, a pada.** Integracje pogody (np. met.no) to prognoza, nie pomiar. Karta bierze opady z prognozy na bieżącą godzinę, ale czujnik deszczu dałby dokładny stan.
 
-**Czy karta coś zmienia w HA sama?** Nie. Steruje tylko tym, co klikniesz. Zmiana trybu ogrzewania wymaga drugiego stuknięcia. Karta nigdy nie zmienia konfiguracji Twojego pulpitu.
+**Czy karta coś zmienia w HA sama?** Nie. Steruje tylko tym, co klikniesz. Otwarcie bramy, drzwi lub zamka oraz start i stop urządzenia AGD wymagają drugiego stuknięcia. Karta nigdy nie zmienia konfiguracji Twojego pulpitu.
 
 ## Opinie i propozycje
 To wersja beta — każda uwaga pomaga: [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Przy błędzie dołącz wersję karty (konsola przeglądarki pokazuje `AURA-DOMU v…`), wersję HA i fragment konfiguracji — bez haseł i tokenów.
@@ -323,11 +332,9 @@ To wersja beta — każda uwaga pomaga: [zgłoś błąd albo zaproponuj zmianę]
 ## 💛 Podziękowania
 Dziękuję osobom, które pomagają ulepszać Aurę domu:
 
+- **Sebastian Plesh** ([@phx2k5](https://github.com/phx2k5)): współtwórca Aury domu. Tworzy nowe funkcje i poprawki w pull requestach na GitHubie, uzupełnia tłumaczenia i zamienia pomysły oraz uwagi użytkowników w konkretne ulepszenia.
 - **Michael Dias**: za testowanie Aury, znajdowanie błędów, szczegółowe uwagi i świetne pomysły.
 - **Leszek Koźmiński**: za sugestie, podpowiedzi i pomysły, dzięki którym Aura jest lepsza.
-
-## ☕ Wsparcie projektu
-Aura domu jest darmowa, a wszystkie funkcje są dostępne dla każdego. Jeśli Ci się podoba, możesz [postawić mi kawę](https://buymeacoffee.com/krystianokris). To całkowicie dobrowolne. Pomysły, zgłoszenia błędów i tłumaczenia pomagają tak samo. Dziękuję!
 
 ## Licencja
 [MIT](LICENSE)
