@@ -1257,6 +1257,11 @@
     "W kalendarzu: {n}": "Dans le calendrier : {n}",
     "Dodaj rodzaj": "Ajouter un type",
     "Słowo z nazwy terminu, np. Bio": "Mot du nom de l'événement, p. ex. Bio",
-    "Słowo kluczowe: {n}": "Mot-clé : {n}"
+    "Słowo kluczowe: {n}": "Mot-clé : {n}",
+    "w zakładce Kalendarz": "dans l'onglet Calendrier",
+    "Gdzie pokazać kosze": "Où afficher les poubelles",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sans onglet à part, le menu est plus court. La carte d'accueil reste.",
+    "W zakładce Kalendarz": "Dans l'onglet Calendrier",
+    "Osobna zakładka": "Onglet à part"
   }
 }

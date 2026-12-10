@@ -1286,6 +1286,11 @@
     "W kalendarzu: {n}": "Nel calendario: {n}",
     "Dodaj rodzaj": "Aggiungi tipo",
     "Słowo z nazwy terminu, np. Bio": "Parola dal nome dell'evento, es. Umido",
-    "Słowo kluczowe: {n}": "Parola chiave: {n}"
+    "Słowo kluczowe: {n}": "Parola chiave: {n}",
+    "w zakładce Kalendarz": "nella scheda Calendario",
+    "Gdzie pokazać kosze": "Dove mostrare i bidoni",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Senza una scheda propria il menu è più corto. La scheda in Home resta.",
+    "W zakładce Kalendarz": "Nella scheda Calendario",
+    "Osobna zakładka": "Scheda propria"
   }
 }

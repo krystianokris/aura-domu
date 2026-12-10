@@ -1283,6 +1283,11 @@
     "W kalendarzu: {n}": "Im Kalender: {n}",
     "Dodaj rodzaj": "Art hinzufügen",
     "Słowo z nazwy terminu, np. Bio": "Wort aus dem Terminnamen, z. B. Bio",
-    "Słowo kluczowe: {n}": "Stichwort: {n}"
+    "Słowo kluczowe: {n}": "Stichwort: {n}",
+    "w zakładce Kalendarz": "im Reiter Kalender",
+    "Gdzie pokazać kosze": "Wo Mülltonnen anzeigen",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Ohne eigenen Reiter bleibt das Menü kürzer. Die Kachel auf Zuhause bleibt.",
+    "W zakładce Kalendarz": "Im Reiter Kalender",
+    "Osobna zakładka": "Eigener Reiter"
   }
 }

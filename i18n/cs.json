@@ -1285,6 +1285,11 @@
     "W kalendarzu: {n}": "V kalendáři: {n}",
     "Dodaj rodzaj": "Přidat druh",
     "Słowo z nazwy terminu, np. Bio": "Slovo z názvu události, např. Bio",
-    "Słowo kluczowe: {n}": "Klíčové slovo: {n}"
+    "Słowo kluczowe: {n}": "Klíčové slovo: {n}",
+    "w zakładce Kalendarz": "na kartě Kalendář",
+    "Gdzie pokazać kosze": "Kde zobrazit popelnice",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Bez vlastní karty je menu kratší. Dlaždice na Domů zůstane.",
+    "W zakładce Kalendarz": "Na kartě Kalendář",
+    "Osobna zakładka": "Vlastní karta"
   }
 }

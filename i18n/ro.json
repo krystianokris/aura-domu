@@ -1284,7 +1284,12 @@
     "W kalendarzu: {n}": "În calendar: {n}",
     "Dodaj rodzaj": "Adaugă tip",
     "Słowo z nazwy terminu, np. Bio": "Cuvânt din numele evenimentului, de ex. Bio",
-    "Słowo kluczowe: {n}": "Cuvânt cheie: {n}"
+    "Słowo kluczowe: {n}": "Cuvânt cheie: {n}",
+    "w zakładce Kalendarz": "în fila Calendar",
+    "Gdzie pokazać kosze": "Unde se afișează pubelele",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Fără filă proprie meniul e mai scurt. Cardul de pe Acasă rămâne.",
+    "W zakładce Kalendarz": "În fila Calendar",
+    "Osobna zakładka": "Filă proprie"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

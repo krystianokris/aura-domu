@@ -1257,6 +1257,11 @@
     "W kalendarzu: {n}": "No calendário: {n}",
     "Dodaj rodzaj": "Adicionar tipo",
     "Słowo z nazwy terminu, np. Bio": "Palavra do nome do evento, p. ex. Bio",
-    "Słowo kluczowe: {n}": "Palavra-chave: {n}"
+    "Słowo kluczowe: {n}": "Palavra-chave: {n}",
+    "w zakładce Kalendarz": "no separador Calendário",
+    "Gdzie pokazać kosze": "Onde mostrar os contentores",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sem separador próprio o menu fica mais curto. O cartão em Casa mantém-se.",
+    "W zakładce Kalendarz": "No separador Calendário",
+    "Osobna zakładka": "Separador próprio"
   }
 }

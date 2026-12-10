@@ -1283,6 +1283,11 @@
     "W kalendarzu: {n}": "In de kalender: {n}",
     "Dodaj rodzaj": "Soort toevoegen",
     "Słowo z nazwy terminu, np. Bio": "Woord uit de afspraaknaam, bijv. GFT",
-    "Słowo kluczowe: {n}": "Trefwoord: {n}"
+    "Słowo kluczowe: {n}": "Trefwoord: {n}",
+    "w zakładce Kalendarz": "in het tabblad Agenda",
+    "Gdzie pokazać kosze": "Waar containers tonen",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Zonder eigen tabblad blijft het menu korter. De kaart op Thuis blijft.",
+    "W zakładce Kalendarz": "In het tabblad Agenda",
+    "Osobna zakładka": "Eigen tabblad"
   }
 }

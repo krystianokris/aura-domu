@@ -1257,6 +1257,11 @@
     "W kalendarzu: {n}": "Στο ημερολόγιο: {n}",
     "Dodaj rodzaj": "Προσθήκη είδους",
     "Słowo z nazwy terminu, np. Bio": "Λέξη από το όνομα του γεγονότος, π.χ. Bio",
-    "Słowo kluczowe: {n}": "Λέξη-κλειδί: {n}"
+    "Słowo kluczowe: {n}": "Λέξη-κλειδί: {n}",
+    "w zakładce Kalendarz": "στην καρτέλα Ημερολόγιο",
+    "Gdzie pokazać kosze": "Πού εμφανίζονται οι κάδοι",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Χωρίς δική τους καρτέλα το μενού είναι πιο σύντομο. Η κάρτα στην Αρχική μένει.",
+    "W zakładce Kalendarz": "Στην καρτέλα Ημερολόγιο",
+    "Osobna zakładka": "Δική τους καρτέλα"
   }
 }
