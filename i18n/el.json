@@ -1165,6 +1165,10 @@
     "Przewiń zakładki w lewo": "Κύλιση καρτελών αριστερά",
     "Przewiń zakładki w prawo": "Κύλιση καρτελών δεξιά",
     "Kalendarz koszy": "Ημερολόγιο απορριμμάτων",
+    "Dzisiejszy odbiór": "Σημερινή αποκομιδή",
+    "Cały dzień": "Όλη μέρα",
+    "do {t}": "έως {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Μετά από αυτή την ώρα το Aura δείχνει την επόμενη αποκομιδή αντί για τη σημερινή.",
     "Kalendarze koszy": "Ημερολόγια απορριμμάτων",
     "Możesz wybrać kilka, np. osobny kalendarz dla każdego kosza.": "Μπορείτε να επιλέξετε πολλά, π.χ. ένα ημερολόγιο για κάθε κάδο.",
     "Temperatura na zewnątrz": "Εξωτερική θερμοκρασία",
@@ -1223,6 +1227,10 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Οι αισθητήρες χωρίς μέτρηση είναι κρυμμένοι. Εμφανίστε τους στο «Προσαρμογή».",
     "Domowy komfort": "Οικιακή άνεση",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Κουμπιά θέσης στο πλακίδιο (έως 4)",
-    "Domyślne": "Προεπιλογή"
+    "Domyślne": "Προεπιλογή",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "Το «{n}» μοιάζει με λάμπα. Να εμφανίζεται ως φως;",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Εμφανίζεται ως φως. Μπορείτε να το αλλάξετε στο «Προσαρμογή».",
+    "Kafelki w zakładce Ogrzewanie": "Πλακίδια στην καρτέλα Θέρμανση",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Απενεργοποιήστε τα πλακίδια που δεν χρειάζεστε. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }
