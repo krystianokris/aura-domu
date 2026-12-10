@@ -1392,7 +1392,12 @@
     "Ostrzeżenie": "Avertizare",
     "Ważne": "Important",
     "Wybrane": "Ales",
-    "Ważność: {n}": "Importanță: {n}"
+    "Ważność: {n}": "Importanță: {n}",
+    "Dostępne aktualizacje: {n}": "Actualizări disponibile: {n}",
+    "Koniec programu: do zamknięcia": "Program terminat: până la închidere",
+    "Bez tego komunikat znika po 12 godz.": "Altfel notificarea dispare după 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Doar pentru administratori. Atingerea deschide Setări → Actualizări.",
+    "Aktualizacje": "Actualizări"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

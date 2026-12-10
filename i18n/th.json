@@ -1379,6 +1379,11 @@
     "Ostrzeżenie": "คำเตือน",
     "Ważne": "สำคัญ",
     "Wybrane": "เลือกแล้ว",
-    "Ważność: {n}": "ความสำคัญ: {n}"
+    "Ważność: {n}": "ความสำคัญ: {n}",
+    "Dostępne aktualizacje: {n}": "มีอัปเดต: {n}",
+    "Koniec programu: do zamknięcia": "โปรแกรมเสร็จ: จนกว่าจะปิด",
+    "Bez tego komunikat znika po 12 godz.": "มิฉะนั้นข้อความแจ้งจะหายไปหลัง 12 ชม.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "สำหรับผู้ดูแลระบบเท่านั้น แตะเพื่อเปิด การตั้งค่า → อัปเดต",
+    "Aktualizacje": "อัปเดต"
   }
 }

@@ -1394,6 +1394,11 @@
     "Ostrzeżenie": "Avviso",
     "Ważne": "Importante",
     "Wybrane": "Scelto",
-    "Ważność: {n}": "Importanza: {n}"
+    "Ważność: {n}": "Importanza: {n}",
+    "Dostępne aktualizacje: {n}": "Aggiornamenti disponibili: {n}",
+    "Koniec programu: do zamknięcia": "Fine programma: fino alla chiusura",
+    "Bez tego komunikat znika po 12 godz.": "Altrimenti l’avviso scompare dopo 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Solo per amministratori. Toccando si apre Impostazioni → Aggiornamenti.",
+    "Aktualizacje": "Aggiornamenti"
   }
 }

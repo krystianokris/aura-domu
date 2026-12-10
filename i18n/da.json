@@ -1365,6 +1365,11 @@
     "Ostrzeżenie": "Advarsel",
     "Ważne": "Vigtigt",
     "Wybrane": "Valgt",
-    "Ważność: {n}": "Vigtighed: {n}"
+    "Ważność: {n}": "Vigtighed: {n}",
+    "Dostępne aktualizacje: {n}": "Opdateringer tilgængelige: {n}",
+    "Koniec programu: do zamknięcia": "Program færdigt: indtil det lukkes",
+    "Bez tego komunikat znika po 12 godz.": "Ellers forsvinder beskeden efter 12 t.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Kun for administratorer. Tryk åbner Indstillinger → Opdateringer.",
+    "Aktualizacje": "Opdateringer"
   }
 }

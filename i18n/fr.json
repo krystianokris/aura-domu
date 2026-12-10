@@ -1365,6 +1365,11 @@
     "Ostrzeżenie": "Avertissement",
     "Ważne": "Important",
     "Wybrane": "Choisi",
-    "Ważność: {n}": "Importance : {n}"
+    "Ważność: {n}": "Importance : {n}",
+    "Dostępne aktualizacje: {n}": "Mises à jour disponibles : {n}",
+    "Koniec programu: do zamknięcia": "Fin de programme : jusqu’à fermeture",
+    "Bez tego komunikat znika po 12 godz.": "Sinon l’alerte disparaît après 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Réservé aux administrateurs. Un appui ouvre Paramètres → Mises à jour.",
+    "Aktualizacje": "Mises à jour"
   }
 }

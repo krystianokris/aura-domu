@@ -1276,6 +1276,11 @@
     "Ostrzeżenie": "Varovanie",
     "Ważne": "Dôležité",
     "Wybrane": "Zvolené",
-    "Ważność: {n}": "Dôležitosť: {n}"
+    "Ważność: {n}": "Dôležitosť: {n}",
+    "Dostępne aktualizacje: {n}": "Dostupné aktualizácie: {n}",
+    "Koniec programu: do zamknięcia": "Koniec programu: do zatvorenia",
+    "Bez tego komunikat znika po 12 godz.": "Inak upozornenie zmizne po 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Len pre správcov. Ťuknutie otvorí Nastavenia → Aktualizácie.",
+    "Aktualizacje": "Aktualizácie"
   }
 }
