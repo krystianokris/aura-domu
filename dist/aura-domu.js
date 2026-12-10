@@ -4486,7 +4486,7 @@ class AuraDomu extends HTMLElement {
     const {rows,rooms} = this.getModel();
     const binsMerged = this.binsInCalendar();
     // old links and bookmarks to the Bins tab open the Calendar tab, where the bins are now
-    if (this.ui.page === 'bins' && binsMerged) { Object.assign(this.ui,{page:'calendar',area:''}); if (location.hash !== `#${pages.calendar}`) history.replaceState(null,'',`#${pages.calendar}`); this.binsJump = true; }
+    if (this.ui.page === 'bins' && binsMerged) { Object.assign(this.ui,{page:'calendar',area:''}); if (location.hash !== `#${pages.calendar}`) history.replaceState(null,'',`#${pages.calendar}`); }
     const tabKey = this.ui.page === 'room' ? 'rooms' : this.ui.page;
     if (tabNames[tabKey] && !this.tabVisible(tabKey)) {
       this.stopSectionEnter();
@@ -7107,7 +7107,6 @@ class AuraDomu extends HTMLElement {
     const body = list.length ? (({next,per})=>`${next}${per}`)(this.binParts(list))
       : `<p class="empty">${T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Kalendarz nie ma żadnych przyszłych odbiorów.')}</p>`;
     this.setHTML('#calendar-bins',this.block('Kosze','bin',body));
-    if (this.binsJump) { this.binsJump = false; requestAnimationFrame(()=>{ const el = this.$('#calendar-bins'); if (!el) return; el.style.scrollMarginTop = `${this.headerOffset() + (this.$('.top')?.offsetHeight || 0) + 12}px`; el.scrollIntoView({block:'start',behavior:'instant'}); }); }
   }
 
   /* ---------- zakładka Kalendarz (kalendarze HA: Google, CalDAV, lokalny…) ---------- */
