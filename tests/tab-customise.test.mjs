@@ -289,6 +289,5 @@ test('Domowy komfort ma piktogramy na kafelkach pokoi, a Rolety mają pasujący 
   assert.match(hero, /data-scene="covers"[\s\S]*class="wx-scene illustration scene-img scene-dark"/);
   const h = makeHass({entities:[{id:'cover.roleta_salon', name:'Roleta Salon', area:'salon', state:'open', attrs:{current_position:75}}]});
   const blind = cardWith(h, {rooms:[{id:'salon', name:'Salon', covers:['cover.roleta_salon']}]}).blindTile({entity:'cover.roleta_salon'}, 'Salon');
-  assert.match(blind, /class="blind-art" viewBox="0 0 140 94"/);
-  assert.match(blind, /class="frame"[^>]*rx="10"/);
+  assert.match(blind, /class="blind-art"[\s\S]*class="blind-well"[\s\S]*class="blind-shutter"[\s\S]*class="blind-sill"/);
 });
