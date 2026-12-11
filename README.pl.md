@@ -25,7 +25,7 @@ Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sce
 ## Co potrafi
 
 ### Dom
-Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokojach, tempo pulsowania od poboru prądu, czerwień oznacza alarm. Pod spodem sceny, kafelki *Teraz* (światła z „Zgaś wszystkie”, termostat, energia z wykresem, ochrona) i pokoje. Zdarzenia — dzwonek, wyciek, czad, koniec prania — pojawiają się na kuli. Gdy jutro jest odbiór śmieci albo trwa weekend F1, pokazuje się przypomnienie.
+Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokojach, tempo pulsowania od poboru prądu, czerwień oznacza alarm. Pod spodem sceny, kafelki *Teraz* (światła z „Zgaś wszystkie”, termostat, energia z wykresem, ochrona) i pokoje. Zdarzenia — dzwonek, wyciek, czad, koniec prania — pojawiają się na kuli. Gdy jutro jest odbiór śmieci albo trwa weekend F1, pokazuje się przypomnienie. Pasek **Komunikaty** nad *Teraz* pokazuje tylko to, co wymaga uwagi: komunikaty Home Assistanta (× usuwa je w HA), okna i drzwi otwarte dłużej niż 5 minut, koniec programu AGD i własne czujniki albo pomocników (np. „poczta w skrzynce”). Znika, gdy nic nie ma; każde źródło wyłączysz w **Ustawienia → Komunikaty na Domu**.
 
 | Jasny | Ciemny | Telefon |
 |---|---|---|
@@ -81,10 +81,12 @@ Dane z **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)**, darmowej 
 
 Jak zacząć: zainstaluj Team Tracker i dodaj drużynę w Aurze: **Ustawienia → Sport → Dodaj drużynę** (administrator HA; Aura uruchamia kreator Team Tracker za Ciebie), albo w samym Team Tracker (ligę, np. Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1 albo Liga Portugal, i drużynę), a zakładka **Piłka** pojawi się sama. Bez Team Trackera jej nie zobaczysz. W **Ustawieniach → Sport** wybierasz F1, piłkę, oba albo nic, ulubioną drużynę, **tryb bez spoilerów** i herby. Opcjonalny kafelek meczu może się pokazać w „Teraz” na Domu.
 
+**Inne sporty.** Team Tracker obsługuje też futbol amerykański (NFL), koszykówkę (NBA), hokej (NHL), baseball (MLB), siatkówkę, tenis, golfa, MMA i inne. Każdy sport pokazuje mecz, wynik na żywo, formę i bilans; informacje na żywo zależą od sportu (NFL: akcja i piłka, MLB: auty, balle i strajki, bazy). Przy kilku drużynach zakładka pokazuje je wszystkie na górze, mecze na żywo najpierw, a kafelek na Domu pokazuje najbliższy mecz. W **Ustawieniach → Sport** każdy sport można wyłączyć na danym urządzeniu. Czujniki z tymi samymi polami co Team Tracker (np. integracja NFL) Aura znajdzie sama; inne integracje można opisać w `sport`.
+
 ![Piłka nożna](docs/screenshots/football.webp)
 
 ### Osoby
-Na górze *W domu 2/6* z chipem *W domu: …* (tylko gdy ktoś jest w domu) i przygaszonym *Poza domem: …*; długie listy są skracane (*Anna, Ben +4*). Karta dla każdej osoby: imię, zdjęcie, strefa, **bateria telefonu** (z informacją o ładowaniu, na czerwono, gdy jest słaba), a tuż pod nią **gdzie jest osoba**: nazwa strefy HA (Dom, Praca, Szkoła…) z adresem pod spodem, a poza strefami kod pocztowy i miejscowość z ulicą pod spodem. Stuknięcie otwiera osobę z mapą. Dane pochodzą z aplikacji Home Assistant (Companion). Opcjonalne **odczyty zdrowia** dla każdej osoby, np. tętno, SpO₂ albo kroki, pokazują się tylko po wskazaniu ich w konfiguracji. Wszystko jest wykrywane samo: Aura bierze `device_trackers` każdej encji `person.*`, znajduje telefon w rejestrze urządzeń i jego czujniki `battery_level`, `battery_state` i `geocoded_location` (bez rejestru szuka `sensor.<tracker>_battery_level` itd., a na końcu atrybutu `battery_level` trackera). Zakładka pojawia się tylko wtedy, gdy w HA są osoby. Ukryjesz ją przez `hidden_tabs: [persons]` albo `persons: false`.
+Na górze *W domu 2/6* z chipem *W domu: …* (tylko gdy ktoś jest w domu) i przygaszonym *Poza domem: …*; długie listy są skracane (*Anna, Ben +4*). Karta dla każdej osoby: imię, zdjęcie, strefa, **bateria telefonu** (z informacją o ładowaniu, na czerwono, gdy jest słaba), a tuż pod nią **gdzie jest osoba**: nazwa strefy HA (Dom, Praca, Szkoła…) z adresem pod spodem, a poza strefami kod pocztowy i miejscowość z ulicą pod spodem. Stuknięcie otwiera osobę z mapą. Dane pochodzą z aplikacji Home Assistant (Companion). Opcjonalne **odczyty zdrowia** dla każdej osoby, np. tętno, SpO₂ albo kroki, pokazują się tylko po wskazaniu ich w konfiguracji. Wszystko jest wykrywane samo: Aura bierze `device_trackers` każdej encji `person.*`, znajduje telefon w rejestrze urządzeń i jego czujniki `battery_level`, `battery_state` i `geocoded_location` (bez rejestru szuka `sensor.<tracker>_battery_level` itd., a na końcu atrybutu `battery_level` trackera). Zakładka pojawia się tylko wtedy, gdy w HA są osoby albo zwierzęta. Ukryjesz ją przez `hidden_tabs: [persons]` albo `persons: false`.
 
 **Adres jest domyślnie wyłączony**, bo pulpit na tablecie mogą widzieć goście. Włączysz go w Ustawienia → Dom i domownicy → *Adres na zakładce Osoby* albo przez `persons_address: true`. Osoba wpisana w YAML z własnym `location` zawsze go pokazuje.
 
@@ -107,6 +109,17 @@ persons:                       # opcjonalnie; domyślnie wszystkie person.* (alb
         name: Kroki
         unit: kroków              # opcjonalnie, zastępuje jednostkę czujnika
   - person.ben                  # krótko: wszystko wykrywane samo
+```
+
+**Zwierzęta** pokazują się pod osobami, w osobnej części *Zwierzęta*, gdy w Home Assistant jest lokalizator zwierzęcia: obroża z GPS (Tractive, Weenect) albo klapka dla zwierząt (Sure Petcare). Karta zwierzęcia pokazuje, gdzie jest i od kiedy (*Poza domem od 14:20*, przy klapce *Na zewnątrz od 14:20*), baterię lokalizatora (od 20 % na czerwono z przypomnieniem o ładowaniu albo wymianie) i *Pokaż na mapie*, które otwiera lokalizator z mapą. Bez lokalizatora zwierzęcia nic się nie zmienia. Inny tracker, encję `person.*` założoną dla zwierzęcia albo czujnik obecności wybierzesz w Ustawienia → Dom i domownicy → *Zwierzęta*; tam też ukryjesz tę część. Osoba wybrana jako zwierzę nie liczy się do domowników.
+
+```yaml
+pets:                          # opcjonalnie; domyślnie lokalizatory zwierząt z HA. pets: false wyłącza
+  - entity: device_tracker.minka_tracker
+    name: Minka                # opcjonalnie, domyślnie nazwa z HA bez „Tracker”
+    picture: /local/minka.jpg  # opcjonalnie
+    battery: false             # opcjonalnie: czujnik baterii albo false, żeby ukryć wiersz
+  - binary_sensor.felix        # krótka forma, np. klapka
 ```
 
 ![Osoby](docs/screenshots/persons.webp)
@@ -133,7 +146,7 @@ Marketplace i HACS same dodają zasób pulpitu i informują o nowych wersjach. J
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.21`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.26`, typ **Moduł JavaScript**.
 3. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
 ### Dodanie pulpitu
@@ -242,14 +255,16 @@ Więcej przykładów:
 | `climate` | Dodatkowe termostaty na zakładce Klimat: `[{entity, name}]`. |
 | `heating_page`, `energy_page`, `security_page` | Zakładki Ogrzewanie, Energia, Ochrona — [`examples/tabs.yaml`](examples/tabs.yaml). |
 | `football` | Zakładka Piłka nożna (Team Tracker z Marketplace, dawniej HACS). `{team: sensor.x, standings: sensor.y, fixtures: sensor.z}`: ulubiona drużyna oraz encje z tabelą ligi (lista `standings`) i terminarzem (lista `fixtures`). Bez tego Aura znajdzie je sama. Sport, drużynę, spoilery i herby wybierzesz w **Ustawienia → Sport**. |
+| `sport` | Inne sporty i integracje. `teams`: dodatkowe czujniki drużyn. `sources`: czujnik innej integracji z `entity`, `sport` (np. `hockey`), `attributes` (pole Aury: atrybut czujnika, np. `team_name: home`, `opponent_name: guest`, `team_score: home_goals`, `opponent_score: guest_goals`, `date: start`) i `states` (`PRE`/`IN`/`POST`: stany czujnika, np. `IN: running`). `profiles`: nowy albo zmieniony sport bez nowego kodu, np. `handball: {name: Piłka ręczna, live: [{attribute: suspensions, label: Kary, format: pair}]}` (`format`: `text`, `pair` = team_X – opponent_X, `side`, `bases`, `pct`). |
 | `energy_page.devices` | Własna lista urządzeń w zakładce Energia. Bez niej karta pokazuje urządzenia z panelu Energia w Home Assistant. `[]` ukrywa je. Gaz z panelu jest używany, jeśli nie ustawisz `gas_today_kwh` ani `gas_today_m3`. |
 | `energy_page.costs` | Opcjonalne `energy_page.costs` zawiera `price`, `currency`, `grid`, `home`, `cost` i `devices`. `costs: false` wyłącza sekcję. Grid i home to identyfikatory statystyk energii. Cost i mapowanie urządzeń wskazują narastające statystyki pieniężne, bez stawek chwilowych i mocy. |
 | `energy_page.invert` | Czujniki mocy liczące odwrotnie (np. magazyn, który pokazuje plus przy ładowaniu). To samo co przycisk ⇅ w **Ustawienia → Czujniki energii**, gdzie wybierzesz też czujniki mocy bez YAML. |
+| `energy_page.forecast` | Kafelek prognozy PV na zakładce Energia: dziś, reszta dnia, jutro i pojutrze, obok tego, co panele dały dotąd (z panelu Energia HA). Aura sama znajduje **Forecast.Solar**, **Solcast** i **Open-Meteo Solar Forecast** (kilka połaci Forecast.Solar sumuje). Własne czujniki: `{today, remaining, tomorrow, day_3, power_now, next_hour}` (kWh albo W). `forecast: false` ukrywa kafelek; każdy może go też wyłączyć w **Ustawienia → Prognoza PV**. |
 | `energy_page.ev` | Samochody: `[{name, soc, power, range, charging}]`. Tesle i inne auta w HA są wykrywane same. Dodaj dowolne z `subtitle, charge_limit, time_to_full, energy_added, plugged_in, state, shift_state, speed, location, locked, sentry, openings {etykieta: encja}, inside_temp, outside_temp, climate_on, tyres {fl, fr, rl, rr}, tyre_unit (bar, psi, kpa), tyre_warnings, odometer, software, update, charger_status, image`, a zakładka Energia pokaże pełną kartę auta z rysunkiem i animacją ładowania oraz jazdy. `card: false` zostawia mały kafelek; `ev: false` ukrywa auta. |
 | `heating_page.boiler_on_power` | Gdy `boiler:` to czujnik mocy (np. Shelly 1PM), kocioł liczy się jako grzejący dopiero powyżej tylu watów. Domyślnie 30. `pump_name` nadaje wierszowi `pump:` własną nazwę. Gdy jest `pump:`, aktywne obiegi idą za pompą, więc palnik włączający się i wyłączający nie miga obiegami. Kafelek „Gaz dziś” pokazuje się tylko, gdy jest gaz (`gas_kwh`, `energy_page.gas_today_kwh` albo gaz w panelu Energia HA). `comfort` / `eco` (domyślnie 22/21 i 18/18 °C) ustawiają wszystkie termostaty, więc dopasuj je do swoich ustawień. |
 | `heating_page.system` | `boiler` (domyślnie przy własnym `heating_page`): karta kotła, obiegi i czas pracy kotła. `rooms`: same termostaty pokojowe, dla mieszkania albo ciepła sieciowego bez kotła w HA. `auto`: wybór jak w konfiguracji automatycznej. Ustawione tutaj ma pierwszeństwo przed Ustawieniami → Rodzaj domu. |
 | `heating_page.hide_tiles` | Kafelki, których ma nie być w zakładce Ogrzewanie: `modes` (Tryb ogrzewania), `runtime` (Praca kotła dziś), `plan` (Plan ogrzewania). Domyślnie wszystkie widoczne. **Ustawienia → Kafelki w zakładce Ogrzewanie** robią to samo dla konta HA i mają pierwszeństwo. |
-| `bins` | `{calendar, sensor, types, schedule, today_until}` — Waste Collection Schedule jest wykrywany sam. `today_until: "12:00"`: od tej godziny dzisiejszy odbiór jest zakończony i widać następny (domyślnie cały dzień; także w **Ustawienia → Dzisiejszy odbiór**). `calendar` to jeden kalendarz albo lista (np. osobny kalendarz dla każdego koloru kosza); także w **Ustawienia → Kalendarze koszy**. **Bez integracji?** Użyj `schedule`: lista koszy z `color`, `type`, `start` (pierwszy odbiór) i `every` (co ile dni) albo `weeks`, albo pojedyncze `dates` — zobacz [`examples/bins.yaml`](examples/bins.yaml). |
+| `bins` | `{calendar, sensor, types, kinds, schedule, today_until}` — Waste Collection Schedule jest wykrywany sam. `kinds`: własna nazwa, kolor i ikona dla rodzaju odpadów (też w **Ustawienia → Rodzaje odpadów**), zob. [`examples/bins-kinds.yaml`](examples/bins-kinds.yaml). `today_until: "12:00"`: od tej godziny dzisiejszy odbiór jest zakończony i widać następny (domyślnie cały dzień; także w **Ustawienia → Dzisiejszy odbiór**). `calendar` to jeden kalendarz albo lista (np. osobny kalendarz dla każdego koloru kosza); także w **Ustawienia → Kalendarze koszy**. **Bez integracji?** Użyj `schedule`: lista koszy z `color`, `type`, `start` (pierwszy odbiór) i `every` (co ile dni) albo `weeks`, albo pojedyncze `dates` — zobacz [`examples/bins.yaml`](examples/bins.yaml). |
 | `f1` | Nadpisanie encji F1 Sensor, np. `{led: automation.flagi_f1}`. |
 | `calendar` | `{entities, days}` — kalendarze zakładki Kalendarz (`entity`, `name`, `color`), domyślnie wszystkie `calendar.*` oprócz harmonogramu koszy; `days` 1–60 (domyślnie 14); `calendar: false` wyłącza zakładkę. |
 | `light_switches` | Przełączniki, które sterują światłem, ale nie są rozpoznawane automatycznie (nie mają w nazwie „światło / lampa / LED” albo to lampa w inteligentnym gniazdku), np. `[switch.sonoff_1, switch.kuchnia_sciana]`. Pokazują się jako światła w swoim obszarze, obok tych rozpoznanych po nazwie. Każdy musi mieć przypisany obszar. Przy własnej liście `rooms` dopisz przełącznik do `lights` w danym pokoju. |
@@ -263,6 +278,7 @@ Więcej przykładów:
 | `confirm_toggles` | Pytaj przed przełączeniem (stuknij ponownie w ciągu 5 s): `true` dla wszystkich świateł i przełączników albo lista encji, np. `[light.hall, switch.heater]`. Możesz to też włączyć dla jednego urządzenia w karcie: **Dostosuj** → stuknij urządzenie → **Pytaj przed przełączeniem**. Domyślnie wyłączone. |
 | `media_pins` | Odtwarzacze domyślnie przypięte do Domu, np. `[media_player.radio_kuchnia]` (najwyżej 3). Wybór w zakładce Multimedia ma pierwszeństwo na danym urządzeniu. |
 | `tab_order` | Domyślna kolejność zakładek, np. `[energy, rooms, climate]`. Pozostałe zakładki są dalej w zwykłej kolejności. Dom jest zawsze pierwszy, a Ustawienia ostatnie. Wybór w **Ustawienia → Zakładki w menu** ma pierwszeństwo na danym urządzeniu. |
+| `notices` | Pasek komunikatów na Domu. `false` wyłącza go; `{ha: false, open: false, done: false}` wyłącza pojedyncze źródła; `open_minutes: 5` — po ilu minutach pokazać otwarte okno albo drzwi; `updates: true` dodaje dostępne aktualizacje Home Assistanta (tylko administratorzy, domyślnie wyłączone); `done_keep: true` zostawia koniec programu AGD do zamknięcia (inaczej 12 godz., także gdy czujnik pokazuje „finished” tylko kilka minut); `entities: [binary_sensor.skrzynka, {entity: input_boolean.goscie, text: "Goście w domu"}]` dodaje własne; `notices: [sensor.moje_komunikaty]` to skrót tylko dla własnych źródeł (zob. [Własne komunikaty](#własne-komunikaty)). Wybór w Ustawieniach ma pierwszeństwo. |
 | `event_entities` | Własne zdarzenia na kuli: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
 | `nav` | Układ menu: `top` (domyślnie), `side` (pasek z ikonami po lewej, od 760 px szerokości) albo `bottom` (dolny pasek na telefon z „Więcej”). Każde urządzenie może to zmienić w **Ustawienia → Menu**. |
 | `nav_bottom` | Cztery zakładki dolnego paska, np. `[home, rooms, heating, energy]`; reszta jest pod „Więcej”. |
@@ -270,6 +286,7 @@ Więcej przykładów:
 | `kiosk` | `true` = pełny ekran: bez paska i menu bocznego Home Assistanta, gdy pulpit z Aurą jest otwarty (domyślnie wyłączony). Na danym urządzeniu można to zmienić w **Ustawienia → Pełny ekran**. `?disable_km` w adresie pokazuje menu. |
 | `screensaver` | Po ilu sekundach bez dotyku włączyć wygaszacz ekranu (10–86400, domyślnie wyłączony). Na danym urządzeniu: **Ustawienia → Wygaszacz ekranu**. |
 | `screensaver_style` | `clock` (zegar, data i pogoda, domyślnie) albo `black` (czarny ekran). |
+| `pollen` | `{entities: [...]}` — pyłki na zakładce Pogoda; domyślnie wykrywane z integracji pyłków w Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Bez nich Ustawienia → Dom i domownicy → Pyłki z internetu (albo `{web: true}`) pobiera pyłki z Open-Meteo dla lokalizacji domu (tylko Europa, wysyła zaokrągloną lokalizację do Open-Meteo, domyślnie wyłączone); `false` wyłącza. |
 | `idle_animations` | Po ilu sekundach bez dotyku zatrzymać animacje w pętli (domyślnie `120`; `0` = zawsze w ruchu; `false` = bez animacji w pętli). Dotyk, dzwonek albo alarm je budzi. Na danym urządzeniu można to zmienić w **Ustawienia → Animacje**. |
 | `persons` | Zakładka **Osoby**: lista `{entity, name, battery, battery_state, location, health}`; każde pole poza `entity` jest opcjonalne i wykrywane z aplikacji Companion; `false` wyłącza zakładkę. Domyślnie lista `people` albo wszystkie `person.*`. |
 | `persons_header` | Góra zakładki Osoby: `auto` (domyślnie: *W domu 2/6* z chipem *W domu: …* i przygaszonym *Poza domem: …*, skrócone np. *Anna, Ben +4*), `summary` (sama liczba) albo `none` (bez obrazka). Wybór z koła zębatego obok tytułu wygrywa na danym ekranie. |
@@ -279,6 +296,50 @@ Więcej przykładów:
 | `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru` albo `pt`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
 | `labels` | Opcjonalne tłumaczenia własnych nazw i opisów, np. `labels: {en: {Salon: Living room}}`. Kluczem jest dokładny oryginalny napis. Bez wpisu karta pokazuje oryginał. |
 | `load_font` | `false` wyłącza font Inter Tight z Google Fonts. |
+
+### Własne komunikaty
+Wszystko, co da się zapisać w szablonie, może trafić do paska komunikatów, np. ostrzeżenia pogodowe albo „brama otwarta”. Czujnik dodajesz skrótem `notices: [sensor.moje_komunikaty]`, w `notices.entities` albo w **Ustawieniach → Komunikaty na Domu**.
+
+- Encja `on`/`off` (czujnik binarny, `input_boolean`, przełącznik) pokazuje się, gdy jest włączona.
+- Czujnik z tekstem pokazuje swój stan, chyba że stan jest pusty, `off`, `none`, `ok` albo `0`.
+- Czujnik z **listą** pokazuje jeden komunikat na każdy wpis. Lista jest czytana z atrybutu `notices` (także `messages`, `warnings`, `alerts`, `items`), z atrybutu podanego w `attribute:` albo z listy JSON w stanie. Wpis to tekst albo `{title, text, severity, icon}`; wystarczy też sam `text`, a na tekst działa również `message`/`description`, na ważność `level`.
+- `severity: warning` barwi ikonę na pomarańczowo, `severity: alert` na czerwono i stawia komunikat na początku. `icon` to ikona `mdi:` albo jedna z ikon Aury. Oba da się też ustawić dla całej encji w YAML.
+- Pasek sam ustawia kolejność w trzech stopniach, bez konfiguracji: najpierw alarmy, potem ostrzeżenia (np. długo otwarte okno), potem reszta. Czujniki binarne dostają ważność od swojego typu: dym, gaz, czad, zalanie to alarm; problem, drzwi, okno to ostrzeżenie.
+- × ukrywa komunikat na tym koncie, aż zmieni się jego treść.
+
+```yaml
+template:
+  - triggers:
+      - trigger: state
+        entity_id: [cover.brama, binary_sensor.ostrzezenie_burza]
+      - trigger: homeassistant
+        event: start
+    variables:
+      notices: >
+        {% set n = [] %}
+        {% if is_state('cover.brama', 'open') %}
+          {% set n = n + [{'title': 'Brama otwarta', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
+        {% endif %}
+        {% if is_state('binary_sensor.ostrzezenie_burza', 'on') %}
+          {% set n = n + [{'title': 'Ostrzeżenie przed burzą', 'text': state_attr('binary_sensor.ostrzezenie_burza', 'headline'), 'severity': 'alert'}] %}
+        {% endif %}
+        {{ n }}
+    sensor:
+      - name: Moje komunikaty
+        unique_id: moje_komunikaty
+        state: "{{ notices | count }}"
+        attributes:
+          notices: "{{ notices }}"
+```
+
+Lista powstaje raz w `variables`, więc stan (liczba komunikatów) i atrybut zawsze się zgadzają. W `entity_id` wpisz encje, od których zależą komunikaty.
+
+```yaml
+notices:
+  entities:
+    - sensor.moje_komunikaty
+    - {entity: sensor.ostrzezenia_dwd, attribute: warnings, severity: warning, icon: mdi:weather-lightning}
+```
 
 ### Koszty energii
 Otwórz **Energia → Ustawienia kosztów energii**, aby wpisać stałą cenę za kWh, walutę i opcjonalne identyfikatory poboru z sieci, zużycia domu lub narastającego kosztu. Aura automatycznie odczytuje skonfigurowane źródła sieci w HA Energy. Zapisane statystyki kosztu HA oraz jawnie wskazane statystyki mają pierwszeństwo przed szacunkiem. Cenę dynamiczną, np. Octopus Agile, Aura pokazuje, gdy odczyt jest dostępny. Nie wycenia nią wcześniejszego zużycia.
@@ -290,7 +351,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Aktualizacja podmienia tylko `aura-domu.js`, więc nie zmieniaj tego pliku ręcznie: zmiany wpisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.21`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.26`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |
@@ -339,7 +400,7 @@ To wersja beta — każda uwaga pomaga: [zgłoś błąd albo zaproponuj zmianę]
 ## 💛 Podziękowania
 Dziękuję osobom, które pomagają ulepszać Aurę domu:
 
-- **Sebastian Plesh** ([@phx2k5](https://github.com/phx2k5)): współtwórca Aury domu. Tworzy nowe funkcje i poprawki w pull requestach na GitHubie, uzupełnia tłumaczenia i zamienia pomysły oraz uwagi użytkowników w konkretne ulepszenia.
+- **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): współtwórca Aury domu. Tworzy nowe funkcje i poprawki w pull requestach na GitHubie, uzupełnia tłumaczenia i zamienia pomysły oraz uwagi użytkowników w konkretne ulepszenia.
 - **Michael Dias**: za testowanie Aury, znajdowanie błędów, szczegółowe uwagi i świetne pomysły.
 - **Leszek Koźmiński**: za sugestie, podpowiedzi i pomysły, dzięki którym Aura jest lepsza.
 

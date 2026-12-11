@@ -14,7 +14,7 @@ const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.19.21');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.19.26');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
 const iso = t => new Date(t).toISOString();
@@ -97,6 +97,9 @@ put('sensor.telefon_tomka_battery_state', 'charging', {});
 geo('sensor.telefon_tomka_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
 put('device_tracker.telefon_babci', 'not_home', {source_type: 'gps', battery_level: 64});
 geo('sensor.telefon_babci_geocoded_location', L('Rynek Główny', 'High Street'), '3', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+// --- zwierzęta (zakładka Osoby): kot z lokalizatorem GPS i pies z klapką ---
+put('device_tracker.mruczek', 'not_home', {friendly_name: L('Mruczek Tracker', 'Whiskers Tracker'), source_type: 'gps', latitude: 50.06, longitude: 19.94, battery_level: 72});
+put('binary_sensor.burek', 'on', {friendly_name: L('Burek', 'Rex'), device_class: 'presence'});
 sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
 sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
@@ -151,6 +154,11 @@ sens('sensor.lodowka_energia', 1.1, 'kWh', 'energy', L('Lodówka dziś', 'Fridge
 // fotowoltaika i magazyn energii (panel Energia HA): dom = sieć + PV + magazyn = −510 + 2400 − 650 = 1240 W
 sens('sensor.siec_moc', -510, 'W', 'power', L('Sieć moc', 'Grid power'));
 sens('sensor.pv_moc', 2.4, 'kW', 'power', L('Fotowoltaika moc', 'Solar power'));
+// prognoza PV jak z Forecast.Solar (Aura rozpoznaje te nazwy także bez rejestru)
+sens('sensor.energy_production_today', 18.4, 'kWh', 'energy', L('Prognoza produkcji dziś', 'Estimated energy production - today'));
+sens('sensor.energy_production_today_remaining', 6.8, 'kWh', 'energy', L('Prognoza produkcji reszta dnia', 'Estimated energy production - remaining today'));
+sens('sensor.energy_production_tomorrow', 21.7, 'kWh', 'energy', L('Prognoza produkcji jutro', 'Estimated energy production - tomorrow'));
+sens('sensor.power_production_now', 2600, 'W', 'power', L('Prognoza mocy teraz', 'Estimated power production - now'));
 sens('sensor.magazyn_moc', -650, 'W', 'power', L('Magazyn moc', 'Battery power'));
 sens('sensor.magazyn_soc', 72, '%', 'battery', L('Magazyn energii', 'Home battery'));
 // samochód elektryczny podłączony do ładowarki, ładowanie zakończone (w HA rozpoznawany sam; demo nie ma rejestru, więc energy_page.ev)
@@ -179,6 +187,10 @@ const fbAt = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() +
 const fbTeam = {sport: 'soccer', league: 'EPL', league_name: 'Premier League', team_abbr: 'NCL', team_name: 'Northfield', team_colors: ['#d4553f', '#ffffff'], team_homeaway: 'home'};
 put('sensor.team_tracker_northfield', 'PRE', {...fbTeam, friendly_name: 'Northfield', date: new Date(Date.now() + (1 * 3600 + 39 * 60 + 57) * 1000).toISOString(), kickoff_in: 'in 2 hours', venue: 'Riverside Park',
   opponent_abbr: 'HBR', opponent_name: 'Harbour City', opponent_colors: ['#5b8fd6', '#ffffff']});
+// drugi sport (fikcyjna drużyna futbolu amerykańskiego), mecz na żywo: pasek drużyn i informacje na żywo w zakładce Sport
+put('sensor.team_tracker_riverton', 'IN', {sport: 'football', league: 'NFL', league_name: 'NFL', friendly_name: 'Riverton Hawks', team_abbr: 'RVH', team_name: 'Riverton Hawks', team_id: '31', team_homeaway: 'home',
+  opponent_abbr: 'PHB', opponent_name: 'Port Harbor', opponent_id: '32', team_score: '17', opponent_score: '13', clock: '6:42 - 3rd', team_record: '9-4', date: fbAt(0, new Date().getHours() - 1),
+  down_distance_text: '3rd & 4 at PHB 38', possession: '31', last_play: '12-yard pass', team_win_probability: 0.64});
 put('sensor.football_standings', '20', {friendly_name: L('Tabela ligi', 'League table'), round: 15, standings: [
   {rank: 1, team: 'Northfield', abbreviation: 'NCL', played: 15, points: 36}, {rank: 2, team: 'Harbour City', abbreviation: 'HBR', played: 15, points: 34},
   {rank: 3, team: 'Kingsbridge', abbreviation: 'KBR', played: 15, points: 32}, {rank: 4, team: 'Ashford United', abbreviation: 'ASU', played: 15, points: 27}, {rank: 5, team: 'Millbrook', abbreviation: 'MIL', played: 15, points: 25}]});
@@ -200,6 +212,8 @@ put('sensor.f1_current_season', '24', {races: Array.from({length: 24}, (_, i) =>
 put('sensor.f1_driver_standings', '22', {round: '22', driver_standings: [drv(1, 'NOR', 'Norris', 'McLaren', 'mclaren', 391), drv(2, 'PIA', 'Piastri', 'McLaren', 'mclaren', 377), drv(3, 'VER', 'Verstappen', 'Red Bull', 'red_bull', 366), drv(4, 'RUS', 'Russell', 'Mercedes', 'mercedes', 294), drv(5, 'LEC', 'Leclerc', 'Ferrari', 'ferrari', 226)]});
 put('sensor.f1_constructor_standings', '22', {round: '22', constructor_standings: [['mclaren', 'McLaren', 768], ['mercedes', 'Mercedes', 441], ['red_bull', 'Red Bull', 410], ['ferrari', 'Ferrari', 378], ['williams', 'Williams', 121]].map(([id, name, pts], i) => ({position: String(i + 1), points: String(pts), Constructor: {constructorId: id, name}}))});
 put('sensor.f1_last_race_results', 'Verstappen', {round: '22', circuit_country: 'Qatar', results: [{position: '1', driver: {code: 'VER'}, constructor: {name: 'Red Bull'}, time: '1:24:38.241'}, {position: '2', driver: {code: 'PIA'}, constructor: {name: 'McLaren'}, time: '+7.995'}, {position: '3', driver: {code: 'SAI'}, constructor: {name: 'Williams'}, time: '+22.665'}]});
+// własne komunikaty z szablonu (demo: ?own_notices)
+put('sensor.moje_komunikaty', '2', {friendly_name: L('Moje komunikaty', 'My notices'), notices: [{title: L('Ostrzeżenie przed burzą', 'Storm warning'), text: L('Porywy do 90 km/h, dziś do 18:00', 'Gusts up to 90 km/h, today until 18:00'), severity: 'alert', icon: 'storm'}, {title: L('Brama otwarta', 'Gate open'), text: L('Od 14 min', 'For 14 min'), severity: 'warning', icon: 'lock'}]});
 put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature: 27, race_weather_code: 1, race_precipitation_probability: 0, race_wind_speed: 4.2});
 
 const config = {
@@ -247,7 +261,9 @@ const config = {
   persons: ['person.ania', 'person.tomek', 'person.zosia', 'person.babcia'].map(entity => entity === 'person.ania'
     ? {entity, health: [{entity: 'sensor.ania_heart_rate', name: L('Tętno', 'Heart rate')}, {entity: 'sensor.ania_oxygen_saturation', name: 'SpO₂'}, {entity: 'sensor.ania_daily_steps', name: L('Kroki', 'Steps'), icon: 'steps'}]}
     : {entity}),
+  pets: ['device_tracker.mruczek', 'binary_sensor.burek'],
   air_quality: {entities: ['sensor.stacja_aqi', 'sensor.stacja_pm2_5', 'sensor.stacja_pm10', 'sensor.stacja_no2', 'sensor.stacja_o3', 'sensor.stacja_so2']},
+  notices: q.has('own_notices') ? ['sensor.moje_komunikaty'] : undefined,
   bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
 };
 
@@ -273,7 +289,7 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb({forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', title:'New device discovered', message:'We found a Zigbee **window sensor**. [Set it up](/config/integrations).', created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     const c = {};
     for (const id of ids(data.entity_id)) {

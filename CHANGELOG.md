@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.19.26
+
+- PL: **Zwierzęta w zakładce Osoby:** nowa sekcja pod domownikami dla lokalizatorów GPS (Tractive, Weenect) oraz klapek (Sure Petcare) z baterią, ostrzeżeniem poniżej 20% i linkiem do mapy. W Ustawieniach → Dom i domownicy → Zwierzęta wybierzesz encje lub ukryjesz sekcję.
+- EN: **Pets on the People tab:** new section under people for GPS trackers (Tractive, Weenect) and pet flaps (Sure Petcare) with tracker battery, a warning from 20%, and a map link. In Settings → Home and household → Pets you can pick entities or hide the section.
+- PL: **Pyłki w zakładce Pogoda:** nowy blok prognozy pyłków pod jakością powietrza z obsługą integracji Home Assistant (m.in. DWD, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at, IQVIA) oraz opcjonalnym Open-Meteo dla Europy (wyłączone domyślnie w Ustawienia → Dom i domownicy → Pyłki z internetu).
+- EN: **Pollen on the Weather tab:** new pollen forecast block under air quality supporting Home Assistant integrations (DWD, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at, IQVIA) and opt-in Open-Meteo for Europe (off by default in Settings → Home and household → Pollen from the internet).
+- PL: **Porządek w Ochronie:** sekcja Domownicy na dole Ochrony jest domyślnie ukryta, gdy widoczna jest zakładka Osoby (kliknięcie chipa u góry przenosi na Osoby; sekcję nadal można włączyć pod trybikiem w Ochronie), a Baterie czujników pokazują się w Ochronie tylko wtedy, gdy bateria czujnika jest słaba albo bez odczytu.
+- EN: **Cleaner Security tab:** the duplicate People section at the bottom of Security is hidden by default when the People tab is visible (tapping the top chip jumps to People; still toggleable under the Security cog), and Sensor batteries only show in Security when an alarm sensor battery is low or unavailable.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.25
+
+- PL: **Energia — prognoza PV:** nowy kafelek prognozy produkcji z instalacji słonecznej (Forecast.Solar, Solcast, Open-Meteo Solar Forecast).
+- EN: **Energy — solar forecast:** new tile showing expected solar production (Forecast.Solar, Solcast, Open-Meteo Solar Forecast).
+- PL: **Sport:** więcej dyscyplin i drużyn oraz szczegóły meczów i wydarzeń na żywo dla każdej dyscypliny.
+- EN: **Sport:** more sports and teams, plus live match and event details for each sport.
+- PL: **Dostosowywanie zakładek:** na każdej zakładce pod ikoną koła zębatego nad ilustracją można zmieniać rozmiar ilustracji, ukrywać kafelki, dodawać encje z wyszukiwarką i przestawiać kolejność strzałkami bez przeskakiwania strony.
+- EN: **Tab customisation:** under the gear icon above each tab's illustration you can resize the illustration, hide tiles, add entities with search, and reorder tiles with arrows without the page jumping.
+- PL: **Rolety i wygląd:** przyciski na kafelkach rolet reagują pewnie także w trakcie ruchu, odświeżona ilustracja zakładki Rolety i neumorficzne kafelki rolet, a w Domowym komforcie dodane piktogramy pokoi.
+- EN: **Blinds and look:** buttons on blind tiles keep responding reliably while the blind is moving, refreshed Blinds tab artwork and neumorphic blind tiles, and room pictograms added in Home comfort.
+- PL: **Komunikaty i baterie:** ostrzeżenia o otwartych oknach i drzwiach po 5 minutach z wygodnym przyciskiem `×` na telefonie; wykrywanie baterii z całego domu, wybór trybu chipa na Domu, próg `10–25%` bez YAML oraz opcjonalny komunikat „Słabe baterie” na pasku Domu.
+- EN: **Notices and batteries:** open window/door notices after 5 minutes with a `×` dismiss button that works cleanly on phones; whole-home battery list, 3 Home chip modes, `10–25%` low-battery threshold without YAML, and an optional Low batteries notice on Home.
+- PL: **Poprawki:** usunięty błąd na krańcowych położeniach rolety, usunięty surowy klucz `hidden_tabs` z opisu w Ustawieniach oraz poprawiony układ kart Sportu na telefonie.
+- EN: **Fixes:** fixed an error when a blind reaches its end position, removed raw `hidden_tabs` text from Settings, and fixed Sport card text clipping and icon overlap on phones.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.24
+
+- PL: **Ustawienia podzielone na sekcje:** zakładka Ustawienia ma teraz sześć przejrzystych sekcji — **Wygląd**, **Dom**, **Energia**, **Ogrzewanie**, **Urządzenia** i **Zaawansowane** (z Pulpitem i Home Assistant na dole). Przyciski skrótów na górze prowadzą prosto do sekcji, a wyszukiwarka ukrywa puste sekcje i znajduje sekcję także po jej nagłówku. Żadne ustawienia ani ich zapis się nie zmieniły.
+- EN: **Settings organised into sections:** the Settings tab now groups its tiles under six clear headings — **Appearance**, **Home**, **Energy**, **Heating**, **Devices** and **Advanced** (with Dashboard and Home Assistant at the bottom). The shortcut buttons at the top jump straight to each section, and search hides empty sections and also matches section headings. No settings or saved preferences changed.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.23
+
+- PL: **Pasek komunikatów na Domu:** nad „Teraz” pokazuje się pasek tylko z tym, co wymaga uwagi, i znika, gdy nic nie ma. Zbiera komunikaty Home Assistanta (`×` usuwa je także w HA), długo otwarte okna, drzwi i bramy (drzwi i bramy na czerwono jako ważne, okna na pomarańczowo jako ostrzeżenie), zakończone programy AGD, dostępne aktualizacje HA (tylko dla administratorów, domyślnie wyłączone) oraz własne czujniki, pomocniki i listy z szablonów.
+- EN: **Notices bar on Home:** a bar above *Now* shows only what needs attention and disappears when empty. It collects Home Assistant notifications (`×` also dismisses them in HA), windows, doors and gates left open (doors and gates in red as important, windows in orange as warning), finished appliances, available HA updates (administrators only, off by default), and your own sensors, helpers or template lists.
+- PL: **Ustawienia komunikatów:** w Ustawienia → Komunikaty na Domu włączysz lub wyłączysz poszczególne źródła, wybierzesz własne encje (z wyszukiwarką przy długiej liście) i ustawisz ich ważność (Informacja, Ostrzeżenie, Ważne), albo skonfigurujesz je w YAML pod `notices`.
+- EN: **Notice settings:** in Settings → Notices on Home you can turn individual sources on or off, pick your own entities (with search for long lists) and set their importance (Info, Warning, Important), or configure them in YAML under `notices`.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.22
+
+- PL: **Kosze w zakładce Kalendarz:** gdy jest zakładka Kalendarz, kosze pokazują się w niej pod wydarzeniami, a osobna zakładka Kosze znika z menu. Karta Kosze na Domu zostaje. Osobną zakładkę przywrócisz w Ustawienia → Dom i domownicy → Gdzie pokazać kosze.
+- EN: **Bins in the Calendar tab:** when there is a Calendar tab, bins show there below the events and the separate Bins tab leaves the menu. The Bins card on Home stays. Bring the own tab back in Settings → Home and household → Where to show bins.
+- PL: **Rodzaje odpadów:** własna nazwa, kolor i ikona dla każdego rodzaju odpadów (Ustawienia → Rodzaje odpadów) i więcej rozpoznawanych rodzajów.
+- EN: **Waste types:** own name, colour and icon per waste type (Settings → Waste types) and more known types.
+- PL: **Układ:** przyciski i teksty nie zasłaniają innych elementów, także na małych ekranach.
+- EN: **Layout:** buttons and texts no longer cover other content, also on small screens.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.21
 
 - PL: **Kosze:** po dzisiejszym odbiorze można od razu pokazywać następny. Ustawienia → Dom i domownicy → Dzisiejszy odbiór: cały dzień (jak dotąd), do 9:00, do 12:00 albo do 15:00.
