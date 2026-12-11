@@ -1294,6 +1294,19 @@
     "Ukryte kafelki": "Скрытые плитки",
     "Dodatkowe kafelki": "Дополнительные плитки",
     "Ukryj": "Скрыть",
-    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Перемещайте стрелками, скрывайте или добавьте свою плитку. Сохраняется в вашем аккаунте HA."
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Перемещайте стрелками, скрывайте или добавьте свою плитку. Сохраняется в вашем аккаунте HA.",
+    "Prognoza PV na dziś": "Прогноз PV на сегодня",
+    "Prognoza PV na jutro": "Прогноз PV на завтра",
+    "Reszta dnia": "Остаток дня",
+    "Dotąd z paneli": "С панелей к этому часу",
+    "Moc teraz wg prognozy": "Мощность сейчас (прогноз)",
+    "Następna godzina": "Следующий час",
+    "Pojutrze": "Послезавтра",
+    "{n}% prognozy na dziś": "{n}% прогноза на сегодня",
+    "Czujniki z energy_page.forecast": "Датчики из energy_page.forecast",
+    "Z integracji {n}": "Из интеграции {n}",
+    "Prognoza PV": "Прогноз PV",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Ожидаемая выработка панелей на сегодня и завтра во вкладке Энергия. Другие датчики можно указать в YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Показывать прогноз PV"
   }
 }

@@ -1322,6 +1322,19 @@
     "Ukryte kafelki": "ไทล์ที่ซ่อนอยู่",
     "Dodatkowe kafelki": "ไทล์เพิ่มเติม",
     "Ukryj": "ซ่อน",
-    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "ย้ายด้วยลูกศร ซ่อน หรือเพิ่มไทล์เอง บันทึกในบัญชี HA ของคุณ"
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "ย้ายด้วยลูกศร ซ่อน หรือเพิ่มไทล์เอง บันทึกในบัญชี HA ของคุณ",
+    "Prognoza PV na dziś": "พยากรณ์โซลาร์วันนี้",
+    "Prognoza PV na jutro": "พยากรณ์โซลาร์พรุ่งนี้",
+    "Reszta dnia": "ช่วงที่เหลือของวัน",
+    "Dotąd z paneli": "ผลิตจากแผงแล้ว",
+    "Moc teraz wg prognozy": "กำลังไฟตอนนี้ (พยากรณ์)",
+    "Następna godzina": "ชั่วโมงถัดไป",
+    "Pojutrze": "มะรืนนี้",
+    "{n}% prognozy na dziś": "{n}% ของพยากรณ์วันนี้",
+    "Czujniki z energy_page.forecast": "เซ็นเซอร์จาก energy_page.forecast",
+    "Z integracji {n}": "จากการเชื่อมต่อ {n}",
+    "Prognoza PV": "พยากรณ์โซลาร์",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "ผลผลิตโซลาร์ที่คาดไว้สำหรับวันนี้และพรุ่งนี้ ในแท็บพลังงาน เซ็นเซอร์อื่นตั้งค่าใน YAML: energy_page.forecast",
+    "Pokaż prognozę PV": "แสดงพยากรณ์โซลาร์"
   }
 }

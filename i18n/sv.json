@@ -1294,7 +1294,20 @@
     "Ukryte kafelki": "Dolda rutor",
     "Dodatkowe kafelki": "Extra rutor",
     "Ukryj": "Dölj",
-    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Flytta med pilarna, dölj eller lägg till en egen ruta. Sparas på ditt HA-konto."
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Flytta med pilarna, dölj eller lägg till en egen ruta. Sparas på ditt HA-konto.",
+    "Prognoza PV na dziś": "Solprognos i dag",
+    "Prognoza PV na jutro": "Solprognos i morgon",
+    "Reszta dnia": "Resten av dagen",
+    "Dotąd z paneli": "Från panelerna hittills",
+    "Moc teraz wg prognozy": "Effekt nu (prognos)",
+    "Następna godzina": "Nästa timme",
+    "Pojutrze": "I övermorgon",
+    "{n}% prognozy na dziś": "{n} % av dagens prognos",
+    "Czujniki z energy_page.forecast": "Sensorer från energy_page.forecast",
+    "Z integracji {n}": "Från integrationen {n}",
+    "Prognoza PV": "Solprognos",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Förväntad solproduktion i dag och i morgon, på fliken Energi. Andra sensorer anges i YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Visa solprognos"
   },
   "countries": {
     "Australia": "Australien",

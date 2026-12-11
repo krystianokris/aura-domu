@@ -1320,6 +1320,19 @@
     "Ukryte kafelki": "Ausgeblendete Kacheln",
     "Dodatkowe kafelki": "Weitere Kacheln",
     "Ukryj": "Ausblenden",
-    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Mit Pfeilen verschieben, ausblenden oder eigene Kachel hinzufügen. Gespeichert in deinem HA-Konto."
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Mit Pfeilen verschieben, ausblenden oder eigene Kachel hinzufügen. Gespeichert in deinem HA-Konto.",
+    "Prognoza PV na dziś": "PV-Prognose heute",
+    "Prognoza PV na jutro": "PV-Prognose morgen",
+    "Reszta dnia": "Rest des Tages",
+    "Dotąd z paneli": "Bisher erzeugt",
+    "Moc teraz wg prognozy": "Leistung jetzt (Prognose)",
+    "Następna godzina": "Nächste Stunde",
+    "Pojutrze": "Übermorgen",
+    "{n}% prognozy na dziś": "{n} % der Prognose für heute",
+    "Czujniki z energy_page.forecast": "Sensoren aus energy_page.forecast",
+    "Z integracji {n}": "Aus der Integration {n}",
+    "Prognoza PV": "PV-Prognose",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Erwarteter Solarertrag für heute und morgen, im Energie-Reiter. Andere Sensoren legst du in YAML fest: energy_page.forecast.",
+    "Pokaż prognozę PV": "PV-Prognose anzeigen"
   }
 }

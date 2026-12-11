@@ -1294,6 +1294,19 @@
     "Ukryte kafelki": "Mosaicos ocultos",
     "Dodatkowe kafelki": "Mosaicos extra",
     "Ukryj": "Ocultar",
-    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Mova com as setas, oculte ou adicione um mosaico. Guardado na sua conta HA."
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Mova com as setas, oculte ou adicione um mosaico. Guardado na sua conta HA.",
+    "Prognoza PV na dziś": "Previsão solar hoje",
+    "Prognoza PV na jutro": "Previsão solar amanhã",
+    "Reszta dnia": "Resto do dia",
+    "Dotąd z paneli": "Dos painéis até agora",
+    "Moc teraz wg prognozy": "Potência agora (previsão)",
+    "Następna godzina": "Próxima hora",
+    "Pojutrze": "Depois de amanhã",
+    "{n}% prognozy na dziś": "{n}% da previsão de hoje",
+    "Czujniki z energy_page.forecast": "Sensores de energy_page.forecast",
+    "Z integracji {n}": "Da integração {n}",
+    "Prognoza PV": "Previsão solar",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Produção solar esperada para hoje e amanhã no separador Energia. Outros sensores podem ser definidos em YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Mostrar previsão solar"
   }
 }
