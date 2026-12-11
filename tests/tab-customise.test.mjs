@@ -309,3 +309,85 @@ test('setHTML z zablokowanym przyciskiem z data-id (np. koniec ruchu rolety) nie
   c.$ = () => container;
   assert.doesNotThrow(() => c.setHTML('#covers-body', '<div>nowy</div>'));
 });
+
+test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, przepływ, urządzenia, pyłki, jakość powietrza, zwierzęta oraz ruch pionowy i poziomy', () => {
+  const h = makeHass({
+    entities:[
+      {id:'climate.salon', name:'Termostat salon', state:'heat', attrs:{current_temperature:21.5, temperature:22, hvac_action:'heating'}},
+      {id:'climate.kuchnia', name:'Głowica kuchnia', state:'heat', attrs:{current_temperature:21, temperature:22}},
+      {id:'sensor.pc_moc', name:'Pompa ciepła moc', state:'1450', attrs:{unit_of_measurement:'W', device_class:'power'}},
+      {id:'sensor.pc_zasilanie', name:'Pompa ciepła zasilanie', state:'34.5', attrs:{unit_of_measurement:'°C', device_class:'temperature'}},
+      {id:'sensor.dom_moc', name:'Moc domu', state:'1240', attrs:{unit_of_measurement:'W', device_class:'power'}},
+      {id:'sensor.siec_moc', name:'Sieć moc', state:'500', attrs:{unit_of_measurement:'W', device_class:'power'}},
+      {id:'sensor.pv_moc', name:'PV moc', state:'2400', attrs:{unit_of_measurement:'W', device_class:'power'}},
+      {id:'sensor.prad_dzis', name:'Prąd dziś', state:'9.8', attrs:{unit_of_measurement:'kWh', device_class:'energy'}},
+      {id:'sensor.pralka_dzis', name:'Pralka dziś', state:'0.8', attrs:{unit_of_measurement:'kWh', device_class:'energy'}},
+      {id:'sensor.auto_soc', name:'Auto bateria', state:'73', attrs:{unit_of_measurement:'%', device_class:'battery'}},
+      {id:'sensor.auto_moc', name:'Auto moc', state:'7.4', attrs:{unit_of_measurement:'kW', device_class:'power'}},
+      {id:'sensor.auto_stan', name:'Auto stan', state:'charging'},
+      {id:'weather.dom', name:'Pogoda', state:'sunny', attrs:{temperature:18, temperature_unit:'°C', humidity:50, pressure:1015, wind_speed:12}},
+      {id:'sun.sun', name:'Sun', state:'above_horizon', attrs:{next_rising:new Date(Date.now() + 12 * 36e5).toISOString(), next_setting:new Date(Date.now() + 4 * 36e5).toISOString()}},
+      {id:'sensor.stacja_pm25', name:'PM2.5', state:'18', attrs:{unit_of_measurement:'µg/m³', device_class:'pm25'}},
+      {id:'sensor.pollenflug_birke_124', name:'Pollenflug Birke 124', state:'2.5', attrs:{state_tomorrow:3}, platform:'dwd_pollenflug'},
+      {id:'person.ania', name:'Ania', state:'home', attrs:{friendly_name:'Ania'}},
+      {id:'device_tracker.mruczek', name:'Mruczek', state:'home', attrs:{friendly_name:'Mruczek', source_type:'gps'}},
+    ],
+  });
+  const c = cardWith(h, {
+    heating_page:{source:'climate.salon', heat_pump:{power:'sensor.pc_moc', flow_temp:'sensor.pc_zasilanie'}, rooms:[{name:'Salon', climate:'climate.salon'}, {name:'Kuchnia', climate:'climate.kuchnia'}]},
+    energy_page:{power:'sensor.dom_moc', el_today:'sensor.prad_dzis', ev:[{name:'Tesla', soc:'sensor.auto_soc', power:'sensor.auto_moc', charging:'sensor.auto_stan', card:true}], devices:[{name:'Pralka', today:'sensor.pralka_dzis'}]},
+    air_quality:{entities:['sensor.stacja_pm25']},
+    pollen:{entities:['sensor.pollenflug_birke_124']},
+    persons:['person.ania'],
+    pets:['device_tracker.mruczek'],
+  });
+  c.energyPrefs = {device_consumption:[], energy_sources:[{type:'grid', stat_rate:'sensor.siec_moc'}, {type:'solar', stat_rate:'sensor.pv_moc'}]};
+  c.queue = () => {};
+  const html = {};
+  c.$ = sel => sel === '#weather-intro' ? {textContent:''} : sel === '#heating' ? {dataset:{}} : sel === '#energy-flow' ? {hidden:true} : null;
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.renderPageScene = () => {};
+  const m = c.getModel();
+
+  // Ogrzewanie: pompa ciepła, tryby, praca dziś i plan mają kontrolki edycji i dają się ukryć
+  c.tabEdit = 'heating';
+  c.renderHeating();
+  for (const key of ['heat:modes', 'heat:runtime', 'heat:pump', 'heat:plan']) {
+    assert.match(html['#heating-body'], new RegExp(`data-act="tab-tile-hide" data-tab="heating" data-val="${key}"`), key);
+  }
+  c.editTabTile('heating', 'hide', 'heat:pump');
+  c.renderHeating();
+  assert.match(html['#heating-body'], /data-act="tab-tile-show" data-tab="heating" data-val="heat:pump"/);
+  c.editTabTile('heating', 'show', 'heat:pump');
+
+  // Energia: karta EV, przepływ energii i urządzenia mają kontrolki edycji i dają się ukryć
+  c.tabEdit = 'energy';
+  c.renderEnergy(m.rows);
+  for (const key of ['ev:sensor.auto_soc', 'flow:home', 'flow:grid', 'flow:solar', 'edev:sensor.pralka_dzis']) {
+    assert.match(html['#energy-body'], new RegExp(`data-act="tab-tile-hide" data-tab="energy" data-val="${key.replace('.', '\\.')}"`), key);
+  }
+  c.editTabTile('energy', 'hide', 'ev:sensor.auto_soc');
+  c.renderEnergy(m.rows);
+  assert.doesNotMatch(html['#energy-body'], /class="tile wide-tile ev-card"/);
+  assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="ev:sensor\.auto_soc"/);
+
+  // Pogoda: jakość powietrza, pyłki, godziny i dni mają pionowe strzałki ▲ ▼ i ukrywanie
+  c.tabEdit = 'weather';
+  c.renderWeather();
+  for (const key of ['wx:air', 'wx:pollen', 'wx:hourly', 'wx:daily']) {
+    assert.match(html['#weather-body'], new RegExp(`data-act="tab-tile-hide" data-tab="weather" data-val="${key}"`), key);
+  }
+  assert.match(html['#weather-body'], /data-act="tab-tile-up" data-tab="weather" data-val="wx:pollen"[^>]*>▲/);
+  assert.match(html['#weather-body'], /data-act="tab-tile-row-up" data-tab="weather" data-val="wx:wind"[^>]*>▲/);
+  c.editTabTile('weather', 'up', 'wx:pollen', ['wx:air', 'wx:pollen', 'wx:hourly', 'wx:daily']);
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.weather.order), ['wx:pollen', 'wx:air', 'wx:hourly', 'wx:daily']);
+
+  // Osoby: zwierzęta również mają kontrolki edycji
+  c.tabEdit = 'persons';
+  c.renderPersons();
+  assert.match(html['#persons-body'], /data-act="tab-tile-hide" data-tab="persons" data-val="pet:device_tracker\.mruczek"/);
+
+  // Ruch pionowy w siatce wielokolumnowej (step = liczba kolumn)
+  c.editTabTile('home', 'down', 'a', ['a', 'b', 'c', 'd', 'e', 'f'], 3);
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.order), ['d', 'b', 'c', 'a', 'e', 'f']);
+});
