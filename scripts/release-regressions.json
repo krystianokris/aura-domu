@@ -191,6 +191,12 @@
       "battery-chip.test.mjs",
       "notices.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.26 PRs #53 #58, Security people & sensor batteries cleanup": [
+      "pets.test.mjs",
+      "pollen.test.mjs",
+      "tester-notes.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

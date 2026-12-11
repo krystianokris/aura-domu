@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.26
+
+- PL: **Zwierzęta w zakładce Osoby:** nowa sekcja pod domownikami dla lokalizatorów GPS (Tractive, Weenect) oraz klapek (Sure Petcare) z baterią, ostrzeżeniem poniżej 20% i linkiem do mapy. W Ustawieniach → Dom i domownicy → Zwierzęta wybierzesz encje lub ukryjesz sekcję.
+- EN: **Pets on the People tab:** new section under people for GPS trackers (Tractive, Weenect) and pet flaps (Sure Petcare) with tracker battery, a warning from 20%, and a map link. In Settings → Home and household → Pets you can pick entities or hide the section.
+- PL: **Pyłki w zakładce Pogoda:** nowy blok prognozy pyłków pod jakością powietrza z obsługą integracji Home Assistant (m.in. DWD, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at, IQVIA) oraz opcjonalnym Open-Meteo dla Europy (wyłączone domyślnie w Ustawienia → Dom i domownicy → Pyłki z internetu).
+- EN: **Pollen on the Weather tab:** new pollen forecast block under air quality supporting Home Assistant integrations (DWD, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at, IQVIA) and opt-in Open-Meteo for Europe (off by default in Settings → Home and household → Pollen from the internet).
+- PL: **Porządek w Ochronie:** sekcja Domownicy na dole Ochrony jest domyślnie ukryta, gdy widoczna jest zakładka Osoby (kliknięcie chipa u góry przenosi na Osoby; sekcję nadal można włączyć pod trybikiem w Ochronie), a Baterie czujników pokazują się w Ochronie tylko wtedy, gdy bateria czujnika jest słaba albo bez odczytu.
+- EN: **Cleaner Security tab:** the duplicate People section at the bottom of Security is hidden by default when the People tab is visible (tapping the top chip jumps to People; still toggleable under the Security cog), and Sensor batteries only show in Security when an alarm sensor battery is low or unavailable.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.25
 
 - PL: **Energia — prognoza PV:** nowy kafelek prognozy produkcji z instalacji słonecznej (Forecast.Solar, Solcast, Open-Meteo Solar Forecast).
