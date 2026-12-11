@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith, loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -274,4 +274,17 @@ test('ikonka trybika przy obrazku przełącza jednocześnie rozmiar obrazka i ed
   };
   c.click({target:setSizeBtn, preventDefault(){}, stopPropagation(){}});
   assert.equal(setDetails.open, false);
+});
+
+test('Domowy komfort ma piktogramy na kafelkach pokoi, a Rolety mają pasujący obrazek i poprawny SVG', () => {
+  const c = card();
+  const html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.renderPageScene = () => {};
+  c.renderClimate(c.getModel().rooms);
+  assert.match(html['#climate-body'], /class="tile room[^"]*"[\s\S]*class="tile-art"/);
+
+  const hero = loadCard().run("pageScene('covers')");
+  assert.match(hero, /data-scene="covers"[\s\S]*data-scene-img="covers"/);
+  assert.match(hero, /data-scene="covers"[\s\S]*class="wx-scene illustration scene-img scene-dark"/);
 });
