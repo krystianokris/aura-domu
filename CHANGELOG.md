@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.28
+
+- PL: **Pompa ciepła (zakładka Ogrzewanie):** opcjonalny kafelek pompy ciepła (domyślnie wyłączony; włączany w Ustawienia → Pompa ciepła lub przez `heating_page.heat_pump`) z rysunkiem jednostki zewnętrznej, wierszami stanu, mocy, modulacji, zasilania/powrotu/zadanej, CWU, prądu i ciepła dziś, wyliczanego COP, odszraniania, grzałki i usterki, wykrywaniem jednoznacznych czujników oraz czystszym układem bez termostatów pokojowych.
+- EN: **Heat pump (Heating tab):** optional heat pump tile (off by default; enabled in Settings → Heat pump or via `heating_page.heat_pump`) with outdoor unit artwork, status, power, modulation, flow/return/target temperatures, hot water, electricity and heat today, calculated COP, defrost, electric backup heater and fault rows, unambiguous sensor detection, and a cleaner layout without room thermostats.
+- PL: **Język węgierski (`hu`):** pełne tłumaczenie interfejsu (łącznie 17 języków), do wyboru w Ustawienia → Język lub automatycznie z profilu Home Assistant.
+- EN: **Hungarian translation (`hu`):** full interface translation (17 languages in total), selectable in Settings → Language or automatically from your Home Assistant profile.
+- PL: **Spójne „Dostosuj” na wszystkich zakładkach:** trybik pozwala ukrywać, przywracać oraz przesuwać w poziomie (`◀ ▶`) i w pionie (`▲ ▼`) wszystkie kafelki i bloki na zakładkach (w tym pompę ciepła, tryby/pracę/plan ogrzewania, pełną kartę EV, przepływ energii, urządzenia, jakość powietrza, pyłki, prognozy i zwierzęta), a trybik Ochrony przeniesiono do nagłówka obok tytułu.
+- EN: **Consistent Customise mode across tabs:** the gear button now lets you hide, restore and reorder tiles and blocks both horizontally (`◀ ▶`) and vertically (`▲ ▼`) across tabs (including heat pump, heating modes/runtime/plan, full EV card, energy flow, devices, air quality, pollen, forecasts and pets), and the Security gear button moved into the title header.
+- PL: **Przycisk Wł./Wył. na kafelku kotła:** gdy `heating_page.boiler` jest przełącznikiem (`switch` lub `input_boolean`), w Ustawienia → Kafelki w zakładce Ogrzewanie (lub przez `heating_page.boiler_control: true`) można włączyć bezpieczny przycisk sterowania na dwa stuknięcia.
+- EN: **Optional boiler on/off button:** when `heating_page.boiler` is a `switch` or `input_boolean`, Settings → Tiles on the Heating tab (or `heating_page.boiler_control: true`) can add a safe two-tap on/off button to the boiler tile.
+- PL: **Energia (osobne czujniki mocy) i Ochrona (wiele paneli alarmu):** obsługa osobnych dodatnich czujników poboru/oddawania sieci (`grid_import_power`/`grid_export_power`) oraz ładowania/rozładowania magazynu (`battery_charge_power`/`battery_discharge_power`) w YAML, Ustawieniach i wykrywaniu; `security_page.alarm` obsługuje listę wielu paneli alarmu z osobnymi chipami sekcji i wspólnym stanem.
+- EN: **Energy (separate power sensors) and Security (multiple alarm panels):** support for separate positive grid import/export (`grid_import_power`/`grid_export_power`) and battery charge/discharge (`battery_charge_power`/`battery_discharge_power`) sensors in YAML, Settings and auto-detection; `security_page.alarm` now accepts a list of alarm panels with per-section chips and a combined state.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.27
 
 - PL: **Język hiszpański (`es`):** pełne tłumaczenie interfejsu (łącznie 16 języków), do wyboru w Ustawienia → Język lub automatycznie z profilu Home Assistant.
