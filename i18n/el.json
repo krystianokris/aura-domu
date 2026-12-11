@@ -1363,6 +1363,10 @@
     "Dziś brak pylenia": "Σήμερα χωρίς γύρη",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Δεν υπάρχουν δεδομένα γύρης. Το Open-Meteo τα δίνει μόνο για την Ευρώπη και στην περίοδο γύρης.",
     "Pyłki z internetu": "Γύρη από το διαδίκτυο",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Για την καρτέλα Καιρός, όταν το Home Assistant δεν έχει ενσωμάτωση γύρης (π.χ. DWD). Η Aura στέλνει τότε την κατά προσέγγιση τοποθεσία του σπιτιού από το Home Assistant στο Open-Meteo. Μόνο Ευρώπη, στην περίοδο γύρης."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Για την καρτέλα Καιρός, όταν το Home Assistant δεν έχει ενσωμάτωση γύρης (π.χ. DWD). Η Aura στέλνει τότε την κατά προσέγγιση τοποθεσία του σπιτιού από το Home Assistant στο Open-Meteo. Μόνο Ευρώπη, στην περίοδο γύρης.",
+    "Włącz kocioł": "Ενεργοποίηση λέβητα",
+    "Wyłącz kocioł": "Απενεργοποίηση λέβητα",
+    "Przycisk Wł./Wył. na kafelku kotła": "Κουμπί On/Off στο πλακίδιο λέβητα",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Αλλάζει το ρελέ του λέβητα. Δύο πατήματα: το πρώτο οπλίζει, το δεύτερο αλλάζει."
   }
 }

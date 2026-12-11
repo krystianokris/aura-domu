@@ -1363,6 +1363,10 @@
     "Dziś brak pylenia": "Pas de pollens aujourd’hui",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Pas de données sur les pollens. Open-Meteo les fournit seulement pour l’Europe et pendant la saison des pollens.",
     "Pyłki z internetu": "Pollens depuis internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pour l’onglet Météo, quand Home Assistant n’a pas d’intégration pollens (p. ex. DWD). Aura envoie alors la position approximative du domicile depuis Home Assistant à Open-Meteo. Europe uniquement, pendant la saison des pollens."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pour l’onglet Météo, quand Home Assistant n’a pas d’intégration pollens (p. ex. DWD). Aura envoie alors la position approximative du domicile depuis Home Assistant à Open-Meteo. Europe uniquement, pendant la saison des pollens.",
+    "Włącz kocioł": "Allumer la chaudière",
+    "Wyłącz kocioł": "Éteindre la chaudière",
+    "Przycisk Wł./Wył. na kafelku kotła": "Bouton marche/arrêt sur la tuile chaudière",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commute le relais de la chaudière. Deux appuis : le premier arme, le second commute."
   }
 }

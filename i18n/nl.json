@@ -1389,6 +1389,10 @@
     "Dziś brak pylenia": "Vandaag geen pollen",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Geen pollengegevens. Open-Meteo levert ze alleen voor Europa en tijdens het pollenseizoen.",
     "Pyłki z internetu": "Pollen van internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Voor het tabblad Weer, als Home Assistant geen pollenintegratie heeft (bijv. DWD). Aura stuurt dan de geschatte locatie van je huis uit Home Assistant naar Open-Meteo. Alleen Europa, tijdens het pollenseizoen."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Voor het tabblad Weer, als Home Assistant geen pollenintegratie heeft (bijv. DWD). Aura stuurt dan de geschatte locatie van je huis uit Home Assistant naar Open-Meteo. Alleen Europa, tijdens het pollenseizoen.",
+    "Włącz kocioł": "Ketel aanzetten",
+    "Wyłącz kocioł": "Ketel uitzetten",
+    "Przycisk Wł./Wył. na kafelku kotła": "Aan/uit-knop op de ketel-tegel",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Schakelt het ketelrelais. Twee keer tikken: de eerste keer maakt klaar, de tweede schakelt."
   }
 }

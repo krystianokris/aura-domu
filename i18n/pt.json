@@ -1363,6 +1363,10 @@
     "Dziś brak pylenia": "Sem pólen no ar hoje",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Sem dados de pólen. O Open-Meteo fornece-os apenas para a Europa e durante a época polínica.",
     "Pyłki z internetu": "Pólen da internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Para o separador Meteorologia, quando o Home Assistant não tem integração de pólen (ex.: DWD). A Aura envia então a localização aproximada da casa do Home Assistant para o Open-Meteo. Apenas Europa, durante a época polínica."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Para o separador Meteorologia, quando o Home Assistant não tem integração de pólen (ex.: DWD). A Aura envia então a localização aproximada da casa do Home Assistant para o Open-Meteo. Apenas Europa, durante a época polínica.",
+    "Włącz kocioł": "Ligar caldeira",
+    "Wyłącz kocioł": "Desligar caldeira",
+    "Przycisk Wł./Wył. na kafelku kotła": "Botão ligar/desligar no mosaico da caldeira",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Comuta o relé da caldeira. Dois toques: o primeiro arma, o segundo comuta."
   }
 }

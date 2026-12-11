@@ -1363,6 +1363,10 @@
     "Dziś brak pylenia": "Сегодня пыльцы в воздухе нет",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Нет данных о пыльце. Open-Meteo предоставляет их только для Европы и в сезон цветения.",
     "Pyłki z internetu": "Пыльца из интернета",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Для вкладки «Погода», когда в Home Assistant нет интеграции пыльцы (например, DWD). Тогда Aura отправляет примерное местоположение дома из Home Assistant в Open-Meteo. Только Европа, в сезон цветения."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Для вкладки «Погода», когда в Home Assistant нет интеграции пыльцы (например, DWD). Тогда Aura отправляет примерное местоположение дома из Home Assistant в Open-Meteo. Только Европа, в сезон цветения.",
+    "Włącz kocioł": "Включить котёл",
+    "Wyłącz kocioł": "Выключить котёл",
+    "Przycisk Wł./Wył. na kafelku kotła": "Кнопка вкл./выкл. на плитке котла",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Переключает реле котла. Два нажатия: первое готовит, второе переключает."
   }
 }
