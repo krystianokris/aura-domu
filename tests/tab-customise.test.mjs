@@ -63,6 +63,96 @@ test('Dom „Dostosuj”: ukrywanie, przywracanie i kolejność kart zapisane w 
   assert.equal(c.uiPrefs().tab_tiles, undefined);
 });
 
+test('kliknięcie strzałki w trybie „Dostosuj” nie przewija strony ani nie otwiera karty', () => {
+  const c = card();
+  c.ui.page = 'home';
+  c.tabEdit = 'home';
+  let opened = 0, navigated = 0;
+  c.openGroup = () => { opened++; };
+  c.navigate = () => { navigated++; };
+  const bar = {};
+  const slot = {};
+  const btn = {
+    dataset:{act:'tab-tile-down', tab:'home', val:'lights', order:JSON.stringify(['lights','climate','weather'])},
+    closest: sel => sel === '.tile-edit-item' ? slot : sel === '.tile-edit-bar' ? bar : sel === 'button' ? btn : null,
+  };
+  c.click({target:btn, preventDefault(){}, stopPropagation(){}});
+  assert.equal(opened, 0);
+  assert.equal(navigated, 0);
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.order), ['climate','lights','weather']);
+});
+
+test('tryb „Dostosuj” działa na pozostałych zakładkach (Pokoje, Pokój, Rolety, Ogrzewanie, Media, Pogoda, Kalendarz, Energia, Ochrona, Osoby, Kosze, F1, Piłka)', () => {
+  const now = new Date();
+  const calKey = d => new Date(Date.now() + d * 864e5).toISOString().slice(0,10);
+  const h = makeHass({
+    areas:[{id:'salon', name:'Salon'}, {id:'sypialnia', name:'Sypialnia'}],
+    entities:[
+      {id:'light.salon', name:'Lampa salon', area:'salon', state:'on'},
+      {id:'climate.salon', name:'Termostat salon', area:'salon', state:'heat', attrs:{current_temperature:21.5, temperature:22}},
+      {id:'climate.sypialnia', name:'Termostat sypialnia', area:'sypialnia', state:'heat', attrs:{current_temperature:19.5, temperature:20}},
+      {id:'cover.roleta_salon', name:'Roleta salon', area:'salon', state:'open', attrs:{device_class:'shutter', current_position:80, supported_features:15}},
+      {id:'cover.roleta_sypialnia', name:'Roleta sypialnia', area:'sypialnia', state:'closed', attrs:{device_class:'shutter', current_position:0, supported_features:15}},
+      {id:'media_player.tv', name:'TV Salon', area:'salon', state:'playing', attrs:{media_title:'Film', supported_features:20927}},
+      {id:'weather.dom', name:'Pogoda', state:'sunny', attrs:{temperature:18, temperature_unit:'°C', humidity:50, pressure:1015, wind_speed:12}},
+      {id:'sun.sun', name:'Sun', state:'above_horizon', attrs:{next_rising:new Date(Date.now() + 12 * 36e5).toISOString(), next_setting:new Date(Date.now() + 4 * 36e5).toISOString()}},
+      {id:'person.jan', name:'Jan', state:'home', attrs:{friendly_name:'Jan'}},
+      {id:'sensor.power_now', name:'Moc domu', state:'450', attrs:{unit_of_measurement:'W', device_class:'power'}},
+      {id:'sensor.energy_today', name:'Prąd dziś', state:'5.2', attrs:{unit_of_measurement:'kWh', device_class:'energy'}},
+      {id:'calendar.dom', name:'Kalendarz', state:'off'},
+      {id:'calendar.bins', name:'Waste Collection', state:'off'},
+      {id:'binary_sensor.okno_salon', name:'Okno salon', area:'salon', state:'off', attrs:{device_class:'window'}},
+      {id:'sensor.f1_next_race', name:'F1 Next', state:'5', attrs:{round:5, race_name:'Monaco GP', circuit_name:'Monaco', race_start:new Date(Date.now() + 864e5).toISOString()}},
+      {id:'sensor.team_fav', name:'Arsenal', state:'PRE', attrs:{sport:'soccer', league:'EPL', league_name:'Premier League', team_name:'Arsenal', team_abbr:'ARS', opponent_name:'Chelsea', opponent_abbr:'CHE', date:new Date(Date.now() + 864e5).toISOString()}},
+      {id:'sensor.ogrod_wilg', name:'Wilgotność ogród', state:'58', attrs:{unit_of_measurement:'%'}},
+    ],
+  });
+  const c = cardWith(h, {
+    rooms:[
+      {id:'salon', name:'Salon', lights:['light.salon'], climate:['climate.salon'], covers:['cover.roleta_salon'], media:['media_player.tv']},
+      {id:'sypialnia', name:'Sypialnia', climate:['climate.sypialnia'], covers:['cover.roleta_sypialnia']},
+    ],
+    heating_page:{source:'climate.salon', rooms:[{name:'Salon', climate:'climate.salon'}, {name:'Sypialnia', climate:'climate.sypialnia'}]},
+    energy_page:{power_entity:'sensor.power_now', el_today:'sensor.energy_today'},
+    security_page:{windows:['binary_sensor.okno_salon']},
+    bins:{calendar:'calendar.bins', schedule:[{date:calKey(1), summary:'Zmieszane'}, {date:calKey(3), summary:'Papier'}]},
+    f1:{next:'sensor.f1_next_race'},
+    football:{teams:['sensor.team_fav']},
+  });
+  c.queue = () => {};
+  const html = {};
+  const intro = {textContent:''};
+  c.$ = sel => sel === '#weather-intro' ? intro : sel === '#heating' ? {dataset:{}} : sel === '#energy-flow' ? {hidden:true} : null;
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.renderPageScene = () => {};
+  const m = c.getModel();
+
+  const cases = [
+    ['rooms', () => { c.ui.page = 'rooms'; const fg = c.floorGroups(m.rooms); return fg.html + c.tabEditTools('rooms', fg.hidden); }],
+    ['room:salon', () => { c.ui.page = 'room'; c.ui.area = 'salon'; c.editMode = true; c.renderRoom(m.rooms); return html['#room-body']; }],
+    ['covers', () => { c.ui.page = 'covers'; c.renderCovers(); return html['#covers-body']; }],
+    ['heating', () => { c.ui.page = 'heating'; c.renderHeating(); return html['#heating-body']; }],
+    ['media', () => { c.ui.page = 'media'; c.renderMedia(); return html['#media-body']; }],
+    ['weather', () => { c.ui.page = 'weather'; c.renderWeather(); return html['#weather-body']; }],
+    ['calendar', () => { c.ui.page = 'calendar'; c.calFor = `${c.calIds().map(x=>x.entity).join(',')}|${c.calDays()}`; c.calEvents = [{summary:'Test', start:{date:now.toISOString().slice(0,10)}, end:{date:calKey(1)}, cal:{entity:'calendar.dom'}}]; c.renderCalendar(); return html['#calendar-body']; }],
+    ['energy', () => { c.ui.page = 'energy'; c.renderEnergy(m.rows); return html['#energy-body']; }],
+    ['security', () => { c.ui.page = 'security'; c.secEdit = true; c.renderSecurity(); return html['#security-body'] + html['#security-rest']; }],
+    ['persons', () => { c.ui.page = 'persons'; c.renderPersons(); return html['#persons-body']; }],
+    ['bins', () => { c.ui.page = 'bins'; c.renderBins(); return html['#bins-body']; }],
+    ['f1', () => { c.ui.page = 'f1'; c.renderF1(); return html['#f1-body']; }],
+    ['football', () => { c.ui.page = 'football'; c.renderFootball(); return html['#football-body']; }],
+  ];
+
+  for (const [tab, run] of cases) {
+    c.tabEdit = tab.startsWith('room:') || tab === 'security' ? null : tab;
+    c.editTabTile(tab, 'add', 'sensor.ogrod_wilg');
+    const out = run();
+    assert.match(out, new RegExp(`data-act="tab-add" data-val="${tab}"`), `brak + Dodaj kafelek dla ${tab}`);
+    assert.match(out, /data-entity="sensor\.ogrod_wilg"/, `brak dodanego kafelka dla ${tab}`);
+    assert.match(out, /data-act="tab-tile-hide"/, `brak kontrolki ukrywania dla ${tab}`);
+  }
+});
+
 test('Dom „Dostosuj”: „+ Dodaj kafelek” z wyszukiwarką dodaje encję i usuwa po kliknięciu Usuń', () => {
   const c = card();
   const pick = c.pickOptions('tab_add', 'home');
