@@ -1363,6 +1363,13 @@
     "Dla chipa i komunikatu na Domu (bez YAML).": "สำหรับชิปและการแจ้งเตือนบนหน้าหลัก (ไม่ต้องใช้ YAML)",
     "Brak czujników baterii.": "ไม่มีเซ็นเซอร์แบตเตอรี่",
     "Wszystkie ({n}) · próg {p}%": "ทั้งหมด ({n}) · เกณฑ์ {p}%",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "เลือกแท็บที่จะแสดงในอุปกรณ์นี้ เบราว์เซอร์จะจำไว้เหมือนธีม คุณสามารถตั้งค่าเริ่มต้นสำหรับทุกอุปกรณ์ได้ในการตั้งค่าการ์ด แท็บบ้านและตั้งค่าจะแสดงอยู่เสมอ"
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "เลือกแท็บที่จะแสดงในอุปกรณ์นี้ เบราว์เซอร์จะจำไว้เหมือนธีม คุณสามารถตั้งค่าเริ่มต้นสำหรับทุกอุปกรณ์ได้ในการตั้งค่าการ์ด แท็บบ้านและตั้งค่าจะแสดงอยู่เสมอ",
+"Zwierzęta": "สัตว์เลี้ยง",
+    "Bateria lokalizatora": "แบตเตอรี่ตัวติดตาม",
+    "Naładuj albo wymień baterię": "ชาร์จหรือเปลี่ยนแบตเตอรี่",
+    "Pokaż na mapie": "แสดงบนแผนที่",
+    "Wybierz zwierzęta": "เลือกสัตว์เลี้ยง",
+    "Widoczne": "แสดง",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA"
   }
 }

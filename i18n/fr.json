@@ -1335,6 +1335,13 @@
     "Dla chipa i komunikatu na Domu (bez YAML).": "Pour le badge et la notification sur Accueil (sans YAML).",
     "Brak czujników baterii.": "Aucun capteur de batterie.",
     "Wszystkie ({n}) · próg {p}%": "Toutes ({n}) · seuil {p}%",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Choisissez les onglets affichés sur cet appareil. Le navigateur mémorise ce choix, comme le thème. Vous pouvez définir la configuration par défaut pour tous les appareils dans la configuration de la carte. Accueil et Réglages sont toujours affichés."
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Choisissez les onglets affichés sur cet appareil. Le navigateur mémorise ce choix, comme le thème. Vous pouvez définir la configuration par défaut pour tous les appareils dans la configuration de la carte. Accueil et Réglages sont toujours affichés.",
+"Zwierzęta": "Animaux",
+    "Bateria lokalizatora": "Batterie du traceur",
+    "Naładuj albo wymień baterię": "Rechargez ou changez la pile",
+    "Pokaż na mapie": "Voir sur la carte",
+    "Wybierz zwierzęta": "Choisir les animaux",
+    "Widoczne": "Affichés",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA."
   }
 }
