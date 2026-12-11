@@ -852,7 +852,6 @@
     "Ukryj zakładkę {n}": "Skryť záložku „{n}“",
     "Pokaż zakładkę {n}": "Zobraziť záložku „{n}“",
     "Zakładki w menu": "Záložky v menu",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Vyberte, ktoré záložky majú byť na tomto zariadení viditeľné. Voľbu si pamätá prehliadač rovnako ako motív. Pre všetky zariadenia to nastavíte v konfigurácii karty (<code>hidden_tabs</code>). Domov a Nastavenia zostávajú vždy viditeľné.",
     "pokoje": "miestnosti",
     "ochrona": "zabezpečenie",
     "ogrzewanie": "kúrenie",
@@ -1364,6 +1363,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Pod {n}% · všetky batériové zariadenia",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Pre čip a oznámenie na Domove (bez YAML).",
     "Brak czujników baterii.": "Žiadne senzory batérie.",
-    "Wszystkie ({n}) · próg {p}%": "Všetky ({n}) · prah {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Všetky ({n}) · prah {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Vyberte, ktoré záložky majú byť na tomto zariadení viditeľné. Voľbu si pamätá prehliadač rovnako ako motív. Predvolené rozloženie pre všetky zariadenia nastavíte v konfigurácii karty. Domov a Nastavenia zostávajú vždy viditeľné."
   }
 }

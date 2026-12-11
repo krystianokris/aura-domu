@@ -824,7 +824,6 @@
     "Ukryj zakładkę {n}": "Скрыть вкладку \"{n}\"",
     "Pokaż zakładkę {n}": "Показать вкладку \"{n}\"",
     "Zakładki w menu": "Вкладки в меню",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Выберите, какие вкладки будут отображаться на этом устройстве. Выбор запоминается браузером, как и тема оформления. Для всех устройств это можно задать в конфигурации карточки (<code>hidden_tabs</code>). Вкладки \"Дом\" и \"Настройки\" видны всегда.",
     "pokoje": "комнаты",
     "ochrona": "охрана",
     "ogrzewanie": "отопление",
@@ -1335,6 +1334,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Ниже {n}% · все устройства с батареей",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Для значка и уведомления на Главной (без YAML).",
     "Brak czujników baterii.": "Нет датчиков батареи.",
-    "Wszystkie ({n}) · próg {p}%": "Все ({n}) · порог {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Все ({n}) · порог {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Выберите, какие вкладки будут отображаться на этом устройстве. Выбор запоминается браузером, как и тема оформления. Настройки по умолчанию для всех устройств задаются в конфигурации карточки. Вкладки «Дом» и «Настройки» видны всегда."
   }
 }

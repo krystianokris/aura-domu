@@ -823,7 +823,6 @@
     "Ukryj zakładkę {n}": "Dölj fliken {n}",
     "Pokaż zakładkę {n}": "Visa fliken {n}",
     "Zakładki w menu": "Menyflikar",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Välj vilka flikar som ska visas på den här enheten. Webbläsaren sparar valet, precis som temat. Om du vill ställa in det för alla enheter använder du <code>hidden_tabs</code> i kortets konfiguration. Hem och Inställningar visas alltid.",
     "pokoje": "rum",
     "ochrona": "säkerhet",
     "ogrzewanie": "uppvärmning",
@@ -1335,7 +1334,8 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Under {n}% · alla batterienheter",
     "Dla chipa i komunikatu na Domu (bez YAML).": "För brickan och aviseringen på Hem (utan YAML).",
     "Brak czujników baterii.": "Inga batterisensorer.",
-    "Wszystkie ({n}) · próg {p}%": "Alla ({n}) · gräns {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Alla ({n}) · gräns {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Välj vilka flikar som ska visas på den här enheten. Webbläsaren sparar valet, precis som temat. Du kan ange standardinställningen för alla enheter i kortets konfiguration. Hem och Inställningar visas alltid."
   },
   "countries": {
     "Australia": "Australien",

@@ -291,3 +291,21 @@ test('Domowy komfort ma piktogramy na kafelkach pokoi, a Rolety mają pasujący 
   const blind = cardWith(h, {rooms:[{id:'salon', name:'Salon', covers:['cover.roleta_salon']}]}).blindTile({entity:'cover.roleta_salon'}, 'Salon');
   assert.match(blind, /class="blind-art"[\s\S]*class="blind-well"[\s\S]*class="blind-shutter"[\s\S]*class="blind-sill"/);
 });
+
+test('setHTML z zablokowanym przyciskiem z data-id (np. koniec ruchu rolety) nie rzuca błędu act?.startsWith', () => {
+  const c = card();
+  const focusBtn = {
+    dataset:{id:'cover.roleta_salon', act:'cover'},
+    disabled:true,
+    focus(){},
+  };
+  const container = {
+    innerHTML:'',
+    contains: el => el === focusBtn,
+    querySelectorAll: () => [focusBtn],
+  };
+  c.signatures = {};
+  c.shadowRoot = {activeElement:focusBtn};
+  c.$ = () => container;
+  assert.doesNotThrow(() => c.setHTML('#covers-body', '<div>nowy</div>'));
+});

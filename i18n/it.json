@@ -852,7 +852,6 @@
     "Ukryj zakładkę {n}": "Nascondi scheda {n}",
     "Pokaż zakładkę {n}": "Mostra scheda {n}",
     "Zakładki w menu": "Schede nel menu",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Scegli quali schede mostrare su questo dispositivo. Il browser memorizza la scelta, come il tema. Per impostarlo su tutti i dispositivi, usa <code>hidden_tabs</code> nella configurazione della scheda. Casa e Impostazioni sono sempre visibili.",
     "pokoje": "stanze",
     "ochrona": "sicurezza",
     "ogrzewanie": "riscaldamento",
@@ -1364,6 +1363,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Sotto {n}% · tutti i dispositivi a batteria",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Per il chip e l’avviso su Casa (senza YAML).",
     "Brak czujników baterii.": "Nessun sensore batteria.",
-    "Wszystkie ({n}) · próg {p}%": "Tutte ({n}) · soglia {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Tutte ({n}) · soglia {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Scegli quali schede mostrare su questo dispositivo. Il browser memorizza la scelta, come il tema. Puoi impostare i valori predefiniti per tutti i dispositivi nella configurazione della scheda. Casa e Impostazioni sono sempre visibili."
   }
 }

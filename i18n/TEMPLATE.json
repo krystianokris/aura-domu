@@ -870,7 +870,7 @@
     "Ukryj zakładkę {n}": "Hide the {n} tab",
     "Pokaż zakładkę {n}": "Show the {n} tab",
     "Zakładki w menu": "Menu tabs",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Choose which tabs are shown on this device. The browser remembers the choice, like the theme. To set it for every device, use <code>hidden_tabs</code> in the card configuration. Home and Settings are always shown.",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Choose which tabs are shown on this device. The browser remembers the choice, like the theme. You can set the default for every device in the card configuration. Home and Settings are always shown.",
     "pokoje": "rooms",
     "ochrona": "security",
     "ogrzewanie": "heating",

@@ -823,7 +823,6 @@
     "Ukryj zakładkę {n}": "Απόκρυψη καρτέλας {n}",
     "Pokaż zakładkę {n}": "Εμφάνιση καρτέλας {n}",
     "Zakładki w menu": "Καρτέλες μενού",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Επιλέξτε ποιες καρτέλες θα εμφανίζονται σε αυτή τη συσκευή. Το πρόγραμμα περιήγησης απομνημονεύει την επιλογή, όπως το θέμα. Για όλες τις συσκευές, ορίστε το στη διαμόρφωση της κάρτας (<code>hidden_tabs</code>). Το Σπίτι και οι Ρυθμίσεις εμφανίζονται πάντα.",
     "pokoje": "δωμάτια",
     "ochrona": "ασφάλεια",
     "ogrzewanie": "θέρμανση",
@@ -1335,6 +1334,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Κάτω από {n}% · όλες οι συσκευές με μπαταρία",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Για το εικονίδιο και την ειδοποίηση στην Αρχική (χωρίς YAML).",
     "Brak czujników baterii.": "Δεν υπάρχουν αισθητήρες μπαταρίας.",
-    "Wszystkie ({n}) · próg {p}%": "Όλες ({n}) · όριο {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Όλες ({n}) · όριο {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Επιλέξτε ποιες καρτέλες θα εμφανίζονται σε αυτή τη συσκευή. Το πρόγραμμα περιήγησης απομνημονεύει την επιλογή, όπως το θέμα. Μπορείτε να ορίσετε την προεπιλογή για όλες τις συσκευές στη διαμόρφωση της κάρτας. Το Σπίτι και οι Ρυθμίσεις εμφανίζονται πάντα."
   }
 }

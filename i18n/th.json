@@ -851,7 +851,6 @@
     "Ukryj zakładkę {n}": "ซ่อนแท็บ {n}",
     "Pokaż zakładkę {n}": "แสดงแท็บ {n}",
     "Zakładki w menu": "แท็บในเมนู",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "เลือกแท็บที่จะแสดงในอุปกรณ์นี้ เบราว์เซอร์จะจำไว้เหมือนธีม ถ้าจะตั้งให้ทุกอุปกรณ์ ใช้ <code>hidden_tabs</code> ในการตั้งค่าการ์ด แท็บบ้านและตั้งค่าแสดงเสมอ",
     "pokoje": "ห้อง",
     "ochrona": "ความปลอดภัย",
     "ogrzewanie": "กำลังทำความร้อน",
@@ -1363,6 +1362,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "ต่ำกว่า {n}% · อุปกรณ์ที่ใช้แบตเตอรี่ทั้งหมด",
     "Dla chipa i komunikatu na Domu (bez YAML).": "สำหรับชิปและการแจ้งเตือนบนหน้าหลัก (ไม่ต้องใช้ YAML)",
     "Brak czujników baterii.": "ไม่มีเซ็นเซอร์แบตเตอรี่",
-    "Wszystkie ({n}) · próg {p}%": "ทั้งหมด ({n}) · เกณฑ์ {p}%"
+    "Wszystkie ({n}) · próg {p}%": "ทั้งหมด ({n}) · เกณฑ์ {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "เลือกแท็บที่จะแสดงในอุปกรณ์นี้ เบราว์เซอร์จะจำไว้เหมือนธีม คุณสามารถตั้งค่าเริ่มต้นสำหรับทุกอุปกรณ์ได้ในการตั้งค่าการ์ด แท็บบ้านและตั้งค่าจะแสดงอยู่เสมอ"
   }
 }

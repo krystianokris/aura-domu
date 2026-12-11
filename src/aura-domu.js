@@ -813,20 +813,20 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .fb-row.head + .fb-row{border-top:0}.fb-row.me .nm{color:var(--ink);font-weight:600}.fb-row .n,.fb-row .pl{color:var(--muted);font-variant-numeric:tabular-nums}.fb-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .fb-row .bar{height:5px;border-radius:5px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}.fb-row .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 70%,transparent),var(--hot))}
 .fb-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fb-fix{display:grid;grid-template-columns:46px 28px minmax(0,1fr) 20px;gap:10px;align-items:center;width:100%;font-size:14px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.fb-fix:first-child{border-top:0}.fb-fix small{color:var(--muted)}
-.fb-where svg{width:17px;height:17px;color:var(--muted)}
+.fb-fix{display:grid;grid-template-columns:46px 28px minmax(0,1fr) 20px;gap:10px;align-items:center;width:100%;font-size:14px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.fb-fix:first-child{border-top:0}.fb-fix small{color:var(--muted)}.fb-fix:not(.fb-fact)>span:not(.fb-where){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb-where{display:grid;place-items:center}.fb-where svg{width:17px;height:17px;color:var(--muted)}
 [data-hero-size="hidden"] .sizeable-hero .fb-vs,[data-hero-size="hidden"] .sizeable-hero .fb-hero-label{display:none}[data-hero-size="hidden"] .sizeable-hero .fb-title{display:block}
 [data-hero-size="small"] .sizeable-hero .fb-vs{max-width:320px}[data-hero-size="small"] .sizeable-hero .fb-shield{width:44px}
- @media(max-width:950px){.f1-hero.fb-hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.fb-hero .f1-art{align-self:start;padding:34px 10px 0 0}}
-@media(max-width:480px){.f1-hero.fb-hero{grid-template-columns:minmax(0,1fr) 44%}.fb-hero .f1-copy{padding:18px 0 18px 16px;gap:12px}.fb-hero .f1-art{padding:38px 4px 0 0;margin-left:-14px}
+@media(max-width:950px){.f1-hero.fb-hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.fb-hero .f1-copy{padding:24px 12px 24px 24px}.fb-hero .f1-art{align-self:start;padding:34px 10px 0 0}}
+@media(max-width:480px){.f1-hero.fb-hero{grid-template-columns:minmax(0,1fr) 44%}.fb-hero .f1-copy{padding:18px 8px 20px 16px;gap:12px}.fb-hero .f1-art{padding:38px 4px 0 0;margin-left:-14px}
   .fb-vs{gap:6px}.fb-hero .fb-vs:not(.one){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.fb-hero .fb-vs:not(.one) .fb-mid{grid-row:2;grid-column:1/-1}.fb-team{font-size:13px;gap:6px}.fb-team .fb-shield{width:46px}.fb-big{font-size:30px}.fb-mid small{font-size:12px}
   .fb-cd{gap:6px}.fb-cd div{min-width:48px;padding:6px 4px}.fb-cd b{font-size:20px}
   .fb-grid{gap:10px}.fb-card{padding:13px 12px 14px}.fb-card .label{font-size:12px;gap:6px}.fb-card .label svg{width:15px;height:15px}.fb-card .fb-meta{font-size:11px}
   .fb-pair{gap:3px}.fb-pair .fb-team{font-size:11px;gap:5px}.fb-pair .fb-shield{width:32px}.fb-pair-mid{font-size:19px}
   .fb-form{gap:5px}.fb-form div{padding:8px 0;border-radius:11px}.fb-form b{font-size:13px}.fb-form small{font-size:10.5px}
-  .fb-fix{grid-template-columns:36px 22px minmax(0,1fr) 16px;gap:6px;font-size:12px}.fb-fix .fb-shield{width:22px}
-  .fb-hero .f1-sub{font-size:12px}}
-@media(max-width:480px){.fb-hero .f1-copy{padding:20px 18px 0}.fb-row{grid-template-columns:16px 24px minmax(0,1fr) minmax(36px,1fr) 22px 28px;gap:7px;font-size:13px}.fb-fix{grid-template-columns:42px 24px minmax(0,1fr) 18px}}
+  .fb-fix{grid-template-columns:42px 24px minmax(0,1fr) 18px;gap:6px;font-size:12px}.fb-fix .fb-shield{width:22px}
+  .fb-row{grid-template-columns:16px 24px minmax(0,1fr) minmax(36px,1fr) 22px 28px;gap:7px;font-size:13px}
+  .fb-hero .f1-sub{font-size:12px;overflow-wrap:anywhere}}
 .fb-facts{display:flex;flex-direction:column;width:100%}.fb-fix.fb-fact{grid-template-columns:auto minmax(0,1fr);gap:12px}.fb-fact span{font-weight:600;text-align:right;overflow-wrap:anywhere}
 .fb-teams{margin-bottom:14px}.fb-teams .preset small{margin-left:6px;color:var(--muted);font-weight:400}.fb-dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#e5484d;vertical-align:middle}
 /* ---------- zakładka F1 ---------- */
@@ -1385,7 +1385,7 @@ const EN = {
   'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).':'Rooms and devices are set in the card configuration (the “rooms” list).','Pulpit może zmieniać tylko administrator.':'Only an administrator can change the dashboard.','Edytuj pulpit':'Edit dashboard','Pokaż menu HA':'Show HA menu',
   'Konto':'Account','administrator':'administrator','użytkownik':'user','Połączenie':'Connection','Połączono':'Connected','Wersja HA':'HA version','Urządzenia, integracje, użytkownicy i pozostałe pulpity ustawia się w Home Assistant.':'Devices, integrations, users and other dashboards are managed in Home Assistant.',
   'Otwórz ustawienia Home Assistant':'Open Home Assistant settings','widoczna w menu':'shown in the menu','ukryta':'hidden','brak danych w Home Assistant':'no data in Home Assistant','Ukryj zakładkę {n}':'Hide the {n} tab','Pokaż zakładkę {n}':'Show the {n} tab','Zakładki w menu':'Menu tabs',
-  'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.':'Choose which tabs are shown on this device. The browser remembers the choice, like the theme. To set it for every device, use <code>hidden_tabs</code> in the card configuration. Home and Settings are always shown.',
+  'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.':'Choose which tabs are shown on this device. The browser remembers the choice, like the theme. You can set the default for every device in the card configuration. Home and Settings are always shown.',
   'pokoje':'rooms','ochrona':'security','ogrzewanie':'heating','pokój':'room','pokoi':'rooms','Gotowa konfiguracja':'Ready-made configuration',
   'Karta sama dobrała z obszarów Home Assistanta: {parts} ({rooms}, {ents}). Skopiuj YAML, wklej go w edytorze pulpitu (⋮ → Edytuj pulpit → ⋮ → Edytor kodu) w miejsce tej karty, popraw nazwy i dopisz urządzenia.':'The card picked these from your Home Assistant areas: {parts} ({rooms}, {ents}). Copy the YAML and paste it in the dashboard editor (⋮ → Edit dashboard → ⋮ → Raw configuration editor) in place of this card, then rename things and add devices.',
   'Pulpit używa Twojej konfiguracji. Poniżej to, co karta z niej odczytała.':'The dashboard uses your configuration. Below is what the card read from it.','Ukryj YAML':'Hide YAML','Pokaż YAML':'Show YAML','Kopiuj':'Copy','Skopiowano YAML do schowka':'YAML copied to the clipboard',
@@ -3055,7 +3055,7 @@ class AuraDomu extends HTMLElement {
     let restored = null;
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
-    if (restored?.disabled && act?.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
+    if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
     restored?.focus?.({preventScroll:true});
     for (const [el,top] of scrollBoxes) if (Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
   }
@@ -9006,7 +9006,7 @@ class AuraDomu extends HTMLElement {
         <button class="round" data-act="tab-up" data-val="${key}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:T(name)}))}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="round" data-act="tab-down" data-val="${key}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:T(name)}))}" ${i === order.length - 1 ? 'disabled' : ''}>▼</button>
         <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail ? 'disabled' : ''}>${icon('power')}</button></div>`;
     }).join('');
-    const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T('Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div></div></article>`;
+    const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T('Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
       const [glyph,label] = HOME_CARDS[key], name = escapeHTML(T(label));

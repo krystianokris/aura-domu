@@ -823,7 +823,6 @@
     "Ukryj zakładkę {n}": "Masquer l’onglet {n}",
     "Pokaż zakładkę {n}": "Afficher l’onglet {n}",
     "Zakładki w menu": "Onglets du menu",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Choisissez les onglets affichés sur cet appareil. Le navigateur mémorise ce choix, comme le thème. Pour le définir sur tous les appareils, utilisez <code>hidden_tabs</code> dans la configuration de la carte. Accueil et Réglages sont toujours affichés.",
     "pokoje": "pièces",
     "ochrona": "sécurité",
     "ogrzewanie": "chauffage",
@@ -1335,6 +1334,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Sous {n}% · tous les appareils sur pile",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Pour le badge et la notification sur Accueil (sans YAML).",
     "Brak czujników baterii.": "Aucun capteur de batterie.",
-    "Wszystkie ({n}) · próg {p}%": "Toutes ({n}) · seuil {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Toutes ({n}) · seuil {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Choisissez les onglets affichés sur cet appareil. Le navigateur mémorise ce choix, comme le thème. Vous pouvez définir la configuration par défaut pour tous les appareils dans la configuration de la carte. Accueil et Réglages sont toujours affichés."
   }
 }

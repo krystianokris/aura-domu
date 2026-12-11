@@ -825,7 +825,6 @@
     "Ukryj zakładkę {n}": "Ocultar o separador {n}",
     "Pokaż zakładkę {n}": "Mostrar o separador {n}",
     "Zakładki w menu": "Separadores do menu",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Escolhe quais os separadores visíveis neste dispositivo. O navegador memoriza a escolha, tal como o tema. Para definir para todos os dispositivos, utiliza <code>hidden_tabs</code> na configuração do cartão. Casa e Definições estão sempre visíveis.",
     "pokoje": "divisões",
     "ochrona": "segurança",
     "ogrzewanie": "aquecimento",
@@ -1335,6 +1334,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Abaixo de {n}% · todos os dispositivos com bateria",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Para o chip e aviso no Início (sem YAML).",
     "Brak czujników baterii.": "Sem sensores de bateria.",
-    "Wszystkie ({n}) · próg {p}%": "Todas ({n}) · limite {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Todas ({n}) · limite {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Escolhe quais os separadores visíveis neste dispositivo. O navegador memoriza a escolha, tal como o tema. Podes definir a predefinição para todos os dispositivos na configuração do cartão. Casa e Definições estão sempre visíveis."
   }
 }

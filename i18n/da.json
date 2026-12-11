@@ -823,7 +823,6 @@
     "Ukryj zakładkę {n}": "Skjul fanen {n}",
     "Pokaż zakładkę {n}": "Vis fanen {n}",
     "Zakładki w menu": "Menufaner",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Vælg, hvilke faner der vises på denne enhed. Browseren husker valget ligesom temaet. Brug <code>hidden_tabs</code> i kortets konfiguration for at indstille det på alle enheder. Hjem og Indstillinger vises altid.",
     "pokoje": "rum",
     "ochrona": "sikkerhed",
     "ogrzewanie": "opvarmer",
@@ -1335,6 +1334,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Under {n}% · alle batterienheder",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Til chippen og beskeden på Hjem (uden YAML).",
     "Brak czujników baterii.": "Ingen batterisensorer.",
-    "Wszystkie ({n}) · próg {p}%": "Alle ({n}) · grænse {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Alle ({n}) · grænse {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Vælg, hvilke faner der vises på denne enhed. Browseren husker valget ligesom temaet. Du kan angive standarden for alle enheder i kortets konfiguration. Hjem og Indstillinger vises altid."
   }
 }

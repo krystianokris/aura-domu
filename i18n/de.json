@@ -664,7 +664,6 @@
     "Ukryj zakładkę {n}": "Tab „{n}“ ausblenden",
     "Pokaż zakładkę {n}": "Tab „{n}“ anzeigen",
     "Zakładki w menu": "Tabs im Menü",
-    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.": "Wähle aus, welche Tabs auf diesem Gerät sichtbar sind. Der Browser merkt sich die Auswahl wie das Design. Für alle Geräte kannst du dies über <code>hidden_tabs</code> in der Kartenkonfiguration festlegen. „Zuhause“ und „Einstellungen“ bleiben immer sichtbar.",
     "pokoje": "Räume",
     "ochrona": "Sicherheit",
     "ogrzewanie": "Heizung",
@@ -1361,6 +1360,7 @@
     "Poniżej {n}% · wszystkie urządzenia z baterią": "Unter {n}% · alle Batteriegeräte",
     "Dla chipa i komunikatu na Domu (bez YAML).": "Für den Chip und die Meldung auf Zuhause (ohne YAML).",
     "Brak czujników baterii.": "Keine Batteriesensoren.",
-    "Wszystkie ({n}) · próg {p}%": "Alle ({n}) · Schwelle {p}%"
+    "Wszystkie ({n}) · próg {p}%": "Alle ({n}) · Schwelle {p}%",
+    "Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.": "Wähle aus, welche Tabs auf diesem Gerät sichtbar sind. Der Browser merkt sich die Auswahl wie das Design. Den Standard für alle Geräte legst du in der Kartenkonfiguration fest. „Zuhause“ und „Einstellungen“ bleiben immer sichtbar."
   }
 }
