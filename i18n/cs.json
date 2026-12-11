@@ -1317,6 +1317,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Jen pro správce. Klepnutí otevře Nastavení → Aktualizace.",
     "Aktualizacje": "Aktualizace",
     "Wygląd": "Vzhled",
-    "Zaawansowane": "Pokročilé"
+    "Zaawansowane": "Pokročilé",
+    "Dodaj kafelek": "Přidat dlaždici",
+    "Ukryte kafelki": "Skryté dlaždice",
+    "Dodatkowe kafelki": "Další dlaždice",
+    "Ukryj": "Skrýt",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Přesouvejte šipkami, skrývejte nebo přidejte vlastní dlaždici. Uloženo do vašeho účtu HA."
   }
 }

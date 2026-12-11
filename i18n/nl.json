@@ -1315,6 +1315,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Alleen voor beheerders. Tikken opent Instellingen → Updates.",
     "Aktualizacje": "Updates",
     "Wygląd": "Weergave",
-    "Zaawansowane": "Geavanceerd"
+    "Zaawansowane": "Geavanceerd",
+    "Dodaj kafelek": "Tegel toevoegen",
+    "Ukryte kafelki": "Verborgen tegels",
+    "Dodatkowe kafelki": "Extra tegels",
+    "Ukryj": "Verbergen",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Verplaats met de pijlen, verberg of voeg een eigen tegel toe. Opgeslagen in je HA-account."
   }
 }

@@ -1289,6 +1289,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Только для администраторов. Нажатие открывает Настройки → Обновления.",
     "Aktualizacje": "Обновления",
     "Wygląd": "Внешний вид",
-    "Zaawansowane": "Дополнительно"
+    "Zaawansowane": "Дополнительно",
+    "Dodaj kafelek": "Добавить плитку",
+    "Ukryte kafelki": "Скрытые плитки",
+    "Dodatkowe kafelki": "Дополнительные плитки",
+    "Ukryj": "Скрыть",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Перемещайте стрелками, скрывайте или добавьте свою плитку. Сохраняется в вашем аккаунте HA."
   }
 }

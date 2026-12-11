@@ -1289,6 +1289,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Só para administradores. Tocar abre Definições → Atualizações.",
     "Aktualizacje": "Atualizações",
     "Wygląd": "Aspeto",
-    "Zaawansowane": "Avançadas"
+    "Zaawansowane": "Avançadas",
+    "Dodaj kafelek": "Adicionar mosaico",
+    "Ukryte kafelki": "Mosaicos ocultos",
+    "Dodatkowe kafelki": "Mosaicos extra",
+    "Ukryj": "Ocultar",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Mova com as setas, oculte ou adicione um mosaico. Guardado na sua conta HA."
   }
 }

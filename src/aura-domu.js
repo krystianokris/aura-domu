@@ -529,6 +529,16 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .edit-tools{margin:0 0 16px}
 .edit-tools .mini span,.aura-dialog .preset span{min-width:0;text-align:left}
 .edit-tools .mini small,.aura-dialog .preset small{display:block;font-size:11px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.tile-edit-item{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile-edit-item.ac-tile,.tile-edit-item:has(.ac-tile){grid-column:span 2}
+.tile-edit-item>.tile{flex:1;cursor:default}
+.tile-edit-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:14px;background:var(--concave);box-shadow:var(--sunken-sm)}
+.tile-edit-bar span{flex:1;min-width:0;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile-edit-bar .round{width:30px;height:30px;font-size:12px}
+.tile-edit-bar .mini{min-height:30px;padding:0 10px;font-size:11.5px}
+.tile-custom{cursor:pointer}
+.tile-custom .value{font-size:clamp(21px,2.4vw,30px);overflow-wrap:anywhere}
+@media(max-width:950px){.tile-edit-item.ac-tile,.tile-edit-item:has(.ac-tile){grid-column:1 / -1}}
 .edit-hint{font-size:12.5px;color:var(--muted);margin:0 0 10px}
 .dev-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:4px 0 12px;width:100%}
 .dev-list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%}
@@ -1551,6 +1561,8 @@ const EN = {
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','Informacja':'Info','Aktualizacje':'Updates','Dostępne aktualizacje: {n}':'Updates available: {n}','Koniec programu: do zamknięcia':'Appliance finished: keep until dismissed','Bez tego komunikat znika po 12 godz.':'Otherwise the notice disappears after 12 h.','Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.':'Only for administrators. Tapping opens Settings → Updates.','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
+  'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
+  'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1671,6 +1683,26 @@ const cleanFields = (o,keys) => {
   return Object.keys(out).length ? out : undefined;
 };
 const refList = v => (Array.isArray(v) ? v : [v]).every(x=>typeof x === 'string' && ENTITY_REF.test(x)) && (!Array.isArray(v) || v.length <= 10);
+const TAB_CUSTOM_KEYS = ['home','climate','covers','heating','media','energy','weather'];
+const cleanTabTileEntry = o => {
+  if (!isObj(o)) return undefined;
+  const out = {};
+  const strs = (list,max,ok) => Array.isArray(list) ? [...new Set(list.filter(ok))].slice(0,max) : [];
+  const itemOk = x => typeof x === 'string' && x.length > 0 && x.length <= 120 && !/[\u0000-\u001f]/.test(x);
+  const order = strs(o.order,80,itemOk), hide = strs(o.hide,80,itemOk), show = strs(o.show,40,itemOk);
+  const add = strs(o.add,30,x=>typeof x === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(x));
+  if (order.length) out.order = order;
+  if (hide.length) out.hide = hide;
+  if (show.length) out.show = show;
+  if (add.length) out.add = add;
+  return Object.keys(out).length ? out : undefined;
+};
+const cleanTabTiles = v => {
+  if (!isObj(v)) return undefined;
+  const out = {};
+  for (const k of TAB_CUSTOM_KEYS) { const c = cleanTabTileEntry(v[k]); if (c) out[k] = c; }
+  return Object.keys(out).length ? out : undefined;
+};
 const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
@@ -1689,6 +1721,7 @@ const PREF_CLEAN = {
     : id === 'heat_hide' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
+    : id === 'tab_tiles' ? cleanTabTiles(v)
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
     : prim(v) ? v : undefined,
 };
@@ -2555,6 +2588,99 @@ class AuraDomu extends HTMLElement {
     try { localStorage.setItem('aura-domu:cards',JSON.stringify({order:list.map(c=>c.key),on:Object.fromEntries(list.map(c=>[c.key,c.on]))})); } catch {}
     this.queue();
   }
+  // tryb „Dostosuj” na zakładkach (zapis w koncie HA: kolejność, ukrycia i własne kafelki z encji)
+  tabCustom(tab) {
+    const c = this.uiPrefs().tab_tiles?.[tab];
+    return {order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : []};
+  }
+  resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
+    const tc = this.tabCustom(tab), items = [...baseItems];
+    if (includeAdd) for (const id of tc.add) {
+      const r = this.row(id), html = this.customEntityTile(id);
+      if (html) items.push({key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,on:true,canShow:true,custom:true});
+    }
+    const visible = [], hidden = [];
+    for (const it of items) {
+      const vis = it.custom ? true : tc.hide.includes(it.key) ? false : tc.show.includes(it.key) ? true : it.on !== false;
+      if (vis) visible.push(it);
+      else if (it.canShow !== false) hidden.push(it);
+    }
+    if (tc.order.length) {
+      const pos = new Map(tc.order.map((k,i)=>[k,i]));
+      visible.sort((a,b)=>(pos.get(a.key) ?? 9999) - (pos.get(b.key) ?? 9999));
+    }
+    return {visible,hidden};
+  }
+  editTabTile(tab,act,key,groupKeys = []) {
+    if (!TAB_CUSTOM_KEYS.includes(tab)) return;
+    const baseHome = tab === 'home' ? this.homeCards() : null;
+    this.setPrefs(q=>{
+      const all = isObj(q.ui.tab_tiles) ? {...q.ui.tab_tiles} : {};
+      if (act === 'reset') { delete all[tab]; if (Object.keys(all).length) q.ui.tab_tiles = all; else delete q.ui.tab_tiles; return; }
+      const cur = cleanTabTileEntry(all[tab]) || {order:[],hide:[],show:[],add:[]};
+      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])]};
+      if (act === 'add' && typeof key === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(key)) {
+        if (!entry.add.includes(key) && entry.add.length < 30) {
+          entry.add.push(key);
+          if (entry.order.length && !entry.order.includes(`ent:${key}`)) entry.order.push(`ent:${key}`);
+        }
+      } else if (act === 'hide') {
+        if (key.startsWith('ent:')) {
+          const id = key.slice(4);
+          entry.add = entry.add.filter(x=>x !== id);
+          entry.order = entry.order.filter(x=>x !== key);
+        } else {
+          if (!entry.hide.includes(key)) entry.hide.push(key);
+          entry.show = entry.show.filter(x=>x !== key);
+        }
+      } else if (act === 'show') {
+        entry.hide = entry.hide.filter(x=>x !== key);
+        const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
+        if (defOff && !entry.show.includes(key)) entry.show.push(key);
+      } else if ((act === 'up' || act === 'down') && Array.isArray(groupKeys)) {
+        const list = groupKeys.filter(x=>typeof x === 'string'), i = list.indexOf(key), j = act === 'up' ? i - 1 : i + 1;
+        if (i < 0 || j < 0 || j >= list.length) return;
+        [list[i],list[j]] = [list[j],list[i]];
+        const set = new Set(list), slots = [];
+        for (const k of entry.order) if (set.has(k) && !slots.includes(k)) slots.push(k);
+        const merged = [];
+        let idx = 0;
+        for (const k of entry.order) merged.push(set.has(k) ? list[idx++] : k);
+        while (idx < list.length) merged.push(list[idx++]);
+        entry.order = merged;
+      }
+      const cleaned = cleanTabTileEntry(entry);
+      if (cleaned) all[tab] = cleaned; else delete all[tab];
+      if (Object.keys(all).length) q.ui.tab_tiles = all; else delete q.ui.tab_tiles;
+    });
+  }
+  tabEditTools(tab,hiddenItems = []) {
+    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length);
+    return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T('Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
+      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
+      ${hiddenItems.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${hiddenItems.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : ''}</div>`;
+  }
+  wrapEditableTile(tab,item,index,total,groupKeys) {
+    const grp = escapeHTML(JSON.stringify(groupKeys));
+    return `<div class="tile-edit-item${item.html.includes('ac-tile') ? ' ac-tile' : ''}">${item.html}<div class="tile-edit-bar"><span>${escapeHTML(item.label)}</span>
+      <button class="round" data-act="tab-tile-up" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" data-group="${grp}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:item.label}))}" ${index === 0 ? 'disabled' : ''}>◀</button>
+      <button class="round" data-act="tab-tile-down" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" data-group="${grp}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:item.label}))}" ${index === total - 1 ? 'disabled' : ''}>▶</button>
+      <button class="mini" data-act="tab-tile-hide" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" aria-label="${escapeHTML(T(item.custom ? 'Usuń: {n}' : 'Ukryj: {n}',{n:item.label}))}">${escapeHTML(T(item.custom ? 'Usuń' : 'Ukryj'))}</button></div></div>`;
+  }
+  customEntityTile(id) {
+    const row = this.row(id);
+    if (!row) return `<article class="tile tile-custom" data-entity="${escapeHTML(id)}"><span class="label">${icon('device')}${escapeHTML(id)}</span><div class="card-body"><span class="value">—</span><small>${escapeHTML(T('Brak encji w HA'))}</small></div></article>`;
+    if (row.domain === 'climate') return this.climateCard({entity:id});
+    if (row.domain === 'cover' && this.coverKindOf(row) === 'shade') return this.blindTile({entity:id},row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '');
+    const glyph = this.prefs().entities[id]?.icon || glyphFor[row.domain] || 'device';
+    const isOn = row.state === 'on' || row.state === 'playing' || ['heating','cooling'].includes(row.attrs.hvac_action);
+    const ro = this.readOnly(id), sub = row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '';
+    const canToggle = !ro && toggleDomains.has(row.domain) && ['on','off'].includes(row.state);
+    const ctl = canToggle ? `<div class="device-actions"><button class="mini" data-act="toggle" data-id="${escapeHTML(id)}" aria-pressed="${row.state === 'on'}" ${this.pending.has(id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(T(row.state === 'on' ? 'Wyłącz' : 'Włącz'))}</button></div>`
+      : !ro && row.domain === 'button' ? `<div class="device-actions"><button class="mini" data-act="press" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`
+      : !ro && ['scene','script'].includes(row.domain) ? `<div class="device-actions"><button class="mini" data-act="scene" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T('Start'))}</button></div>` : '';
+    return `<article class="tile tile-custom${isOn ? ' active' : ''}" data-entity="${escapeHTML(id)}"><span class="label">${icon(glyph)}${escapeHTML(this.labelFor(row))}</span><div class="card-body"><span class="value">${escapeHTML(this.stateText(row))}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}${ctl}</div></article>`;
+  }
   applyScreen() {
     const z = this.screenScale();
     this.root.dataset.header = this.headerMode();
@@ -2681,7 +2807,7 @@ class AuraDomu extends HTMLElement {
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2></div><div class="notice-list" aria-live="polite"></div></section>
-        <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2></div><div class="overview"></div></section>
+        <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini" data-act="tab-edit" data-val="home" aria-pressed="false">${icon('settings')}${T('Dostosuj')}</button></div><div id="home-edit"></div><div class="overview"></div></section>
         <section class="section"><div class="section-head"><h2>${T('Pokoje')}</h2><button class="quiet" data-go="rooms">${T('Wszystkie pokoje')}</button></div><div class="rooms" id="home-rooms"></div></section>
         <section class="section" id="activity" hidden><div class="section-head"><h2>${T('Ostatnie zdarzenia')}</h2></div><div class="activity"></div></section>
       </section>
@@ -3122,6 +3248,13 @@ class AuraDomu extends HTMLElement {
       if (multi) return {title:T(def.label),multi,selected,options:opts};
       return {title:T(def.label),value:'',options:[['',T(opts.length ? 'Wybierz czujnik' : 'Brak pasujących czujników')],...opts]};
     }
+    if (kind === 'tab_add' && TAB_CUSTOM_KEYS.includes(id)) {
+      const taken = new Set(this.tabCustom(id).add);
+      const opts = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
+        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500)
+        .map(r=>[r.id,[this.labelFor(r),r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · ')]);
+      return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
+    }
     const row = kind === 'room' ? this.row(id) : null;
     if (!row) return null;
     const own = this.prefs().entities[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
@@ -3133,9 +3266,9 @@ class AuraDomu extends HTMLElement {
     const p = this.pickOptions(kind,id), dlg = this.$('.pick-dialog');
     if (!p || !dlg || dlg.open) return;
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
-    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : '.ed-room';
+    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : '.ed-room';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
-      ${p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
@@ -3200,6 +3333,7 @@ class AuraDomu extends HTMLElement {
     if (pick.kind === 'cost') this.setPrefs(p=>{ if (val) p.energy[pick.id] = val; else delete p.energy[pick.id]; });
     if (pick.kind === 'price') this.setPrefs(p=>{ if (val) p.energy.price_chart = val; else delete p.energy.price_chart; });
     if (pick.kind === 'energy' && val) this.setPrefs(p=>{ p.energy[pick.id] = [...strList(p.energy[pick.id]).filter(x=>x !== val),val].slice(0,ENERGY_KEYS[pick.id].max); });
+    if (pick.kind === 'tab_add' && val) this.editTabTile(pick.id,'add',val);
   }
   /* ---------- multimedia: rodzaj, chowanie, przypinanie na Domu ---------- */
   // {row, type, auto, manual, hidden, autoHide}: rodzaj z modelu i nazwy, potem typ z HA; ręczny wybór (kind) i chowanie z ustawień Aura
@@ -4401,12 +4535,13 @@ class AuraDomu extends HTMLElement {
     if (f1c) chips.push(['flag',f1c]);
     const fbc = this.footballChip();
     if (fbc) chips.push(['ball',fbc]);
-    const calNext = this.tabVisible('calendar') && !this.homeCards().some(c=>c.key === 'calendar' && c.on) ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
+    const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
+    const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
+    const calNext = this.tabVisible('calendar') && !homeCardOn('calendar') ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
     if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>r.state === 'home').length,m:people.length})]);
     const cs = this.coverSummary();
-    const overviewKeys = this.homeCards().filter(c=>c.on).map(c=>c.key);
-    if (cs && !overviewKeys.includes('covers')) chips.push(['blinds',cs.text]);
+    if (cs && !homeCardOn('covers')) chips.push(['blinds',cs.text]);
     if (calNext) chips.push(['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`]);
     const binsVisible = this.tabVisible('bins');
     const binNext = binsVisible ? this.binCollections()[0] : null;
@@ -4470,14 +4605,20 @@ class AuraDomu extends HTMLElement {
       energy:this.card('energy',available(energy) || flowHome != null,energyBody,'',true),
       security:this.card('security',urgent.length > 0 || open.length > 0 || missing.length > 0 || openingsMissing > 0 || entrancesMissing || unlocked.length > 0,securityBody,drawing('shield'),true),
       covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
-      bins:binsVisible && overviewKeys.includes('bins') ? this.binHomeCard(binNext) : '',
-      football:overviewKeys.includes('football') && this.tabVisible('football') ? this.footballHomeCard() : '',
-      shopping:overviewKeys.includes('shopping') ? this.todoHomeCard() : '',
-      calendar:overviewKeys.includes('calendar') && this.tabVisible('calendar') ? this.calendarHomeCard() : '',
+      bins:binsVisible ? this.binHomeCard(binNext) : '',
+      football:this.tabVisible('football') ? this.footballHomeCard() : '',
+      shopping:this.todoHomeCard(),
+      calendar:this.tabVisible('calendar') ? this.calendarHomeCard() : '',
     };
-    const list = overviewKeys.map(k=>cards[k]).filter(Boolean);
-    this.overviewCount = list.length;
-    return list.join('');
+    const items = baseCards.map(({key})=>cards[key] ? {key,label:T(HOME_CARDS[key][1]),html:cards[key],on:homeCardOn(key),canShow:true} : null).filter(Boolean);
+    const {visible,hidden} = this.resolveTabGroup('home',items,{includeAdd:true});
+    this.homeHidden = hidden;
+    this.overviewCount = visible.length;
+    if (this.tabEdit === 'home') {
+      const groupKeys = visible.map(x=>x.key);
+      return visible.map((it,i)=>this.wrapEditableTile('home',it,i,visible.length,groupKeys)).join('');
+    }
+    return visible.map(it=>it.html).join('');
   }
 
   displayText(text) {
@@ -4838,6 +4979,7 @@ class AuraDomu extends HTMLElement {
     }
     const {page} = this.ui;
     if (page !== 'room') this.editMode = false;
+    if (page !== this.tabEdit) this.tabEdit = null;
     this.root.toggleAttribute('data-edit',Boolean(this.editMode));
     this.theme = this.themeMode === 'auto' ? (this.darkQuery.matches ? 'dark' : 'light') : this.themeMode;
     this.root.dataset.theme = this.theme;
@@ -4890,9 +5032,13 @@ class AuraDomu extends HTMLElement {
     if (this.enterSection && !this.playEnter) return;
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
+      const homeEditing = this.tabEdit === 'home';
       this.setHTML('.overview',this.overview(rows,named));
       this.$('.overview').dataset.n = String(this.overviewCount || 4);
-      this.$('.overview').parentElement.hidden = !this.overviewCount;
+      this.$('.overview').parentElement.hidden = !this.overviewCount && !homeEditing;
+      const editBtn = this.$('#home [data-act=tab-edit][data-val=home]');
+      if (editBtn) { editBtn.setAttribute('aria-pressed',String(homeEditing)); editBtn.innerHTML = `${icon('settings')}${escapeHTML(T(homeEditing ? 'Zakończ' : 'Dostosuj'))}`; }
+      this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',this.homeHidden || []) : '');
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
       this.setHTML('#presets',presets);
@@ -5514,14 +5660,15 @@ class AuraDomu extends HTMLElement {
       ${step('Siła nawiewu','fan_mode',a.fan_modes,'set_fan_mode','fan_mode',8)}${step('Kierunek góra–dół','swing_mode',a.swing_modes,'set_swing_mode','swing_mode',32)}${step('Kierunek lewo–prawo','swing_horizontal_mode',a.swing_horizontal_modes,'set_swing_horizontal_mode','swing_horizontal_mode',512)}${presets}</div>`;
   }
 
+  climateCard(item) {
+    const row = this.row(item.entity);
+    if (!row) return '';
+    const heating = row.attrs.hvac_action === 'heating' || row.attrs.hvac_action === 'cooling';
+    const ac = this.isAC(row) && available(row) && !this.readOnly(row.id);
+    return `<article class="tile${ac ? ' ac-tile' : ''}${heating || ac && row.state !== 'off' ? ' active' : ''}"><span class="label">${icon('thermo')}${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}</span><div class="card-body">${available(row) ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${ac ? this.acControls(row) : this.hvacModes(row)}${item.note ? `<p class="note-line">${escapeHTML(this.displayText(item.note))}</p>` : ''}</div></article>`;
+  }
   climateCards(items) {
-    const html = items.map(item=>{
-      const row = this.row(item.entity);
-      if (!row) return '';
-      const heating = row.attrs.hvac_action === 'heating' || row.attrs.hvac_action === 'cooling';
-      const ac = this.isAC(row) && available(row) && !this.readOnly(row.id);
-      return `<article class="tile${ac ? ' ac-tile' : ''}${heating || ac && row.state !== 'off' ? ' active' : ''}"><span class="label">${icon('thermo')}${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}</span><div class="card-body">${available(row) ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${ac ? this.acControls(row) : this.hvacModes(row)}${item.note ? `<p class="note-line">${escapeHTML(this.displayText(item.note))}</p>` : ''}</div></article>`;
-    }).join('');
+    const html = items.map(item=>this.climateCard(item)).join('');
     return html ? `<div class="cards">${html}</div>` : '';
   }
 
@@ -5646,8 +5793,10 @@ class AuraDomu extends HTMLElement {
       return `<button class="tile room${heating ? ' active' : ''}" data-room="${escapeHTML(room.id)}"><span class="label">${icon(roomIcon(room.name))}${escapeHTML(this.displayText(room.name))}</span><span><span class="value">${temp != null ? escapeHTML(format(temp,unit)) : '—'}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span><span class="arrow">${icon('arrow')}</span></button>`;
   }
   renderClimate(rooms) {
-    const unit = this.tempUnit();
-    const tiles = rooms.map(room=>this.climateRoomTile(room)).join('');
+    const unit = this.tempUnit(), editing = this.tabEdit === 'climate';
+    const roomItems = rooms.map(room=>{ const html = this.climateRoomTile(room); return html ? {key:`room:${room.id}`,label:this.displayText(room.name),html,on:true,canShow:true} : null; }).filter(Boolean);
+    const roomGroup = this.resolveTabGroup('climate',roomItems);
+    const tiles = (editing ? roomGroup.visible.map((it,i)=>this.wrapEditableTile('climate',it,i,roomGroup.visible.length,roomGroup.visible.map(x=>x.key))) : roomGroup.visible.map(it=>it.html)).join('');
     const seen = new Set();
     const items = [...listOf(this.config?.climate),...rooms.flatMap(room=>listOf(room.cfg?.climate))].filter(item=>!seen.has(item.entity) && seen.add(item.entity));
     // własne pokoje: termostaty spoza list zostają poza zakładką, ale klimatyzator (który Dom i tak pokazuje) dopisujemy
@@ -5670,14 +5819,19 @@ class AuraDomu extends HTMLElement {
       ['rooms',count && h.mode !== 'room' ? plN(count,'pomieszczenie','pomieszczenia','pomieszczeń') : '']
     ],average != null);
     const weather = this.getModel().rows.find(row=>row.domain === 'weather' && available(row) && (!this.config?.weather_entity || row.id === this.config.weather_entity));
-    const head = `${weather ? `<span class="state-chip">${icon('weather')}${T('Na zewnątrz')} · ${escapeHTML(this.stateText(weather))}</span>` : ''}<button class="mini" data-act="clim-settings">${icon('settings')}${T('Temperatura domu')}</button>`;
+    const head = `${weather ? `<span class="state-chip">${icon('weather')}${T('Na zewnątrz')} · ${escapeHTML(this.stateText(weather))}</span>` : ''}<button class="mini" data-act="clim-settings">${icon('settings')}${T('Temperatura domu')}</button><button class="mini" data-act="tab-edit" data-val="climate" aria-pressed="${editing}">${icon('settings')}${escapeHTML(T(editing ? 'Zakończ' : 'Dostosuj'))}</button>`;
     // termostaty grzejników są w zakładce Ogrzewanie: tu zostaje odnośnik, żeby nie pokazywać ich dwa razy.
     // Ukryta albo niedostępna zakładka Ogrzewanie = wszystko jak dotąd
     const heatIds = this.tabVisible('heating') ? new Set([...this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]),this.heatCfg()?.source].filter(Boolean)) : new Set();
     const moved = items.filter(item=>heatIds.has(item.entity) && this.row(item.entity) && !this.isAC(this.row(item.entity))), rest = items.filter(item=>!moved.includes(item));
     const link = moved.length ? `<button class="tile heat-link" data-go="heating">${icon('fire')}<span>${escapeHTML(T('Termostaty ogrzewania: {n} · sterowanie w zakładce {t}',{n:moved.length,t:this.tabLabel('heating')}))}</span><span class="heat-link-go" aria-hidden="true">→</span></button>` : '';
-    const acN = rest.filter(item=>this.isAC(this.row(item.entity))).length, rowsN = rest.filter(item=>this.row(item.entity)).length;
-    this.setHTML('#climate-body',this.block('Pomieszczenia','rooms',tiles || link ? `${tiles ? `<div class="rooms">${tiles}</div>` : ''}${link}` : '',head) + (rowsN ? this.block(!acN ? 'Termostaty' : acN === rowsN ? 'Klimatyzacja' : 'Termostaty i klimatyzacja','thermo',this.climateCards(rest)) : ''));
+    const climItems = rest.filter(item=>this.row(item.entity)).map(item=>{ const r = this.row(item.entity); return {key:`clim:${item.entity}`,label:item.name ? this.displayText(item.name) : this.labelFor(r),html:this.climateCard(item),on:true,canShow:true}; });
+    const cardGroup = this.resolveTabGroup('climate',climItems,{includeAdd:true});
+    const acN = rest.filter(item=>this.isAC(this.row(item.entity))).length, rowsN = climItems.length;
+    const cardsHTML = cardGroup.visible.length ? `<div class="cards">${(editing ? cardGroup.visible.map((it,i)=>this.wrapEditableTile('climate',it,i,cardGroup.visible.length,cardGroup.visible.map(x=>x.key))) : cardGroup.visible.map(it=>it.html)).join('')}</div>` : '';
+    const tools = editing ? this.tabEditTools('climate',[...roomGroup.hidden,...cardGroup.hidden]) : '';
+    const block2Title = rowsN ? (!acN ? 'Termostaty' : acN === rowsN ? 'Klimatyzacja' : 'Termostaty i klimatyzacja') : 'Dodatkowe kafelki';
+    this.setHTML('#climate-body',this.block('Pomieszczenia','rooms',`${tools}${tiles || link ? `${tiles ? `<div class="rooms">${tiles}</div>` : ''}${link}` : ''}`,head) + (cardsHTML ? this.block(block2Title,'thermo',cardsHTML) : ''));
   }
 
   /* ---------- zakładka Energia ---------- */
@@ -8970,6 +9124,10 @@ class AuraDomu extends HTMLElement {
       if (hit && body.contains(hit) && !['edit','edit-room-sensor'].includes(hit.dataset.act)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
       if (btn && body.contains(btn) && !['edit','edit-room-sensor'].includes(btn.dataset.act)) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
+    if (this.tabEdit && this.ui.page === this.tabEdit) {
+      const slot = ev.target.closest?.('.tile-edit-item');
+      if (slot && !ev.target.closest?.('.tile-edit-bar')) { ev.preventDefault(); ev.stopPropagation(); return; }
+    }
     const button = ev.target.closest('button') || this.hitDuringEnter(ev);
     if (button?.dataset.confirm && button.dataset.id) {
       const key = `confirm:${button.dataset.id}`;
@@ -8987,6 +9145,8 @@ class AuraDomu extends HTMLElement {
       if (spot && this.ui.page === 'security') { this.secJump(spot.dataset.jump); return; }
       const card = ev.target.closest('[data-card]');
       if (card) this.openGroup(card.dataset.card);
+      const ent = ev.target.closest?.('[data-entity]');
+      if (ent && !this.tabEdit) this.details(ent.dataset.entity);
       return;
     }
     const {go,room,group,index,act,id,step} = button.dataset;
@@ -9055,6 +9215,15 @@ class AuraDomu extends HTMLElement {
     if (act === 'ha-backup') this.openHaPage('/config/backup');
     if (act === 'prefs-undo') this.undoImport();
     if (act === 'edit-mode') { this.editMode = !this.editMode; this.queue(); }
+    if (act === 'tab-edit' && TAB_CUSTOM_KEYS.includes(button.dataset.val)) { this.tabEdit = this.tabEdit === button.dataset.val ? null : button.dataset.val; this.queue(); return; }
+    if (act === 'tab-add' && TAB_CUSTOM_KEYS.includes(button.dataset.val)) { this.openPicker('tab_add',button.dataset.val); return; }
+    if (act === 'tab-reset' && TAB_CUSTOM_KEYS.includes(button.dataset.val)) { this.editTabTile(button.dataset.val,'reset'); return; }
+    if (['tab-tile-show','tab-tile-hide','tab-tile-up','tab-tile-down'].includes(act) && TAB_CUSTOM_KEYS.includes(button.dataset.tab)) {
+      let grp = [];
+      try { if (button.dataset.group) grp = JSON.parse(button.dataset.group); } catch {}
+      this.editTabTile(button.dataset.tab,act.slice(9),button.dataset.val,grp);
+      return;
+    }
     if (act === 'lamp-yes') { this.editEntity(button.dataset.id,o=>{ o.kind = 'light'; delete o.nolamp; }); this.toast(T('Pokazane jako światło. Zmienisz to w „Dostosuj”.')); }
     if (act === 'lamp-no') this.editEntity(button.dataset.id,o=>{ o.nolamp = true; });
     if (act === 'edit') this.openEditor({type:'entity',id:button.dataset.id});
@@ -9242,7 +9411,7 @@ class AuraDomu extends HTMLElement {
 
   async call(key,domain,service,data,error) {
     // tryb „Dostosuj”: żadnych poleceń do urządzeń, niezależnie od ścieżki, którą przyszło kliknięcie
-    if (this.editMode && this.ui.page === 'room') return false;
+    if ((this.editMode && this.ui.page === 'room') || (this.tabEdit && this.ui.page === this.tabEdit)) return false;
     // encja tylko do podglądu (wybór w oknie urządzenia): Aura nie wysyła do niej poleceń
     if (strList(data?.entity_id).some(id=>this.readOnly(id))) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return false; }
     this.pending.add(key);

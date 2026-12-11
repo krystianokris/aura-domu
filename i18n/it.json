@@ -1318,6 +1318,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Solo per amministratori. Toccando si apre Impostazioni → Aggiornamenti.",
     "Aktualizacje": "Aggiornamenti",
     "Wygląd": "Aspetto",
-    "Zaawansowane": "Avanzate"
+    "Zaawansowane": "Avanzate",
+    "Dodaj kafelek": "Aggiungi riquadro",
+    "Ukryte kafelki": "Riquadri nascosti",
+    "Dodatkowe kafelki": "Riquadri extra",
+    "Ukryj": "Nascondi",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Sposta con le frecce, nascondi o aggiungi un riquadro. Salvato sul tuo account HA."
   }
 }

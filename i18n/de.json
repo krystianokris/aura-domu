@@ -1315,6 +1315,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Nur für Administratoren. Antippen öffnet Einstellungen → Updates.",
     "Aktualizacje": "Updates",
     "Wygląd": "Aussehen",
-    "Zaawansowane": "Erweitert"
+    "Zaawansowane": "Erweitert",
+    "Dodaj kafelek": "Kachel hinzufügen",
+    "Ukryte kafelki": "Ausgeblendete Kacheln",
+    "Dodatkowe kafelki": "Weitere Kacheln",
+    "Ukryj": "Ausblenden",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Mit Pfeilen verschieben, ausblenden oder eigene Kachel hinzufügen. Gespeichert in deinem HA-Konto."
   }
 }

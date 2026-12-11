@@ -1289,6 +1289,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Kun for administratorer. Tryk åbner Indstillinger → Opdateringer.",
     "Aktualizacje": "Opdateringer",
     "Wygląd": "Udseende",
-    "Zaawansowane": "Avanceret"
+    "Zaawansowane": "Avanceret",
+    "Dodaj kafelek": "Tilføj felt",
+    "Ukryte kafelki": "Skjulte felter",
+    "Dodatkowe kafelki": "Ekstra felter",
+    "Ukryj": "Skjul",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Flyt med pilene, skjul eller tilføj et eget felt. Gemmes på din HA-konto."
   }
 }

@@ -1289,6 +1289,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Μόνο για διαχειριστές. Το πάτημα ανοίγει Ρυθμίσεις → Ενημερώσεις.",
     "Aktualizacje": "Ενημερώσεις",
     "Wygląd": "Εμφάνιση",
-    "Zaawansowane": "Για προχωρημένους"
+    "Zaawansowane": "Για προχωρημένους",
+    "Dodaj kafelek": "Προσθήκη πλακιδίου",
+    "Ukryte kafelki": "Κρυφά πλακίδια",
+    "Dodatkowe kafelki": "Επιπλέον πλακίδια",
+    "Ukryj": "Απόκρυψη",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Μετακινήστε με τα βέλη, αποκρύψτε ή προσθέστε δικό σας πλακίδιο. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }

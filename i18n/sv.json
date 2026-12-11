@@ -1289,7 +1289,12 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Endast för administratörer. Ett tryck öppnar Inställningar → Uppdateringar.",
     "Aktualizacje": "Uppdateringar",
     "Wygląd": "Utseende",
-    "Zaawansowane": "Avancerat"
+    "Zaawansowane": "Avancerat",
+    "Dodaj kafelek": "Lägg till ruta",
+    "Ukryte kafelki": "Dolda rutor",
+    "Dodatkowe kafelki": "Extra rutor",
+    "Ukryj": "Dölj",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Flytta med pilarna, dölj eller lägg till en egen ruta. Sparas på ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

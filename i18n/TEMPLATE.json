@@ -1297,6 +1297,11 @@
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
     "Wygląd": "Appearance",
-    "Zaawansowane": "Advanced"
+    "Zaawansowane": "Advanced",
+    "Dodaj kafelek": "Add tile",
+    "Ukryte kafelki": "Hidden tiles",
+    "Dodatkowe kafelki": "Extra tiles",
+    "Ukryj": "Hide",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Move with arrows, hide or add a custom tile. Saved to your HA account."
   }
 }

@@ -1317,6 +1317,11 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "สำหรับผู้ดูแลระบบเท่านั้น แตะเพื่อเปิด การตั้งค่า → อัปเดต",
     "Aktualizacje": "อัปเดต",
     "Wygląd": "รูปลักษณ์",
-    "Zaawansowane": "ขั้นสูง"
+    "Zaawansowane": "ขั้นสูง",
+    "Dodaj kafelek": "เพิ่มไทล์",
+    "Ukryte kafelki": "ไทล์ที่ซ่อนอยู่",
+    "Dodatkowe kafelki": "ไทล์เพิ่มเติม",
+    "Ukryj": "ซ่อน",
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "ย้ายด้วยลูกศร ซ่อน หรือเพิ่มไทล์เอง บันทึกในบัญชี HA ของคุณ"
   }
 }
