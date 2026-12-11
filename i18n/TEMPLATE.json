@@ -1335,6 +1335,14 @@
     "Ukryte kafelki": "Hidden tiles",
     "Dodatkowe kafelki": "Extra tiles",
     "Ukryj": "Hide",
-    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Move with arrows, hide or add a custom tile. Saved to your HA account."
+    "Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.": "Move with arrows, hide or add a custom tile. Saved to your HA account.",
+    "Baterie": "Batteries",
+    "Tylko gdy słabe": "Only when low",
+    "Zawsze (wszystkie)": "Always (all)",
+    "Próg słabej baterii": "Low battery threshold",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Below {n}% · all battery devices",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "For the Home chip and notice (no YAML needed).",
+    "Brak czujników baterii.": "No battery sensors.",
+    "Wszystkie ({n}) · próg {p}%": "All ({n}) · threshold {p}%"
   }
 }

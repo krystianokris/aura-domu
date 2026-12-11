@@ -521,6 +521,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
 .bat-line{display:flex;align-items:center;gap:10px}
 .bat-line>svg{width:20px;height:20px;flex:none;color:var(--bad)}
+.bat-line[data-warn=false]>svg{color:var(--good)}
 .bat-line>span{flex:1;min-width:0;display:grid}
 .bat-line small{color:var(--muted)}
 .bat-line[data-muted=true]>svg,.bat-line[data-muted=true]>span{opacity:.55}
@@ -1570,6 +1571,10 @@ const EN = {
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
+  'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
+  'Poniżej {n}% · wszystkie urządzenia z baterią':'Below {n}% · all battery devices',
+  'Dla chipa i komunikatu na Domu (bez YAML).':'For the Home chip and notice (no YAML needed).','Brak czujników baterii.':'No battery sensors.',
+  'Wszystkie ({n}) · próg {p}%':'All ({n}) · threshold {p}%',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1626,7 +1631,7 @@ const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakoń
 const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
 const NOTICE_ALERT = /^(smoke|gas|carbon_monoxide|moisture|safety|tamper|heat)$/;
 const NOTICE_WARN = /^(problem|door|window|garage_door|opening|lock|cold|vibration)$/;
-const NOTICE_OFF = ['updates','done_keep'];
+const NOTICE_OFF = ['updates','done_keep','battery'];
 // stan urządzenia AGD w trakcie programu: kasuje zapamiętany koniec poprzedniego
 const NOTICE_RUNNING = /^(run|running|in_use|inuse|washing|drying|rinse|rinsing|spin|spinning|heating|delayedstart|delayed_start|delayed|pause|paused|program_running|active|busy|starting|on)$/;
 const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
@@ -3726,6 +3731,7 @@ class AuraDomu extends HTMLElement {
   }
   openEditor(what) {
     this.editing = what;
+    if (what?.type === 'batteries') this.batDlgAll = Boolean(what.all);
     delete this.signatures['.aura-dialog'];
     this.renderEditor();
     const dlg = this.$('.aura-dialog');
@@ -3739,7 +3745,14 @@ class AuraDomu extends HTMLElement {
     }
     if (ed.type === 'batteries') {
       if (act === 'ed-batmute' && val) this.editEntity(val,o=>{ if (o.batmute) delete o.batmute; else o.batmute = true; });
-      if (act === 'ed-batchip') this.setPrefs(q=>{ if (q.ui.battery_chip === 'off') delete q.ui.battery_chip; else q.ui.battery_chip = 'off'; });
+      if (act === 'ed-batchip') this.setPrefs(q=>{
+        if (val === 'all' || val === 'off') q.ui.battery_chip = val;
+        else if (val === '') delete q.ui.battery_chip;
+        else if (q.ui.battery_chip === 'off') delete q.ui.battery_chip;
+        else q.ui.battery_chip = 'off';
+      });
+      if (act === 'ed-batlow' && [10,15,20,25].includes(Number(val))) this.setPrefs(q=>{ q.ui.battery_low = Number(val); });
+      if (act === 'ed-batall') { this.batDlgAll = !this.batDlgAll; delete this.signatures['.aura-dialog']; this.renderEditor(); }
       return;
     }
     if (ed.type === 'room' && act === 'ed-pick') {
@@ -3784,11 +3797,18 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (ed.type === 'batteries') {
-      const list = this.lowBatteries(this.getModel().rows);
-      const line = r => { const muted = this.batteryMuted(r.id); return `<div class="bat-line" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(`${Math.round(Number(r.state))}% · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span><button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button></div>`; };
-      this.setHTML('.aura-dialog',`<h2>${T('Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(T('Poniżej {n}%',{n:this.batteryLow()}))}</p>
-        ${list.length ? `<div class="bat-list">${list.map(line).join('')}</div><p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : `<p class="note-line">${T('Wszystkie baterie są naładowane.')}</p>`}
-        <p class="note-line">${T('Ekran główny')}</p><div class="modes">${btn('ed-batchip',T('Pokazuj chip słabych baterii'),'',this.batteryChipOn(),'battery')}</div>
+      const rows = this.getModel().rows, thr = this.batteryLow(), mode = this.batteryChipMode();
+      const all = this.allBatteries(rows), weak = all.filter(r=>Number(r.state) < thr);
+      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : weak;
+      const line = r => {
+        const pct = Math.round(Number(r.state)), isLow = pct < thr, muted = isLow && this.batteryMuted(r.id);
+        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(`${pct}% · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span>${isLow ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
+      };
+      const toggleAll = all.length > weak.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
+      this.setHTML('.aura-dialog',`<h2>${T(showAll ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
+        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
+        <p class="note-line">${T('Próg słabej baterii')}</p><div class="modes">${[10,15,20,25].map(n=>`<button class="preset" data-act="ed-batlow" data-val="${n}" aria-pressed="${thr === n}">${n}%</button>`).join('')}</div>
+        <p class="note-line">${T('Ekran główny')}</p><div class="modes">${btn('ed-batchip',T('Tylko gdy słabe'),'',mode === 'auto','bolt')}${btn('ed-batchip',T('Zawsze (wszystkie)'),'all',mode === 'all','battery')}${btn('ed-batchip',T('Ukryty'),'off',mode === 'off','power')}</div>
         ${foot('')}`);
       return;
     }
@@ -4461,16 +4481,22 @@ class AuraDomu extends HTMLElement {
     });
   }
 
-  // słabe baterie czujników: lista z Ochrony, a bez niej czujniki baterii w % całego domu (bez telefonów i aut)
-  batteryLow() { const v = Number(this.securityConfig()?.battery_low); return Number.isFinite(v) && v > 0 ? v : 20; }
+  // słabe baterie: próg z Ustawień wygrywa z YAML; wszystkie baterie w % całego domu (bez telefonów, aut i magazynów)
+  batteryLow() { const u = Number(this.uiPrefs().battery_low); if (Number.isFinite(u) && u >= 5 && u <= 50) return u; const v = Number(this.securityConfig()?.battery_low); return Number.isFinite(v) && v > 0 ? v : 20; }
   // wyciszona bateria (okno „Słabe baterie”) nie liczy się do chipa na ekranie głównym; w Ochronie nadal jest widoczna
   batteryMuted(id) { const o = this.prefs().entities[id]; return isObj(o) && o.batmute === true; }
-  batteryChipOn() { return this.uiPrefs().battery_chip !== 'off'; }
+  batteryChipMode() { const v = this.uiPrefs().battery_chip; return v === 'off' ? 'off' : v === 'all' ? 'all' : 'auto'; }
+  batteryChipOn() { return this.batteryChipMode() !== 'off'; }
+  allBatteries(rows) {
+    const reg = this._hass?.entities || {}, phones = new Set(this.personCards().map(p=>p.battery).filter(Boolean));
+    const energySoc = new Set((this.energySources()?.battery || []).map(b=>b.soc).filter(Boolean));
+    return rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && !r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && available(r) && Number.isFinite(Number(r.state)))
+      .sort((a,b)=>Number(a.state) - Number(b.state));
+  }
   lowBatteries(rows) {
-    const cfg = this.securityConfig(), reg = this._hass?.entities || {}, low = this.batteryLow();
-    const list = cfg?.batteries ? listOf(cfg.batteries).map(i=>this.row(i.entity)).filter(Boolean)
-      : rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && !r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden);
-    return list.filter(r=>available(r) && Number.isFinite(Number(r.state)) && Number(r.state) < low).sort((a,b)=>Number(a.state) - Number(b.state));
+    const cfg = this.securityConfig(), low = this.batteryLow();
+    if (!cfg?.batteries) return this.allBatteries(rows).filter(r=>Number(r.state) < low);
+    return listOf(cfg.batteries).map(i=>this.row(i.entity)).filter(r=>r && available(r) && Number.isFinite(Number(r.state)) && Number(r.state) < low).sort((a,b)=>Number(a.state) - Number(b.state));
   }
   // dym, czad, gaz i zalanie w całym domu (bez encji ukrytych w HA albo w Aurze), także spoza sekcji Ochrona
   lifeAlarms(rows) {
@@ -4648,9 +4674,11 @@ class AuraDomu extends HTMLElement {
     const binsVisible = this.tabVisible('bins');
     const binNext = binsVisible ? this.binCollections()[0] : null;
     if (binNext && binNext.n <= 1) chips.push(['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`]);
-    const weak = this.batteryChipOn() ? this.lowBatteries(rows).filter(r=>!this.batteryMuted(r.id)) : [], deaf = [...new Set([...security.filter(row=>!available(row)),...listOf(this.securityConfig()?.locks).map(i=>this.row(i.entity)).filter(r=>r && !available(r))])];
+    const chipMode = this.batteryChipMode(), weak = chipMode !== 'off' ? this.lowBatteries(rows).filter(r=>!this.batteryMuted(r.id)) : [], allBat = chipMode === 'all' && !weak.length ? this.allBatteries(rows) : [];
+    const deaf = [...new Set([...security.filter(row=>!available(row)),...listOf(this.securityConfig()?.locks).map(i=>this.row(i.entity)).filter(r=>r && !available(r))])];
     const few = list => `${list.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
     if (weak.length) chips.push(['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list']);
+    else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${Math.round(Number(allBat[0].state))}%`,'battery-list']);
     if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOn.length} ${T('wł.')}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak)}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
@@ -4979,10 +5007,22 @@ class AuraDomu extends HTMLElement {
       const key = `updates:${hashText(ups.map(r=>`${r.id}=${r.attrs.latest_version || ''}`).join('|'))}`;
       if (ups.length && !seen.has(key)) out.push({key,glyph:'settings',title:T('Dostępne aktualizacje: {n}',{n:ups.length}),text:few(ups),at:Math.max(...ups.map(r=>this.changedAt(r.id))),kind:'updates',ha:'/config/updates',dismiss:true});
     }
+    if (this.noticeOn('battery')) {
+      const thr = this.batteryLow();
+      const weakBat = this.allBatteries(rows).filter(r=>Number(r.state) < thr && !this.batteryMuted(r.id));
+      if (weakBat.length) {
+        const first = Math.min(...weakBat.map(r=>this.changedAt(r.id) || now));
+        const key = `bat:${thr}:${hashText(weakBat.map(r=>`${r.id}=${Math.round(Number(r.state))}`).join('|'))}`;
+        if (!seen.has(key)) {
+          const minPct = Math.round(Number(weakBat[0].state));
+          out.push({key,glyph:'battery',title:`${cap(plN(weakBat.length,'słaba bateria','słabe baterie','słabych baterii'))} · ${minPct}%`,text:few(weakBat),at:first,kind:'battery',sev:minPct <= 10 ? 'alert' : 'warn',act:'battery-list',dismiss:true});
+        }
+      }
+    }
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
     // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
-    // Długo otwarte okno to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
-    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,ha:1,done:2,updates:3,own:4};
+    // Długo otwarte okno i słaba bateria to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,battery:1,ha:2,done:3,updates:4,own:5};
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
@@ -5015,6 +5055,7 @@ class AuraDomu extends HTMLElement {
       const dk = typeof n.dismiss === 'string' ? n.dismiss : n.key;
       return `<div class="notice" data-kind="${n.kind}"${n.sev ? ` data-sev="${n.sev}"` : ''}><span class="notice-ico">${glyphs[n.glyph] ? icon(n.glyph) : `<ha-icon icon="${escapeHTML(n.glyph)}"></ha-icon>`}</span><span class="notice-txt"><b>${escapeHTML(n.title)}</b>${n.text ? `<small>${escapeHTML(n.text)}</small>` : ''}</span>`
         + (n.go ? `<button class="mini" data-go="${n.go}">${T('Pokaż')}</button>` : '')
+        + (n.act ? `<button class="mini" data-act="${escapeHTML(n.act)}" aria-haspopup="dialog">${T('Pokaż')}</button>` : '')
         + (n.ha ? `<button class="mini" data-act="notice-ha" data-val="${escapeHTML(n.ha)}">${T('Pokaż')}</button>` : '')
         + (n.dismiss ? `<button class="round" data-act="notice-off" data-val="${escapeHTML(dk)}" aria-label="${escapeHTML(T(n.kind === 'ha' ? 'Usuń komunikat: {n}' : 'Ukryj: {n}',{n:n.title}))}" ${this.pending.has(`notice:${dk}`) ? 'disabled' : ''}>×</button>` : '') + '</div>';
     }).join('');
@@ -9006,7 +9047,7 @@ class AuraDomu extends HTMLElement {
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
-      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
+      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
       ['done_keep','check','Koniec programu: do zamknięcia',T('Bez tego komunikat znika po 12 godz.')],
       ...(this._hass?.user?.is_admin ? [['updates','settings','Aktualizacje',T('Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.')]] : [])];
     // własne komunikaty: każdy z przyciskiem ważności (Info → Ostrzeżenie → Ważne); bez wyboru pokazuje stopień automatyczny
@@ -9019,6 +9060,7 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const noticeTile = `<article class="tile wide-tile"><span class="label">${icon('bell')}${T('Komunikaty na Domu')}</span><div class="card-body"><p class="note-line">${T('Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.')}</p>
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
+      ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
       ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.'),`${ownSev ? `<div class="card-list">${ownSev}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
     // czujniki energii: własne z Ustawień, a bez nich te z panelu Energia HA (do odwrócenia kierunku)
     const E = this.prefs().energy, src = this.energySources() || {grid:[],solar:[],battery:[],home:null};
@@ -9633,7 +9675,8 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
     if (act === 'notice-ha' && button.dataset.val === '/config/updates') this.openHaPage('/config/updates');
-    if (act === 'notice-src' && ['ha','open','done','done_keep','updates'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
+    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
+    if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'ui-flag' && ['persons_address','bins_tab'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{

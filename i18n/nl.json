@@ -1353,6 +1353,14 @@
     "F1 i sport drużynowy": "F1 en teamsport",
     "Sporty": "Sporten",
     "Wyniki meczów": "Uitslagen",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Elke sport toont de wedstrijd, de live-stand, vorm en balans. Voetbal heeft ook de stand en het programma."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Elke sport toont de wedstrijd, de live-stand, vorm en balans. Voetbal heeft ook de stand en het programma.",
+    "Baterie": "Batterijen",
+    "Tylko gdy słabe": "Alleen wanneer laag",
+    "Zawsze (wszystkie)": "Altijd (alle)",
+    "Próg słabej baterii": "Drempel voor lage batterij",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Onder {n}% · alle batterijapparaten",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Voor de chip en melding op Thuis (zonder YAML).",
+    "Brak czujników baterii.": "Geen batterijsensoren.",
+    "Wszystkie ({n}) · próg {p}%": "Alle ({n}) · drempel {p}%"
   }
 }

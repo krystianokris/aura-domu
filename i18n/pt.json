@@ -1327,6 +1327,14 @@
     "F1 i sport drużynowy": "F1 e desportos de equipa",
     "Sporty": "Desportos",
     "Wyniki meczów": "Resultados dos jogos",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Cada desporto mostra o jogo, o resultado em direto, a forma e o registo. O futebol tem também a classificação e o calendário."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Cada desporto mostra o jogo, o resultado em direto, a forma e o registo. O futebol tem também a classificação e o calendário.",
+    "Baterie": "Pilhas e baterias",
+    "Tylko gdy słabe": "Só quando fracas",
+    "Zawsze (wszystkie)": "Sempre (todas)",
+    "Próg słabej baterii": "Limite de bateria fraca",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Abaixo de {n}% · todos os dispositivos com bateria",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Para o chip e aviso no Início (sem YAML).",
+    "Brak czujników baterii.": "Sem sensores de bateria.",
+    "Wszystkie ({n}) · próg {p}%": "Todas ({n}) · limite {p}%"
   }
 }

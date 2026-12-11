@@ -1327,6 +1327,14 @@
     "F1 i sport drużynowy": "F1 και ομαδικά αθλήματα",
     "Sporty": "Αθλήματα",
     "Wyniki meczów": "Αποτελέσματα",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Κάθε άθλημα δείχνει τον αγώνα, το ζωντανό σκορ, τη φόρμα και το ρεκόρ. Το ποδόσφαιρο έχει επίσης βαθμολογία και πρόγραμμα."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Κάθε άθλημα δείχνει τον αγώνα, το ζωντανό σκορ, τη φόρμα και το ρεκόρ. Το ποδόσφαιρο έχει επίσης βαθμολογία και πρόγραμμα.",
+    "Baterie": "Μπαταρίες",
+    "Tylko gdy słabe": "Μόνο όταν είναι χαμηλές",
+    "Zawsze (wszystkie)": "Πάντα (όλες)",
+    "Próg słabej baterii": "Όριο χαμηλής μπαταρίας",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Κάτω από {n}% · όλες οι συσκευές με μπαταρία",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Για το εικονίδιο και την ειδοποίηση στην Αρχική (χωρίς YAML).",
+    "Brak czujników baterii.": "Δεν υπάρχουν αισθητήρες μπαταρίας.",
+    "Wszystkie ({n}) · próg {p}%": "Όλες ({n}) · όριο {p}%"
   }
 }

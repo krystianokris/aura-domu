@@ -1356,6 +1356,14 @@
     "F1 i sport drużynowy": "F1 e sport di squadra",
     "Sporty": "Sport",
     "Wyniki meczów": "Risultati",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Ogni sport mostra la partita, il punteggio in diretta, la forma e il bilancio. Il calcio ha anche classifica e calendario."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Ogni sport mostra la partita, il punteggio in diretta, la forma e il bilancio. Il calcio ha anche classifica e calendario.",
+    "Baterie": "Batterie",
+    "Tylko gdy słabe": "Solo quando scariche",
+    "Zawsze (wszystkie)": "Sempre (tutte)",
+    "Próg słabej baterii": "Soglia batteria scarica",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Sotto {n}% · tutti i dispositivi a batteria",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Per il chip e l’avviso su Casa (senza YAML).",
+    "Brak czujników baterii.": "Nessun sensore batteria.",
+    "Wszystkie ({n}) · próg {p}%": "Tutte ({n}) · soglia {p}%"
   }
 }

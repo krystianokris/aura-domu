@@ -1354,7 +1354,15 @@
     "F1 i sport drużynowy": "F1 și sporturi de echipă",
     "Sporty": "Sporturi",
     "Wyniki meczów": "Rezultate",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Fiecare sport arată meciul, scorul live, forma și bilanțul. Fotbalul are și clasamentul și programul."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Fiecare sport arată meciul, scorul live, forma și bilanțul. Fotbalul are și clasamentul și programul.",
+    "Baterie": "Baterii",
+    "Tylko gdy słabe": "Doar când sunt descărcate",
+    "Zawsze (wszystkie)": "Întotdeauna (toate)",
+    "Próg słabej baterii": "Prag baterie descărcată",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Sub {n}% · toate dispozitivele pe baterie",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Pentru indicatorul și notificarea de pe Acasă (fără YAML).",
+    "Brak czujników baterii.": "Niciun senzor de baterie.",
+    "Wszystkie ({n}) · próg {p}%": "Toate ({n}) · prag {p}%"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

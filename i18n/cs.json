@@ -1355,6 +1355,14 @@
     "F1 i sport drużynowy": "F1 a kolektivní sporty",
     "Sporty": "Sporty",
     "Wyniki meczów": "Výsledky zápasů",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Každý sport ukazuje zápas, živé skóre, formu a bilanci. Fotbal má navíc tabulku a rozpis."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Každý sport ukazuje zápas, živé skóre, formu a bilanci. Fotbal má navíc tabulku a rozpis.",
+    "Baterie": "Baterie",
+    "Tylko gdy słabe": "Jen když jsou slabé",
+    "Zawsze (wszystkie)": "Vždy (všechny)",
+    "Próg słabej baterii": "Práh slabé baterie",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Pod {n}% · všechna bateriová zařízení",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Pro čip a oznámení na Domově (bez YAML).",
+    "Brak czujników baterii.": "Žádné senzory baterie.",
+    "Wszystkie ({n}) · próg {p}%": "Všechny ({n}) · práh {p}%"
   }
 }

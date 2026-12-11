@@ -1327,6 +1327,14 @@
     "F1 i sport drużynowy": "F1 и командный спорт",
     "Sporty": "Спорт",
     "Wyniki meczów": "Результаты матчей",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Каждый вид спорта показывает матч, счёт в реальном времени, форму и баланс. В футболе также есть таблица и расписание."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Каждый вид спорта показывает матч, счёт в реальном времени, форму и баланс. В футболе также есть таблица и расписание.",
+    "Baterie": "Батареи",
+    "Tylko gdy słabe": "Только при низком заряде",
+    "Zawsze (wszystkie)": "Всегда (все)",
+    "Próg słabej baterii": "Порог низкого заряда",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Ниже {n}% · все устройства с батареей",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Для значка и уведомления на Главной (без YAML).",
+    "Brak czujników baterii.": "Нет датчиков батареи.",
+    "Wszystkie ({n}) · próg {p}%": "Все ({n}) · порог {p}%"
   }
 }

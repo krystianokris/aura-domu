@@ -1327,6 +1327,14 @@
     "F1 i sport drużynowy": "F1 et sports collectifs",
     "Sporty": "Sports",
     "Wyniki meczów": "Résultats",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Chaque sport affiche le match, le score en direct, la forme et le bilan. Le football a aussi le classement et le calendrier."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Chaque sport affiche le match, le score en direct, la forme et le bilan. Le football a aussi le classement et le calendrier.",
+    "Baterie": "Piles",
+    "Tylko gdy słabe": "Uniquement si faibles",
+    "Zawsze (wszystkie)": "Toujours (toutes)",
+    "Próg słabej baterii": "Seuil de pile faible",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Sous {n}% · tous les appareils sur pile",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Pour le badge et la notification sur Accueil (sans YAML).",
+    "Brak czujników baterii.": "Aucun capteur de batterie.",
+    "Wszystkie ({n}) · próg {p}%": "Toutes ({n}) · seuil {p}%"
   }
 }

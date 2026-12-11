@@ -1327,6 +1327,14 @@
     "F1 i sport drużynowy": "F1 og holdsport",
     "Sporty": "Sportsgrene",
     "Wyniki meczów": "Kampresultater",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Hver sport viser kampen, live-resultatet, form og rekord. Fodbold har også stilling og kampprogram."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Hver sport viser kampen, live-resultatet, form og rekord. Fodbold har også stilling og kampprogram.",
+    "Baterie": "Batterier",
+    "Tylko gdy słabe": "Kun når lave",
+    "Zawsze (wszystkie)": "Altid (alle)",
+    "Próg słabej baterii": "Grænse for lavt batteri",
+    "Poniżej {n}% · wszystkie urządzenia z baterią": "Under {n}% · alle batterienheder",
+    "Dla chipa i komunikatu na Domu (bez YAML).": "Til chippen og beskeden på Hjem (uden YAML).",
+    "Brak czujników baterii.": "Ingen batterisensorer.",
+    "Wszystkie ({n}) · próg {p}%": "Alle ({n}) · grænse {p}%"
   }
 }
