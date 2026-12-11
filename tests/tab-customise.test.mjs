@@ -232,3 +232,46 @@ test('prefs: czyszczenie tab_tiles odrzuca nieznane zakładki i błędne encje',
   });
   assert.deepEqual(plain(c.uiPrefs().tab_tiles), {home:{hide:['lights'], add:['sensor.ok']}});
 });
+
+test('ikonka trybika przy obrazku przełącza jednocześnie rozmiar obrazka i edycję kafelków, bez osobnego napisu „Dostosuj”', () => {
+  const c = card();
+  assert.doesNotMatch(c.pageHeroHeading('climate', 'Domowy komfort'), />Dostosuj</);
+  assert.doesNotMatch(c.pageHeroHeading('climate', 'Domowy komfort'), /data-act="tab-edit"/);
+
+  const sec = {id:'climate'};
+  const details = {open:false, closest: sel => sel === '[data-hero-size]' ? sec : null};
+  const summary = {dataset:{act:'hero-tools'}, parentElement:details, focus(){}};
+  summary.closest = sel => sel === 'summary[data-act="hero-tools"]' ? summary : null;
+
+  c.ui.page = 'climate';
+  let prevented = false;
+  c.click({target:summary, preventDefault(){ prevented = true; }, stopPropagation(){}});
+  assert.equal(prevented, true);
+  assert.equal(details.open, true);
+  assert.equal(c.tabEdit, 'climate');
+
+  // wybór rozmiaru obrazka zostawia otwarte menu i edycję na zakładce z kafelkami
+  const sizeBtn = {
+    dataset:{act:'page-hero-size', mode:'small'},
+    closest: sel => sel === 'button' ? sizeBtn : sel === '[data-hero-size]' ? sec : sel === 'details' ? details : null,
+  };
+  c.click({target:sizeBtn, preventDefault(){}, stopPropagation(){}});
+  assert.equal(c.pageHeroSize('climate'), 'small');
+  assert.equal(details.open, true);
+  assert.equal(c.tabEdit, 'climate');
+
+  // ponowne kliknięcie trybika wyłącza edycję
+  c.click({target:summary, preventDefault(){}, stopPropagation(){}});
+  assert.equal(details.open, false);
+  assert.equal(c.tabEdit, null);
+
+  // w Ustawieniach kliknięcie rozmiaru zamyka menu
+  const setSec = {id:'settings'};
+  const setDetails = {open:true, querySelector: () => ({focus(){}}), closest: sel => sel === '[data-hero-size]' ? setSec : null};
+  const setSizeBtn = {
+    dataset:{act:'page-hero-size', mode:'small'},
+    closest: sel => sel === 'button' ? setSizeBtn : sel === '[data-hero-size]' ? setSec : sel === 'details' ? setDetails : null,
+  };
+  c.click({target:setSizeBtn, preventDefault(){}, stopPropagation(){}});
+  assert.equal(setDetails.open, false);
+});
