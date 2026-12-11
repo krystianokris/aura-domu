@@ -218,6 +218,12 @@
       "tab-customise.test.mjs",
       "picker.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.29 PR #91 own tabs": [
+      "own-tabs-79.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

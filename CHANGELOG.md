@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.29
+
+- PL: **Własne zakładki:** w **Ustawienia → Zakładki w menu → Dodaj zakładkę** można utworzyć do 5 własnych zakładek z wybraną nazwą, ikoną (ikony Aury, ponad 110 ikon Home Assistant z wyszukiwaniem, dowolna nazwa `mdi:` lub własny plik `/local/…` z folderu `www`) oraz opcjonalnym obrazkiem na górze. Kafelki dowolnych encji (światła ze ściemniaczem, przełączniki, rolety i bramy, termostaty, multimedia, sceny i skrypty, czujniki, kamery) dodaje się i układa trybikiem „Dostosuj” (`◀ ▶`, `▲ ▼`, rozmiar obrazka, usuwanie). Ustawienia własnych zakładek zapisują się w osobnej sekcji konta HA, więc działają na wszystkich urządzeniach i przetrwają aktualizacje.
+- EN: **Custom tabs:** in **Settings → Menu tabs → Add tab**, you can create up to 5 custom tabs with your own name, icon (Aura icons, 110+ Home Assistant icons with search, any `mdi:` icon by name, or an image from `/local/…`) and an optional picture on top. Add and arrange tiles for any entity (lights with dimmer, switches, blinds and gates, thermostats, media, scenes and scripts, sensors, cameras) using the Customise gear button (`◀ ▶`, `▲ ▼`, picture size, remove). Custom tabs are saved in their own section of your HA account, so they stay across devices and updates.
+- PL: **Pełne tłumaczenia:** wszystkie 17 języków (w tym hiszpański i węgierski) zawierają pełny zestaw napisów dla własnych zakładek.
+- EN: **Full translations:** all 17 languages (including Spanish and Hungarian) include the complete set of texts for custom tabs.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.28
 
 - PL: **Pompa ciepła (zakładka Ogrzewanie):** opcjonalny kafelek pompy ciepła (domyślnie wyłączony; włączany w Ustawienia → Pompa ciepła lub przez `heating_page.heat_pump`) z rysunkiem jednostki zewnętrznej, wierszami stanu, mocy, modulacji, zasilania/powrotu/zadanej, CWU, prądu i ciepła dziś, wyliczanego COP, odszraniania, grzałki i usterki, wykrywaniem jednoznacznych czujników oraz czystszym układem bez termostatów pokojowych.
