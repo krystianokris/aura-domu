@@ -1387,6 +1387,17 @@
   "Nie pokazuj": "Ne jelenjen meg",
   "Wybierz czujniki pompy ciepła w Ustawieniach.": "Válaszd ki a hőszivattyú érzékelőit a Beállításokban.",
   "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Csak akkor, ha hőszivattyúval fűtesz. A Fűtés lap ekkor kap egy csempét az adataival.",
-  "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Válaszd ki, melyik érzékelő mit mutasson. Az érzékelő nélküli sorok nem jelennek meg a Fűtés lapon."
+  "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Válaszd ki, melyik érzékelő mit mutasson. Az érzékelő nélküli sorok nem jelennek meg a Fűtés lapon.",
+  "Włącz kocioł": "Kazán bekapcsolása",
+  "Wyłącz kocioł": "Kazán kikapcsolása",
+  "Przycisk Wł./Wył. na kafelku kotła": "Be-/kikapcsoló gomb a kazán csempéjén",
+  "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Kapcsolja a kazán reléjét. Két koppintás: az első élesít, a második kapcsol.",
+  "Sieć – pobór (moc)": "Hálózat – vételezés (teljesítmény)",
+  "Sieć – oddawanie (moc)": "Hálózat – betáplálás (teljesítmény)",
+  "Magazyn – rozładowanie (moc)": "Akkumulátor – kisütés (teljesítmény)",
+  "Magazyn – ładowanie (moc)": "Akkumulátor – töltés (teljesítmény)",
+  "Osobne czujniki: pobór i oddawanie": "Külön érzékelők: vételezés és betáplálás",
+  "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Olyan inverterekhez, amelyek a vételezést és a betáplálást (vagy a töltést és a kisütést) két pozitív érzékelőként adják meg. Az Aura magától számolja a különbséget, segédérzékelők nélkül.",
+  "Uzbrojone {n}/{m}": "Élesítve {n}/{m}"
  }
 }
