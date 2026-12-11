@@ -1307,6 +1307,26 @@
     "Z integracji {n}": "Da integração {n}",
     "Prognoza PV": "Previsão solar",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Produção solar esperada para hoje e amanhã no separador Energia. Outros sensores podem ser definidos em YAML: energy_page.forecast.",
-    "Pokaż prognozę PV": "Mostrar previsão solar"
+    "Pokaż prognozę PV": "Mostrar previsão solar",
+    "Futbol amerykański": "Futebol americano",
+    "Koszykówka": "Basquetebol",
+    "Hokej": "Hóquei no gelo",
+    "Baseball": "Basebol",
+    "Strzały celne": "Remates à baliza",
+    "Strzały": "Remates",
+    "Akcja": "Descida",
+    "Przy piłce": "Posse",
+    "Ostatnia akcja": "Última jogada",
+    "Auty": "Eliminações",
+    "Balle – strajki": "Bolas – strikes",
+    "Bazy": "Bases",
+    "Szansa na wygraną: {n}": "Hipótese de vitória: {n}",
+    "Wolne": "Folga",
+    "Bilans {r}": "Registo {r}",
+    "Sport drużynowy": "Desportos de equipa",
+    "F1 i sport drużynowy": "F1 e desportos de equipa",
+    "Sporty": "Desportos",
+    "Wyniki meczów": "Resultados dos jogos",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Cada desporto mostra o jogo, o resultado em direto, a forma e o registo. O futebol tem também a classificação e o calendário."
   }
 }

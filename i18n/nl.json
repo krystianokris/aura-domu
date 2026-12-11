@@ -1333,6 +1333,26 @@
     "Z integracji {n}": "Uit de integratie {n}",
     "Prognoza PV": "Zonneprognose",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Verwachte zonne-opbrengst voor vandaag en morgen, op het tabblad Energie. Andere sensoren stel je in YAML in: energy_page.forecast.",
-    "Pokaż prognozę PV": "Zonneprognose tonen"
+    "Pokaż prognozę PV": "Zonneprognose tonen",
+    "Futbol amerykański": "American football",
+    "Koszykówka": "Basketbal",
+    "Hokej": "IJshockey",
+    "Baseball": "Honkbal",
+    "Strzały celne": "Schoten op doel",
+    "Strzały": "Schoten",
+    "Akcja": "Down",
+    "Przy piłce": "Balbezit",
+    "Ostatnia akcja": "Laatste actie",
+    "Auty": "Outs",
+    "Balle – strajki": "Balls – strikes",
+    "Bazy": "Honken",
+    "Szansa na wygraną: {n}": "Winkans: {n}",
+    "Wolne": "Vrij",
+    "Bilans {r}": "Balans {r}",
+    "Sport drużynowy": "Teamsport",
+    "F1 i sport drużynowy": "F1 en teamsport",
+    "Sporty": "Sporten",
+    "Wyniki meczów": "Uitslagen",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Elke sport toont de wedstrijd, de live-stand, vorm en balans. Voetbal heeft ook de stand en het programma."
   }
 }

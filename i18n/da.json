@@ -1307,6 +1307,26 @@
     "Z integracji {n}": "Fra integrationen {n}",
     "Prognoza PV": "Solprognose",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Forventet solproduktion i dag og i morgen, på fanen Energi. Andre sensorer angives i YAML: energy_page.forecast.",
-    "Pokaż prognozę PV": "Vis solprognose"
+    "Pokaż prognozę PV": "Vis solprognose",
+    "Futbol amerykański": "Amerikansk fodbold",
+    "Koszykówka": "Basketball",
+    "Hokej": "Ishockey",
+    "Baseball": "Baseball",
+    "Strzały celne": "Skud på mål",
+    "Strzały": "Skud",
+    "Akcja": "Down",
+    "Przy piłce": "Boldbesiddelse",
+    "Ostatnia akcja": "Seneste spil",
+    "Auty": "Outs",
+    "Balle – strajki": "Balls – strikes",
+    "Bazy": "Baser",
+    "Szansa na wygraną: {n}": "Vinderchance: {n}",
+    "Wolne": "Fri",
+    "Bilans {r}": "Rekord {r}",
+    "Sport drużynowy": "Holdsport",
+    "F1 i sport drużynowy": "F1 og holdsport",
+    "Sporty": "Sportsgrene",
+    "Wyniki meczów": "Kampresultater",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Hver sport viser kampen, live-resultatet, form og rekord. Fodbold har også stilling og kampprogram."
   }
 }

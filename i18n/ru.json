@@ -1307,6 +1307,26 @@
     "Z integracji {n}": "Из интеграции {n}",
     "Prognoza PV": "Прогноз PV",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Ожидаемая выработка панелей на сегодня и завтра во вкладке Энергия. Другие датчики можно указать в YAML: energy_page.forecast.",
-    "Pokaż prognozę PV": "Показывать прогноз PV"
+    "Pokaż prognozę PV": "Показывать прогноз PV",
+    "Futbol amerykański": "Американский футбол",
+    "Koszykówka": "Баскетбол",
+    "Hokej": "Хоккей",
+    "Baseball": "Бейсбол",
+    "Strzały celne": "Удары в створ",
+    "Strzały": "Броски",
+    "Akcja": "Даун",
+    "Przy piłce": "Владение",
+    "Ostatnia akcja": "Последний розыгрыш",
+    "Auty": "Ауты",
+    "Balle – strajki": "Болы – страйки",
+    "Bazy": "Базы",
+    "Szansa na wygraną: {n}": "Шанс на победу: {n}",
+    "Wolne": "Выходная неделя",
+    "Bilans {r}": "Баланс {r}",
+    "Sport drużynowy": "Командный спорт",
+    "F1 i sport drużynowy": "F1 и командный спорт",
+    "Sporty": "Спорт",
+    "Wyniki meczów": "Результаты матчей",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Каждый вид спорта показывает матч, счёт в реальном времени, форму и баланс. В футболе также есть таблица и расписание."
   }
 }
