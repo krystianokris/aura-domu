@@ -7134,7 +7134,8 @@ class AuraDomu extends HTMLElement {
   }
   secSections() {
     const known = Object.keys(SEC_SECTIONS), p = this.secPrefs();
-    return [...new Set([...p.order.filter(k=>known.includes(k)),...known])].map(key=>({key,on:p.off[key] !== true}));
+    const autoOff = key => key === 'people' && this.tabVisible('persons');
+    return [...new Set([...p.order.filter(k=>known.includes(k)),...known])].map(key=>({key,on:typeof p.off[key] === 'boolean' ? !p.off[key] : !autoOff(key)}));
   }
   editSec(act,key) {
     const list = this.secSections(), i = list.findIndex(c=>c.key === key), j = act === 'sec-up' ? i - 1 : i + 1;
@@ -7142,7 +7143,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'sec-toggle') list[i].on = !list[i].on;
     else if (j < 0 || j >= list.length) return;
     else [list[i],list[j]] = [list[j],list[i]];
-    try { localStorage.setItem('aura-domu:secsections',JSON.stringify({order:list.map(c=>c.key),off:Object.fromEntries(list.filter(c=>!c.on).map(c=>[c.key,true]))})); } catch {}
+    try { localStorage.setItem('aura-domu:secsections',JSON.stringify({order:list.map(c=>c.key),off:Object.fromEntries(list.filter(c=>!c.on || c.key === 'people' && this.tabVisible('persons')).map(c=>[c.key,!c.on]))})); } catch {}
     this.queue();
   }
   secHero() { try { const v = localStorage.getItem('aura-domu:sechero'); return ['large','small','hidden'].includes(v) ? v : 'large'; } catch { return 'large'; } }
@@ -7158,6 +7159,7 @@ class AuraDomu extends HTMLElement {
     }
     const el = this.shadowRoot.querySelector(`#security [data-sec="${key}"]`);
     if (el) el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
+    else if (key === 'people' && this.tabVisible('persons')) this.navigate('persons');
     else if (key !== 'guard') this.toast(T('Ta sekcja jest ukryta. Pokażesz ją w „Dostosuj”.'));
   }
   camLive() { try { return localStorage.getItem('aura-domu:camlive') === 'on'; } catch { return false; } }
@@ -7265,11 +7267,11 @@ class AuraDomu extends HTMLElement {
       return this.entityTile(row,{name:cam.name,glyph:'shield',toggle:false,state:states.length ? `${T('Wykryto')}: ${states.join(', ')}` : T(enabled?.state === 'off' ? 'Kamera wyłączona' : 'Spokój')});
     }).join('');
     parts.cameras = this.block('Kamery','shield',cams ? `<div class="${(cfg.cameras || []).some(c=>this.row(c.entity)) ? 'cams' : 'entity-grid'}">${cams}</div>` : '');
-    // baterie: domyślnie tylko słabe i bez odczytu; „Pokaż wszystkie” rozwija pełną listę
+    // baterie: pokazują się w Ochronie tylko, gdy jakaś bateria czujnika jest słaba albo bez odczytu
     const sorted = batteries.sort((a,b)=>Number(a.row?.state ?? 999) - Number(b.row?.state ?? 999));
     const needs = sorted.filter(({row})=>!available(row) || Number(row?.state) < this.batteryLow()), shown = this.batAll ? sorted : needs;
     const batHead = `<button class="quiet" data-act="battery-list" aria-haspopup="dialog">${escapeHTML(T('Ekran główny'))}</button>` + (sorted.length > needs.length ? `<button class="quiet" data-act="bat-all" aria-pressed="${Boolean(this.batAll)}">${escapeHTML(this.batAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:sorted.length}))}</button>` : '');
-    parts.batteries = sorted.length ? this.block('Baterie czujników','bolt',shown.length ? this.grid(shown,({item,row})=>this.entityTile(row,{...item,type:'battery',warn:!available(row) || Number(row?.state) < this.batteryLow()})) : `<p class="note-line">${T('Wszystkie baterie są naładowane.')}</p>`,batHead) : '';
+    parts.batteries = needs.length ? this.block('Baterie czujników','bolt',this.grid(shown,({item,row})=>this.entityTile(row,{...item,type:'battery',warn:!available(row) || Number(row?.state) < this.batteryLow()})),batHead) : '';
     if (!this.securityConfig()) body += `<p class="empty">${T('Dodaj sekcję „security_page” w konfiguracji karty.')}</p>`;
     // kamery w osobnym miejscu: zmiana czujnika obok nie przerywa obrazu na żywo
     const visible = order.filter(x=>x.on).map(x=>x.key), at = visible.indexOf('cameras');
