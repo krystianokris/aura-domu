@@ -1392,6 +1392,13 @@
     "Dziś brak pylenia": "Dnes žiadny peľ",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Žiadne údaje o peli. Open-Meteo ich poskytuje len pre Európu a v peľovej sezóne.",
     "Pyłki z internetu": "Peľ z internetu",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pre kartu Počasie, keď Home Assistant nemá integráciu peľu (napr. DWD). Aura potom odošle približnú polohu domova z Home Assistant do Open-Meteo. Len Európa, v peľovej sezóne."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pre kartu Počasie, keď Home Assistant nemá integráciu peľu (napr. DWD). Aura potom odošle približnú polohu domova z Home Assistant do Open-Meteo. Len Európa, v peľovej sezóne.",
+    "Sieć – pobór (moc)": "Sieť – odber (výkon)",
+    "Sieć – oddawanie (moc)": "Sieť – dodávka (výkon)",
+    "Magazyn – rozładowanie (moc)": "Batéria – vybíjanie (výkon)",
+    "Magazyn – ładowanie (moc)": "Batéria – nabíjanie (výkon)",
+    "Osobne czujniki: pobór i oddawanie": "Oddelené senzory: odber a dodávka",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Pre striedače, ktoré hlásia odber a dodávku (alebo nabíjanie a vybíjanie) ako dva kladné senzory. Aura si rozdiel vypočíta sama, bez pomocných senzorov.",
+    "Uzbrojone {n}/{m}": "Zabezpečené {n}/{m}"
   }
 }

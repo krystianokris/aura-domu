@@ -1363,6 +1363,13 @@
     "Dziś brak pylenia": "Sem pólen no ar hoje",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Sem dados de pólen. O Open-Meteo fornece-os apenas para a Europa e durante a época polínica.",
     "Pyłki z internetu": "Pólen da internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Para o separador Meteorologia, quando o Home Assistant não tem integração de pólen (ex.: DWD). A Aura envia então a localização aproximada da casa do Home Assistant para o Open-Meteo. Apenas Europa, durante a época polínica."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Para o separador Meteorologia, quando o Home Assistant não tem integração de pólen (ex.: DWD). A Aura envia então a localização aproximada da casa do Home Assistant para o Open-Meteo. Apenas Europa, durante a época polínica.",
+    "Sieć – pobór (moc)": "Rede – consumo (potência)",
+    "Sieć – oddawanie (moc)": "Rede – injeção (potência)",
+    "Magazyn – rozładowanie (moc)": "Bateria – descarga (potência)",
+    "Magazyn – ładowanie (moc)": "Bateria – carga (potência)",
+    "Osobne czujniki: pobór i oddawanie": "Sensores separados: consumo e injeção",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Para inversores que indicam consumo e injeção (ou carga e descarga) como dois sensores positivos. A Aura calcula a diferença sozinha, sem sensores auxiliares.",
+    "Uzbrojone {n}/{m}": "Armado {n}/{m}"
   }
 }

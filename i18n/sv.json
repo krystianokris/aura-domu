@@ -1363,7 +1363,14 @@
     "Dziś brak pylenia": "Inga pollen i dag",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Inga pollendata. Open-Meteo ger dem bara för Europa och under pollensäsongen.",
     "Pyłki z internetu": "Pollen från internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "För fliken Väder, när Home Assistant saknar en pollenintegration (t.ex. DWD). Aura skickar då hemmets ungefärliga plats från Home Assistant till Open-Meteo. Endast Europa, under pollensäsongen."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "För fliken Väder, när Home Assistant saknar en pollenintegration (t.ex. DWD). Aura skickar då hemmets ungefärliga plats från Home Assistant till Open-Meteo. Endast Europa, under pollensäsongen.",
+    "Sieć – pobór (moc)": "Nät – import (effekt)",
+    "Sieć – oddawanie (moc)": "Nät – export (effekt)",
+    "Magazyn – rozładowanie (moc)": "Batteri – urladdning (effekt)",
+    "Magazyn – ładowanie (moc)": "Batteri – laddning (effekt)",
+    "Osobne czujniki: pobór i oddawanie": "Separata sensorer: import och export",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "För växelriktare som rapporterar import och export (eller laddning och urladdning) som två positiva sensorer. Aura räknar ut skillnaden själv, utan hjälpsensorer.",
+    "Uzbrojone {n}/{m}": "Larmat {n}/{m}"
   },
   "countries": {
     "Australia": "Australien",

@@ -1392,6 +1392,13 @@
     "Dziś brak pylenia": "Oggi niente pollini",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Nessun dato sui pollini. Open-Meteo li fornisce solo per l’Europa e durante la stagione dei pollini.",
     "Pyłki z internetu": "Pollini da internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Per la scheda Meteo, quando Home Assistant non ha un’integrazione per i pollini (es. DWD). Aura invia allora la posizione approssimativa della casa da Home Assistant a Open-Meteo. Solo Europa, durante la stagione dei pollini."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Per la scheda Meteo, quando Home Assistant non ha un’integrazione per i pollini (es. DWD). Aura invia allora la posizione approssimativa della casa da Home Assistant a Open-Meteo. Solo Europa, durante la stagione dei pollini.",
+    "Sieć – pobór (moc)": "Rete – prelievo (potenza)",
+    "Sieć – oddawanie (moc)": "Rete – immissione (potenza)",
+    "Magazyn – rozładowanie (moc)": "Batteria – scarica (potenza)",
+    "Magazyn – ładowanie (moc)": "Batteria – carica (potenza)",
+    "Osobne czujniki: pobór i oddawanie": "Sensori separati: prelievo e immissione",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Per gli inverter che forniscono prelievo e immissione (o carica e scarica) come due sensori positivi. Aura calcola da sola la differenza, senza sensori di aiuto.",
+    "Uzbrojone {n}/{m}": "Inserito {n}/{m}"
   }
 }
