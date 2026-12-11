@@ -391,3 +391,69 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   c.editTabTile('home', 'down', 'a', ['a', 'b', 'c', 'd', 'e', 'f'], 3);
   assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.order), ['d', 'b', 'c', 'a', 'e', 'f']);
 });
+
+test('Własna zakładka „Dostosuj”: rozmiar obrazka z trybiku oraz ruch poziomy (◀ ▶), pionowy (▲ ▼) i usuwanie kafelków przez tabGridItems', () => {
+  const h = makeHass({
+    entities:[
+      {id:'switch.ogrod_1', name:'Fontanna', state:'off'},
+      {id:'switch.ogrod_2', name:'Zraszacz', state:'on'},
+      {id:'switch.ogrod_3', name:'Pompa oczka', state:'off'},
+      {id:'switch.ogrod_4', name:'Oświetlenie ścieżki', state:'off'},
+    ],
+  });
+  const c = cardWith(h, {});
+  c.queue = () => {};
+  const html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.$ = () => null;
+  c.renderPageScene = () => {};
+  c.setPrefs(q => {
+    q.own.own1 = {
+      name:'Ogród',
+      icon:'tree',
+      hero:'rooms',
+      tiles:{add:['switch.ogrod_1', 'switch.ogrod_2', 'switch.ogrod_3', 'switch.ogrod_4']},
+    };
+  });
+
+  // Trybik nagłówka otwiera jednocześnie wybór rozmiaru obrazka i tryb edycji kafelków
+  assert.match(c.pageHeroHeading('own1', 'Własna zakładka'), /data-act="hero-tools"/);
+  assert.match(c.pageHeroHeading('own1', 'Własna zakładka'), /data-act="page-hero-size" data-mode="small"/);
+  const sec = {id:'own1'};
+  const details = {open:false, closest: sel => sel === '[data-hero-size]' ? sec : null};
+  const summary = {dataset:{act:'hero-tools'}, parentElement:details, focus(){}};
+  summary.closest = sel => sel === 'summary[data-act="hero-tools"]' ? summary : null;
+  c.ui.page = 'own1';
+  c.click({target:summary, preventDefault(){}, stopPropagation(){}});
+  assert.equal(details.open, true);
+  assert.equal(c.tabEdit, 'own1');
+
+  const sizeBtn = {
+    dataset:{act:'page-hero-size', mode:'small'},
+    closest: sel => sel === 'button' ? sizeBtn : sel === '[data-hero-size]' ? sec : sel === 'details' ? details : null,
+  };
+  c.click({target:sizeBtn, preventDefault(){}, stopPropagation(){}});
+  assert.equal(c.pageHeroSize('own1'), 'small');
+  assert.equal(details.open, true);
+  assert.equal(c.tabEdit, 'own1');
+
+  // Kafelki przechodzą przez tabGridItems + wrapEditableTile: ◀ ▶, ▲ ▼ oraz Usuń
+  c.renderOwnTab('own1');
+  const out = html['#own1-body'];
+  assert.match(out, /data-act="tab-add" data-val="own1"/);
+  assert.match(out, /data-act="tab-tile-up" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>◀/);
+  assert.match(out, /data-act="tab-tile-down" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>▶/);
+  assert.match(out, /data-act="tab-tile-row-up" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>▲/);
+  assert.match(out, /data-act="tab-tile-row-down" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>▼/);
+  assert.match(out, /data-act="tab-tile-hide" data-tab="own1" data-val="ent:switch\.ogrod_1"/);
+
+  // Ruch pionowy (step = 2) i usuwanie zapisują się w own.own1.tiles
+  const grp = ['ent:switch.ogrod_1', 'ent:switch.ogrod_2', 'ent:switch.ogrod_3', 'ent:switch.ogrod_4'];
+  c.editTabTile('own1', 'down', 'ent:switch.ogrod_1', grp, 2);
+  c.renderOwnTab('own1');
+  assert.ok(html['#own1-body'].indexOf('switch.ogrod_3') < html['#own1-body'].indexOf('switch.ogrod_1'));
+
+  c.editTabTile('own1', 'hide', 'ent:switch.ogrod_2');
+  c.renderOwnTab('own1');
+  assert.doesNotMatch(html['#own1-body'], /switch\.ogrod_2/);
+});

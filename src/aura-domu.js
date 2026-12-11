@@ -536,7 +536,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .tile-edit-item{display:flex;flex-direction:column;gap:8px;min-width:0}
 .tile-edit-item.ac-tile,.tile-edit-item:has(.ac-tile){grid-column:span 2}
 .tile-edit-item.wide,.tile-edit-item:has(.wide),.tile-edit-item:has(.wide-tile),.tile-edit-item:has(.ev-card){grid-column:1 / -1}
-.tile-edit-item>.tile{flex:1;cursor:default}
+.tile-edit-item>.tile,.tile-edit-item>.entity{flex:1;cursor:default}
 .tile-edit-stack{display:flex;flex-direction:column;gap:16px}
 .tile-edit-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 8px;border-radius:14px;background:var(--concave);box-shadow:var(--sunken-sm)}
 .tile-edit-bar span{flex:1;min-width:60px;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2970,27 +2970,25 @@ class AuraDomu extends HTMLElement {
     const hero = this.ownTabs()[key]?.hero || 'none';
     // tabs from the bundle45 test build had no picture setting: no picture, as they looked then
     this.setHTML(`#${key}-hero`,hero === 'none' ? '' : `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${OWN_HEROES.includes(hero) ? hero : 'own'}"><div class="wx-copy" id="${key}-scene-copy"></div>${OWN_HEROES.includes(hero) ? illustrateTab(hero) : `<img class="wx-scene illustration scene-img own-hero-pic" src="${escapeHTML(hero)}" alt="" draggable="false">`}</div>`);
-    const order = new Map(tc.order.map((k,i)=>[k,i]));
-    const ids = tc.add.map((id,i)=>({id,i})).sort((a,b)=>(order.get(`ent:${a.id}`) ?? 9999 + a.i) - (order.get(`ent:${b.id}`) ?? 9999 + b.i)).map(x=>x.id);
     const groups = new Map(OWN_GROUPS.map(([g])=>[g,[]]));
-    for (const id of ids) groups.get(this.ownTileGroup(this.row(id))).push(id);
+    for (const id of tc.add) groups.get(this.ownTileGroup(this.row(id))).push(id);
     let body = editing ? this.tabEditTools(key,[]) : '';
     for (const [g,title,glyph] of OWN_GROUPS) {
       const list = groups.get(g);
       if (!list.length) continue;
-      const keys = list.map(id=>`ent:${id}`);
-      const tiles = list.map((id,i)=>{
-        const html = this.ownEntityTile(id), r = this.row(id);
-        return editing ? this.wrapEditableTile(key,{key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,custom:true},i,list.length,keys) : html;
-      }).join('');
       const wrap = g === 'climate' ? 'cards' : g === 'cameras' ? 'cams' : 'entity-grid';
-      body += this.block(g === 'climate' ? this.climateTitle(list.map(entity=>({entity}))) : title,glyph,`<div class="${wrap}${editing ? ' own-editing' : ''}">${tiles}</div>`);
+      const items = list.map(id=>{
+        const r = this.row(id);
+        return {key:`ent:${id}`,label:r ? this.labelFor(r) : id,html:this.ownEntityTile(id),custom:true};
+      });
+      const gr = this.tabGridItems(key,items,`${wrap}${editing ? ' own-editing' : ''}`,{editing});
+      body += this.block(g === 'climate' ? this.climateTitle(list.map(entity=>({entity}))) : title,glyph,gr.html);
     }
-    if (!ids.length && !editing) body = `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`;
+    if (!tc.add.length && !editing) body = `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`;
     this.setHTML(`#${key}-body`,body);
     if (hero !== 'none') {
-      const rows = ids.map(id=>this.row(id)).filter(r=>r && available(r) && toggleDomains.has(r.domain) && ['on','off'].includes(r.state)), on = rows.filter(r=>r.state === 'on').length;
-      this.renderPageScene(key,'Teraz',rows.length ? T('{on} z {n} wł.',{on,n:rows.length}) : T('Kafelki: {n}',{n:ids.length}),'',[],on > 0);
+      const rows = tc.add.map(id=>this.row(id)).filter(r=>r && available(r) && toggleDomains.has(r.domain) && ['on','off'].includes(r.state)), on = rows.filter(r=>r.state === 'on').length;
+      this.renderPageScene(key,'Teraz',rows.length ? T('{on} z {n} wł.',{on,n:rows.length}) : T('Kafelki: {n}',{n:tc.add.length}),'',[],on > 0);
     }
   }
   tabEditTools(tab,hiddenItems = []) {
