@@ -1462,6 +1462,20 @@
     "Czarny ekran": "Zwart scherm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Na deze tijd zonder aanraking verschijnt een klok of een zwart scherm. Tik om terug te gaan. De deurbel en alarmen sluiten het ook.",
     "Pokaż teraz": "Nu tonen",
-    "Stuknij, aby wrócić": "Tik om terug te gaan"
+    "Stuknij, aby wrócić": "Tik om terug te gaan",
+    "Ukryj nazwy obszarów": "Gebiedsnamen verbergen",
+    "Pokaż nazwy obszarów": "Gebiedsnamen tonen",
+    "Ostatni ruch {t}": "Laatste beweging {t}",
+    "Kontakt {t}": "Contact {t}",
+    "Wycisz syrenę": "Sirene dempen",
+    "Nie udało się wyciszyć syreny.": "Kon de sirene niet dempen.",
+    "Milczące czujniki": "Stille sensoren",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Batterijsensor al meer dan {n} uur stil",
+    "Czas ciszy czujnika": "Stiltedrempel sensor",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Na zoveel uur zonder contact verschijnt een melding op Thuis.",
+    "milczący czujnik": "stille sensor",
+    "milczących czujników": "stille sensoren",
+    "ponad {n} godz.": "meer dan {n} uur",
+    "{n} godz.": "{n} uur"
   }
 }

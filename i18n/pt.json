@@ -1436,6 +1436,20 @@
     "Czarny ekran": "Ecrã preto",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Após este tempo sem toque, aparece um relógio ou um ecrã preto. Toca para voltar. A campainha e os alarmes também a fecham.",
     "Pokaż teraz": "Mostrar agora",
-    "Stuknij, aby wrócić": "Toca para voltar"
+    "Stuknij, aby wrócić": "Toca para voltar",
+    "Ukryj nazwy obszarów": "Ocultar nomes de áreas",
+    "Pokaż nazwy obszarów": "Mostrar nomes de áreas",
+    "Ostatni ruch {t}": "Último movimento {t}",
+    "Kontakt {t}": "Contacto {t}",
+    "Wycisz syrenę": "Silenciar sirene",
+    "Nie udało się wyciszyć syreny.": "Não foi possível silenciar a sirene.",
+    "Milczące czujniki": "Sensores silenciosos",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Sensor a pilha sem contacto há mais de {n} h",
+    "Czas ciszy czujnika": "Tempo sem contacto do sensor",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Após estas horas sem contacto, aparece um aviso em Casa.",
+    "milczący czujnik": "sensor silencioso",
+    "milczących czujników": "sensores silenciosos",
+    "ponad {n} godz.": "mais de {n} h",
+    "{n} godz.": "{n} h"
   }
 }

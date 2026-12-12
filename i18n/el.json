@@ -1436,6 +1436,20 @@
     "Czarny ekran": "Μαύρη οθόνη",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Μετά από αυτόν τον χρόνο χωρίς άγγιγμα εμφανίζεται ρολόι ή μαύρη οθόνη. Αγγίξτε για επιστροφή. Το κουδούνι και ο συναγερμός την κλείνουν επίσης.",
     "Pokaż teraz": "Εμφάνιση τώρα",
-    "Stuknij, aby wrócić": "Αγγίξτε για επιστροφή"
+    "Stuknij, aby wrócić": "Αγγίξτε για επιστροφή",
+    "Ukryj nazwy obszarów": "Απόκρυψη ονομάτων περιοχών",
+    "Pokaż nazwy obszarów": "Εμφάνιση ονομάτων περιοχών",
+    "Ostatni ruch {t}": "Τελευταία κίνηση {t}",
+    "Kontakt {t}": "Επικοινωνία {t}",
+    "Wycisz syrenę": "Σίγαση σειρήνας",
+    "Nie udało się wyciszyć syreny.": "Δεν ήταν δυνατή η σίγαση της σειρήνας.",
+    "Milczące czujniki": "Σιωπηλοί αισθητήρες",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Αισθητήρας μπαταρίας χωρίς αναφορά πάνω από {n} ώρες",
+    "Czas ciszy czujnika": "Όριο σιωπής αισθητήρα",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Μετά από τόσες ώρες χωρίς επικοινωνία εμφανίζεται ειδοποίηση στο Σπίτι.",
+    "milczący czujnik": "σιωπηλός αισθητήρας",
+    "milczących czujników": "σιωπηλοί αισθητήρες",
+    "ponad {n} godz.": "πάνω από {n} ώρες",
+    "{n} godz.": "{n} ώρες"
   }
 }

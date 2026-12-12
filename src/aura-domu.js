@@ -1589,6 +1589,7 @@ const EN = {
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
   'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Zegar i pogoda':'Clock and weather','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
+  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste','w zakładce Kalendarz':'in the Calendar tab','Gdzie pokazać kosze':'Where to show bins','Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.':'Without a tab of their own the menu is shorter. The Home card stays.','W zakładce Kalendarz':'In the Calendar tab','Osobna zakładka':'Own tab',
   'Komunikaty':'Notices','Komunikaty na Domu':'Notices on Home','Komunikaty Home Assistanta':'Home Assistant notifications','Komunikat Home Assistanta':'Home Assistant notification',
   'Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.':'For example a new device or a failed login. × also dismisses it in HA.',
@@ -1702,7 +1703,7 @@ const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakoń
 const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
 const NOTICE_ALERT = /^(smoke|gas|carbon_monoxide|moisture|safety|tamper|heat)$/;
 const NOTICE_WARN = /^(problem|door|window|garage_door|opening|lock|cold|vibration)$/;
-const NOTICE_OFF = ['updates','done_keep','battery'];
+const NOTICE_OFF = ['updates','done_keep','battery','silent'];
 // stan urządzenia AGD w trakcie programu: kasuje zapamiętany koniec poprzedniego
 const NOTICE_RUNNING = /^(run|running|in_use|inuse|washing|drying|rinse|rinsing|spin|spinning|heating|delayedstart|delayed_start|delayed|pause|paused|program_running|active|busy|starting|on)$/;
 const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
@@ -1811,6 +1812,7 @@ const cleanTabTileEntry = o => {
   if (hide.length) out.hide = hide;
   if (show.length) out.show = show;
   if (add.length) out.add = add;
+  if (o.noarea === true) out.noarea = true;
   return Object.keys(out).length ? out : undefined;
 };
 const cleanTabTiles = v => {
@@ -1840,6 +1842,7 @@ const PREF_CLEAN = {
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id === 'notice_sev' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && ['info','warn','alert'].includes(x)) ? v : undefined)
     : id === 'notice_seen' ? (Array.isArray(v) && v.length <= 40 && v.every(x=>typeof x === 'string' && x.length <= 200) ? v : undefined)
+    : id === 'silent_hours' ? ([12,24,48].includes(v) ? v : undefined)
     : id === 'heat_hide' || id === 'heat_show' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
@@ -2866,12 +2869,12 @@ class AuraDomu extends HTMLElement {
   // tryb „Dostosuj” na zakładkach (zapis w koncie HA: kolejność, ukrycia i własne kafelki z encji)
   tabCustom(tab) {
     const c = OWN_TABS.includes(tab) ? this.ownTabs()[tab]?.tiles : this.uiPrefs().tab_tiles?.[tab];
-    return {order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : []};
+    return {order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true};
   }
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
-      const r = this.row(id), html = this.customEntityTile(id);
+      const r = this.row(id), html = this.customEntityTile(id,{hideArea:tc.noarea});
       if (html) items.push({key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,on:true,canShow:true,custom:true});
     }
     const visible = [], hidden = [];
@@ -2900,8 +2903,10 @@ class AuraDomu extends HTMLElement {
       };
       if (act === 'reset') { delete all[tab]; done(); return; }
       const cur = cleanTabTileEntry(all[tab]) || {order:[],hide:[],show:[],add:[]};
-      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])]};
-      if (act === 'add' && typeof key === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(key)) {
+      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {})};
+      if (act === 'noarea') {
+        if (entry.noarea) delete entry.noarea; else entry.noarea = true;
+      } else if (act === 'add' && typeof key === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(key)) {
         if (!entry.add.includes(key) && entry.add.length < 30) {
           entry.add.push(key);
           if (entry.order.length && !entry.order.includes(`ent:${key}`)) entry.order.push(`ent:${key}`);
@@ -3013,9 +3018,9 @@ class AuraDomu extends HTMLElement {
     }
   }
   tabEditTools(tab,hiddenItems = []) {
-    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length);
+    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea);
     return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T('Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
-      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
+      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasCustom && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
       ${hiddenItems.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${hiddenItems.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : ''}</div>`;
   }
   wrapEditableTile(tab,item,index,total,groupKeys,{vertical = false} = {}) {
@@ -3034,14 +3039,15 @@ class AuraDomu extends HTMLElement {
       ${arrows}
       <button class="mini" data-act="tab-tile-hide" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T(item.custom ? 'Usuń: {n}' : 'Ukryj: {n}',{n:item.label}))}">${escapeHTML(T(item.custom ? 'Usuń' : 'Ukryj'))}</button></div></div>`;
   }
-  customEntityTile(id) {
+  customEntityTile(id,{hideArea = false} = {}) {
     const row = this.row(id);
     if (!row) return `<article class="tile tile-custom" data-entity="${escapeHTML(id)}"><span class="label">${icon('device')}${escapeHTML(id)}</span><div class="card-body"><span class="value">—</span><small>${escapeHTML(T('Brak encji w HA'))}</small></div></article>`;
+    const sub = !hideArea && row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '';
     if (row.domain === 'climate') return this.climateCard({entity:id});
-    if (row.domain === 'cover' && this.coverKindOf(row) === 'shade') return this.blindTile({entity:id},row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '');
+    if (row.domain === 'cover' && this.coverKindOf(row) === 'shade') return this.blindTile({entity:id},sub);
     const glyph = this.prefs().entities[id]?.icon || glyphFor[row.domain] || 'device';
     const isOn = row.state === 'on' || row.state === 'playing' || ['heating','cooling'].includes(row.attrs.hvac_action);
-    const ro = this.readOnly(id), sub = row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '';
+    const ro = this.readOnly(id);
     const canToggle = !ro && toggleDomains.has(row.domain) && ['on','off'].includes(row.state);
     const ctl = canToggle ? `<div class="device-actions"><button class="mini" data-act="toggle" data-id="${escapeHTML(id)}" aria-pressed="${row.state === 'on'}" ${this.pending.has(id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(T(row.state === 'on' ? 'Wyłącz' : 'Włącz'))}</button></div>`
       : !ro && row.domain === 'button' ? `<div class="device-actions"><button class="mini" data-act="press" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`
@@ -5463,6 +5469,50 @@ class AuraDomu extends HTMLElement {
     return [...yaml,...strList(this.uiPrefs().notice_entities).filter(id=>!yaml.some(e=>e.entity === id)).map(entity=>({entity}))].slice(0,30);
   }
   changedAt(id) { return Date.parse(this._hass?.states?.[id]?.last_changed || '') || 0; }
+  reportedAt(id) { const s = this._hass?.states?.[id]; return Date.parse(s?.last_reported || s?.last_updated || s?.last_changed || '') || 0; }
+  deviceReportedAt(id) {
+    let best = this.reportedAt(id);
+    const reg = this._hass?.entities || {}, dev = reg[id]?.device_id;
+    if (!dev) return best;
+    for (const r of this.getModel().rows) if (reg[r.id]?.device_id === dev && available(r)) {
+      const t = this.reportedAt(r.id);
+      if (t > best) best = t;
+    }
+    return best;
+  }
+  hasBatteryDevice(id) {
+    const reg = this._hass?.entities || {}, dev = reg[id]?.device_id;
+    if (!dev) return false;
+    return this.getModel().rows.some(r=>reg[r.id]?.device_id === dev && (r.domain === 'sensor' && r.attrs.device_class === 'battery' || this.isBinBattery(r)));
+  }
+  alarmMuteEntity(row) {
+    const reg = this._hass?.entities || {}, dev = reg[row?.id]?.device_id;
+    if (!dev) return null;
+    const sibs = this.getModel().rows.filter(r=>reg[r.id]?.device_id === dev && available(r) && !this.readOnly(r.id));
+    const isMute = r => /(^|[\s_.-])(mute|silence|hush|wycisz|stumm|quiet)([\s_.-]|$)/.test(fold(`${r.id} ${r.name}`));
+    return sibs.find(r=>r.domain === 'button' && isMute(r))
+      || sibs.find(r=>r.domain === 'siren' && r.state === 'on')
+      || sibs.find(r=>r.domain === 'switch' && isMute(r) && r.state === 'off')
+      || null;
+  }
+  silentHours() {
+    const u = Number(this.uiPrefs().silent_hours);
+    if ([12,24,48].includes(u)) return u;
+    const c = Number(this.noticeCfg().silent_hours);
+    return Number.isFinite(c) && c >= 1 && c <= 168 ? Math.round(c) : 24;
+  }
+  silentSensors(rows,now = Date.now()) {
+    const limit = this.silentHours() * 36e5, reg = this._hass?.entities || {}, done = new Set(), out = [];
+    for (const r of this.allBatteries(rows)) {
+      if (this.batteryMuted(r.id)) continue;
+      const dev = reg[r.id]?.device_id, key = dev ? `dev:${dev}` : r.id;
+      if (done.has(key)) continue;
+      done.add(key);
+      const at = this.deviceReportedAt(r.id);
+      if (at > 0 && now - at >= limit) out.push({row:r,at});
+    }
+    return out.sort((a,b)=>a.at - b.at);
+  }
   // komunikaty HA (persistent_notification) przez subskrypcję WebSocket; nowe połączenie z HA = nowa subskrypcja
   subscribeNotices() {
     const conn = this._hass?.connection;
@@ -5555,10 +5605,18 @@ class AuraDomu extends HTMLElement {
         }
       }
     }
+    if (this.noticeOn('silent')) {
+      const hrs = this.silentHours(), silent = this.silentSensors(rows,now);
+      if (silent.length) {
+        const first = silent[0].at;
+        const key = `silent:${hrs}:${hashText(silent.map(x=>`${x.row.id}@${Math.floor(x.at / 36e5)}`).join('|'))}`;
+        if (!seen.has(key)) out.push({key,glyph:'sensor',title:`${cap(plN(silent.length,'milczący czujnik','milczące czujniki','milczących czujników'))} · ${T('ponad {n} godz.',{n:hrs})}`,text:few(silent.map(x=>x.row)),at:first,kind:'silent',sev:'warn',go:'security',dismiss:true});
+      }
+    }
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
     // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
     // Długo otwarte okno i słaba bateria to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
-    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,battery:1,ha:2,done:3,updates:4,own:5};
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,battery:1,silent:2,ha:3,done:4,updates:5,own:6};
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
@@ -7752,14 +7810,14 @@ class AuraDomu extends HTMLElement {
       return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${escapeHTML(T(label))}</b></div>${btn('sec-up','Przesuń wyżej: {n}','▲',i === 0)}${btn('sec-down','Przesuń niżej: {n}','▼',i === order.length - 1)}
         <button class="toggle" data-act="sec-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj sekcję: {n}' : 'Pokaż sekcję: {n}',{n:T(label)}))}">${icon('power')}</button></div>`;
     }).join('');
-    const sc = this.tabCustom('security'), hasSecAdd = Boolean(sc.add.length || sc.order.length), secLabel = escapeHTML(T(editing ? 'Zakończ' : 'Dostosuj'));
+    const sc = this.tabCustom('security'), hasSecAdd = Boolean(sc.add.length || sc.order.length || sc.noarea), secLabel = escapeHTML(T(editing ? 'Zakończ' : 'Dostosuj'));
     const secBtn = this.$('#security [data-act="sec-edit"]');
     if (secBtn?.setAttribute) { secBtn.setAttribute('aria-pressed',String(editing)); secBtn.setAttribute('aria-label',secLabel); secBtn.title = secLabel; }
     const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T('Wybierz sekcje i ich kolejność. Wybór zapamiętuje to urządzenie.')}</p><div class="card-list">${secRows}</div>
         <p class="note-line">${T('Obrazek na górze')}</p><div class="modes">${[['large','Duży','sun'],['small','Mały','more'],['hidden','Ukryty','power']].map(([k,l,g])=>`<button class="preset" data-act="sec-hero" data-mode="${k}" aria-pressed="${heroSize === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
         <p class="note-line">${T('Kamery na żywo')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="cam-live" data-mode="${k}" aria-pressed="${live === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
         <p class="note-line">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>
-        <div class="device-actions"><button class="mini" data-act="tab-add" data-val="security" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasSecAdd ? `<button class="mini" data-act="tab-reset" data-val="security">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="sec-edit">${escapeHTML(T('Zakończ'))}</button></div></div></article>` : '';
+        <div class="device-actions"><button class="mini" data-act="tab-add" data-val="security" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${sc.add.length ? `<button class="mini" data-act="tab-area" data-val="security" aria-pressed="${!sc.noarea}">${icon('rooms')}${escapeHTML(T(sc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasSecAdd ? `<button class="mini" data-act="tab-reset" data-val="security">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="sec-edit">${escapeHTML(T('Zakończ'))}</button></div></div></article>` : '';
     const parts = {};
     const people = this.peopleRows(), athome = people.filter(r=>this.atHome(r)).length;
     let body = tools;
@@ -7800,7 +7858,26 @@ class AuraDomu extends HTMLElement {
       }).join('');
       parts.guard = this.block('Tryb ochrony','shield',`<div class="modes">${modes}</div>`);
     }
-    const sensorGrid = list => this.grid(list,({item,row,type})=>this.entityTile(row,{...item,type}));
+    const secSensorTile = ({item,row,type}) => {
+      if (!row || !available(row)) return this.entityTile(row,{...item,type});
+      if (type === 'motion' && row.state === 'off') {
+        const at = this.changedAt(row.id);
+        return this.entityTile(row,{...item,type,...(at ? {state:T('Ostatni ruch {t}',{t:this.when(at)})} : {})});
+      }
+      if (type === 'leak' || type === 'co') {
+        if (row.state === 'on') {
+          const at = this.changedAt(row.id), mute = this.alarmMuteEntity(row);
+          const extraBtn = mute ? `<span class="entity-extra"><button class="mini" data-act="mute-alarm" data-id="${escapeHTML(mute.id)}" ${this.pending.has(mute.id) ? 'disabled' : ''}>${icon('bell')}${escapeHTML(T('Wycisz syrenę'))}</button></span>` : '';
+          return this.entityTile(row,{...item,type,...(at ? {state:`${this.stateText(row)} · ${T('od {t}',{t:this.when(at)})}`} : {})},extraBtn);
+        }
+        if (row.state === 'off' && (this.hasBatteryDevice(row.id) || this._hass?.states?.[row.id]?.last_reported)) {
+          const rep = this.deviceReportedAt(row.id);
+          if (rep) return this.entityTile(row,{...item,type,state:`${this.stateText(row)} · ${T('Kontakt {t}',{t:this.when(rep)})}`});
+        }
+      }
+      return this.entityTile(row,{...item,type});
+    };
+    const sensorGrid = list => this.grid(list,secSensorTile);
     const typed = (list,type) => list.map(x=>({...x,type}));
     parts.people = this.block('Domownicy','person',people.length ? `<div class="entity-grid">${people.map(r=>this.personTile(r)).join('')}</div>` : '',people.length ? `<span class="floor-sum">${escapeHTML(T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length}))}</span>` : '');
     parts.locks = this.block('Zamki i bramy','lock',this.grid(listOf(cfg.locks),item=>this.lockTile(item)));
@@ -7824,7 +7901,11 @@ class AuraDomu extends HTMLElement {
     const sorted = batteries.sort((a,b)=>(a.row ? this.batteryRank(a.row) : 999) - (b.row ? this.batteryRank(b.row) : 999));
     const needs = sorted.filter(({row})=>!available(row) || this.batteryWeak(row)), shown = this.batAll ? sorted : needs;
     const batHead = `<button class="quiet" data-act="battery-list" aria-haspopup="dialog">${escapeHTML(T('Ekran główny'))}</button>` + (sorted.length > needs.length ? `<button class="quiet" data-act="bat-all" aria-pressed="${Boolean(this.batAll)}">${escapeHTML(this.batAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:sorted.length}))}</button>` : '');
-    parts.batteries = needs.length ? this.block('Baterie czujników','bolt',this.grid(shown,({item,row})=>this.entityTile(row,{...item,type:'battery',warn:!available(row) || this.batteryWeak(row)})),batHead) : '';
+    parts.batteries = needs.length ? this.block('Baterie czujników','bolt',this.grid(shown,({item,row})=>{
+      const rep = row && available(row) ? this.deviceReportedAt(row.id) : 0;
+      const state = row && available(row) && rep ? `${this.batteryText(row)} · ${T('Kontakt {t}',{t:this.when(rep)})}` : undefined;
+      return this.entityTile(row,{...item,type:'battery',warn:!available(row) || this.batteryWeak(row),...(state ? {state} : {})});
+    }),batHead) : '';
     if (!this.securityConfig()) body += `<p class="empty">${T('Dodaj sekcję „security_page” w konfiguracji karty.')}</p>`;
     // kamery w osobnym miejscu: zmiana czujnika obok nie przerywa obrazu na żywo
     const visible = order.filter(x=>x.on).map(x=>x.key), at = visible.indexOf('cameras');
@@ -10081,7 +10162,7 @@ class AuraDomu extends HTMLElement {
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
-      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
+      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['silent','sensor','Milczące czujniki',T('Czujnik na baterii nie zgłosił się ponad {n} godz.',{n:this.silentHours()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
       ['done_keep','check','Koniec programu: do zamknięcia',T('Bez tego komunikat znika po 12 godz.')],
       ...(this._hass?.user?.is_admin ? [['updates','settings','Aktualizacje',T('Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.')]] : [])];
     // własne komunikaty: każdy z przyciskiem ważności (Info → Ostrzeżenie → Ważne); bez wyboru pokazuje stopień automatyczny
@@ -10095,6 +10176,7 @@ class AuraDomu extends HTMLElement {
     const noticeTile = `<article class="tile wide-tile"><span class="label">${icon('bell')}${T('Komunikaty na Domu')}</span><div class="card-body"><p class="note-line">${T('Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.')}</p>
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
       ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
+      ${line('Czas ciszy czujnika',T('Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.'),`<div class="modes">${[12,24,48].map(n=>`<button class="mini" data-act="silent-hrs" data-val="${n}" aria-pressed="${this.silentHours() === n}">${escapeHTML(T('{n} godz.',{n}))}</button>`).join('')}</div>`)}
       ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.'),`${ownSev ? `<div class="card-list">${ownSev}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
     // czujniki energii: własne z Ustawień, a bez nich te z panelu Energia HA (do odwrócenia kierunku)
     const E = this.prefs().energy, src = this.energySources() || {grid:[],solar:[],battery:[],home:null};
@@ -10686,6 +10768,14 @@ class AuraDomu extends HTMLElement {
     if (act === 'tab-edit' && tabKeyOk(button.dataset.val)) { this.tabEdit = this.tabEdit === button.dataset.val ? null : button.dataset.val; this.queue(); return; }
     if (act === 'tab-add' && tabKeyOk(button.dataset.val)) { this.openPicker('tab_add',button.dataset.val); return; }
     if (act === 'tab-reset' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'reset'); return; }
+    if (act === 'tab-area' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'noarea'); return; }
+    if (act === 'mute-alarm' && id) {
+      const r = this.row(id);
+      if (r?.domain === 'button') void this.call(id,'button','press',{entity_id:id},'Nie udało się wyciszyć syreny.');
+      else if (r?.domain === 'siren') void this.call(id,'siren','turn_off',{entity_id:id},'Nie udało się wyciszyć syreny.');
+      else if (r?.domain === 'switch') void this.call(id,'switch','turn_on',{entity_id:id},'Nie udało się wyciszyć syreny.');
+      return;
+    }
     if (['tab-tile-show','tab-tile-hide','tab-tile-up','tab-tile-down','tab-tile-row-up','tab-tile-row-down'].includes(act) && tabKeyOk(button.dataset.tab)) {
       let grp = [], step = 1;
       try { if (button.dataset.order) grp = JSON.parse(button.dataset.order); } catch {}
@@ -10738,8 +10828,9 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
     if (act === 'notice-ha' && button.dataset.val === '/config/updates') this.openHaPage('/config/updates');
-    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
+    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
+    if (act === 'silent-hrs' && [12,24,48].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.silent_hours = Number(button.dataset.val); });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'ui-flag' && ['persons_address','bins_tab','pets_hidden','pollen_web'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{

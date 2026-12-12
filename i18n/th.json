@@ -1464,6 +1464,20 @@
     "Czarny ekran": "หน้าจอสีดำ",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "เมื่อไม่มีการแตะตามเวลานี้ จะแสดงนาฬิกาหรือหน้าจอสีดำ แตะเพื่อกลับ กริ่งประตูและสัญญาณเตือนก็ปิดได้เช่นกัน",
     "Pokaż teraz": "แสดงตอนนี้",
-    "Stuknij, aby wrócić": "แตะเพื่อกลับ"
+    "Stuknij, aby wrócić": "แตะเพื่อกลับ",
+    "Ukryj nazwy obszarów": "ซ่อนชื่อพื้นที่",
+    "Pokaż nazwy obszarów": "แสดงชื่อพื้นที่",
+    "Ostatni ruch {t}": "เคลื่อนไหวล่าสุด {t}",
+    "Kontakt {t}": "ติดต่อล่าสุด {t}",
+    "Wycisz syrenę": "ปิดเสียงไซเรน",
+    "Nie udało się wyciszyć syreny.": "ไม่สามารถปิดเสียงไซเรนได้",
+    "Milczące czujniki": "เซนเซอร์เงียบ",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "เซนเซอร์แบตเตอรี่ไม่ส่งข้อมูลเกิน {n} ชม.",
+    "Czas ciszy czujnika": "ระยะเวลาเซนเซอร์เงียบ",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "หลังจากไม่มีการติดต่อตามจำนวนชั่วโมงนี้ จะมีข้อความแจ้งเตือนที่หน้าบ้าน",
+    "milczący czujnik": "เซนเซอร์เงียบ",
+    "milczących czujników": "เซนเซอร์เงียบ",
+    "ponad {n} godz.": "เกิน {n} ชม.",
+    "{n} godz.": "{n} ชม."
   }
 }

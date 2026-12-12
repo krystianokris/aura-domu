@@ -1436,6 +1436,20 @@
     "Czarny ekran": "Чёрный экран",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "После этого времени без касания появляются часы или чёрный экран. Нажмите, чтобы вернуться. Дверной звонок и тревоги тоже закрывают заставку.",
     "Pokaż teraz": "Показать сейчас",
-    "Stuknij, aby wrócić": "Нажмите, чтобы вернуться"
+    "Stuknij, aby wrócić": "Нажмите, чтобы вернуться",
+    "Ukryj nazwy obszarów": "Скрыть названия комнат",
+    "Pokaż nazwy obszarów": "Показать названия комнат",
+    "Ostatni ruch {t}": "Последнее движение {t}",
+    "Kontakt {t}": "Связь {t}",
+    "Wycisz syrenę": "Отключить сирену",
+    "Nie udało się wyciszyć syreny.": "Не удалось отключить сирену.",
+    "Milczące czujniki": "Молчащие датчики",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Датчик на батарее не выходил на связь более {n} ч",
+    "Czas ciszy czujnika": "Время молчания датчика",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "После стольких часов без связи на экране Дом появится уведомление.",
+    "milczący czujnik": "молчащий датчик",
+    "milczących czujników": "молчащих датчиков",
+    "ponad {n} godz.": "более {n} ч",
+    "{n} godz.": "{n} ч"
   }
 }

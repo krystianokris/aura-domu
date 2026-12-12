@@ -1462,6 +1462,20 @@
     "Czarny ekran": "Schwarzer Bildschirm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Wenn so lange niemand den Bildschirm berührt, erscheint eine Uhr oder ein schwarzer Bildschirm. Zum Zurückkehren einfach antippen. Türklingel und Alarm beenden ihn ebenfalls.",
     "Pokaż teraz": "Jetzt anzeigen",
-    "Stuknij, aby wrócić": "Zum Zurückkehren antippen"
+    "Stuknij, aby wrócić": "Zum Zurückkehren antippen",
+    "Ukryj nazwy obszarów": "Bereichsnamen ausblenden",
+    "Pokaż nazwy obszarów": "Bereichsnamen anzeigen",
+    "Ostatni ruch {t}": "Letzte Bewegung {t}",
+    "Kontakt {t}": "Kontakt {t}",
+    "Wycisz syrenę": "Sirene stummschalten",
+    "Nie udało się wyciszyć syreny.": "Sirene konnte nicht stummgeschaltet werden.",
+    "Milczące czujniki": "Stille Sensoren",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Batteriesensor seit über {n} Std. ohne Meldung",
+    "Czas ciszy czujnika": "Meldepause für Sensoren",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Nach so vielen Stunden ohne Kontakt erscheint ein Hinweis auf Zuhause.",
+    "milczący czujnik": "stiller Sensor",
+    "milczących czujników": "stille Sensoren",
+    "ponad {n} godz.": "über {n} Std.",
+    "{n} godz.": "{n} Std."
   }
 }

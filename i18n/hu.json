@@ -1436,6 +1436,20 @@
     "Czarny ekran": "Fekete képernyő",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Ennyi tétlenség után óra vagy fekete képernyő jelenik meg. Koppintson a visszatéréshez. A csengő és a riasztások is bezárják.",
     "Pokaż teraz": "Megjelenítés most",
-    "Stuknij, aby wrócić": "Koppintson a visszatéréshez"
+    "Stuknij, aby wrócić": "Koppintson a visszatéréshez",
+    "Ukryj nazwy obszarów": "Területnevek elrejtése",
+    "Pokaż nazwy obszarów": "Területnevek megjelenítése",
+    "Ostatni ruch {t}": "Utolsó mozgás {t}",
+    "Kontakt {t}": "Kapcsolat {t}",
+    "Wycisz syrenę": "Sziréna elnémítása",
+    "Nie udało się wyciszyć syreny.": "Nem sikerült elnémítani a szirénát.",
+    "Milczące czujniki": "Néma érzékelők",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Elemes érzékelő több mint {n} órája nem jelentkezett",
+    "Czas ciszy czujnika": "Érzékelő némasági korlát",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Ennyi óra kapcsolat nélküli idő után értesítés jelenik meg az Otthon lapon.",
+    "milczący czujnik": "néma érzékelő",
+    "milczących czujników": "néma érzékelő",
+    "ponad {n} godz.": "több mint {n} óra",
+    "{n} godz.": "{n} óra"
   }
 }

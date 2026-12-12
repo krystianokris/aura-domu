@@ -1436,7 +1436,21 @@
     "Czarny ekran": "Svart skärm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter så lång tid utan beröring visas en klocka eller en svart skärm. Tryck för att gå tillbaka. Dörrklockan och larm stänger den också.",
     "Pokaż teraz": "Visa nu",
-    "Stuknij, aby wrócić": "Tryck för att gå tillbaka"
+    "Stuknij, aby wrócić": "Tryck för att gå tillbaka",
+    "Ukryj nazwy obszarów": "Dölj områdesnamn",
+    "Pokaż nazwy obszarów": "Visa områdesnamn",
+    "Ostatni ruch {t}": "Senaste rörelse {t}",
+    "Kontakt {t}": "Kontakt {t}",
+    "Wycisz syrenę": "Tysta siren",
+    "Nie udało się wyciszyć syreny.": "Kunde inte tysta sirenen.",
+    "Milczące czujniki": "Tysta sensorer",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Batterisensor tyst i över {n} h",
+    "Czas ciszy czujnika": "Gräns för tyst sensor",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Efter så många timmar utan kontakt visas en notis på Hem.",
+    "milczący czujnik": "tyst sensor",
+    "milczących czujników": "tysta sensorer",
+    "ponad {n} godz.": "över {n} h",
+    "{n} godz.": "{n} h"
   },
   "countries": {
     "Australia": "Australien",

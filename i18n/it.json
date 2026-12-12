@@ -1465,6 +1465,20 @@
     "Czarny ekran": "Schermo nero",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Dopo questo tempo senza tocchi compare un orologio o uno schermo nero. Tocca per tornare. Anche il campanello e gli allarmi lo chiudono.",
     "Pokaż teraz": "Mostra ora",
-    "Stuknij, aby wrócić": "Tocca per tornare"
+    "Stuknij, aby wrócić": "Tocca per tornare",
+    "Ukryj nazwy obszarów": "Nascondi nomi aree",
+    "Pokaż nazwy obszarów": "Mostra nomi aree",
+    "Ostatni ruch {t}": "Ultimo movimento {t}",
+    "Kontakt {t}": "Contatto {t}",
+    "Wycisz syrenę": "Silenzia sirena",
+    "Nie udało się wyciszyć syreny.": "Impossibile silenziare la sirena.",
+    "Milczące czujniki": "Sensori silenziosi",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Sensore a batteria silenzioso da oltre {n} h",
+    "Czas ciszy czujnika": "Soglia silenzio sensore",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Dopo queste ore senza contatto appare un avviso in Casa.",
+    "milczący czujnik": "sensore silenzioso",
+    "milczących czujników": "sensori silenziosi",
+    "ponad {n} godz.": "oltre {n} h",
+    "{n} godz.": "{n} h"
   }
 }

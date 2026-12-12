@@ -1465,6 +1465,20 @@
     "Czarny ekran": "Čierna obrazovka",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Po tomto čase bez dotyku sa zobrazia hodiny alebo čierna obrazovka. Ťuknutím sa vrátite. Zatvorí ho aj zvonček a alarm.",
     "Pokaż teraz": "Zobraziť teraz",
-    "Stuknij, aby wrócić": "Ťuknutím sa vrátite"
+    "Stuknij, aby wrócić": "Ťuknutím sa vrátite",
+    "Ukryj nazwy obszarów": "Skryť názvy oblastí",
+    "Pokaż nazwy obszarów": "Zobraziť názvy oblastí",
+    "Ostatni ruch {t}": "Posledný pohyb {t}",
+    "Kontakt {t}": "Kontakt {t}",
+    "Wycisz syrenę": "Stíšiť sirénu",
+    "Nie udało się wyciszyć syreny.": "Sirénu sa nepodarilo stíšiť.",
+    "Milczące czujniki": "Mlčiace senzory",
+    "Czujnik na baterii nie zgłosił się ponad {n} godz.": "Batériový senzor sa neozval vyše {n} h",
+    "Czas ciszy czujnika": "Čas ticha senzora",
+    "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Po toľkých hodinách bez kontaktu sa zobrazí upozornenie na Domove.",
+    "milczący czujnik": "mlčiaci senzor",
+    "milczących czujników": "mlčiacich senzorov",
+    "ponad {n} godz.": "vyše {n} h",
+    "{n} godz.": "{n} h"
   }
 }
