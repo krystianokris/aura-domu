@@ -224,6 +224,13 @@
       "tab-customise.test.mjs",
       "picker.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.30 PR #57 wall tablet, #94 readability fixes, Home columns": [
+      "kiosk-screensaver.test.mjs",
+      "readability-94.test.mjs",
+      "home-columns.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
