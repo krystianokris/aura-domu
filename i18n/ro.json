@@ -1477,7 +1477,9 @@
     "milczący czujnik": "senzor tăcut",
     "milczących czujników": "senzori tăcuți",
     "ponad {n} godz.": "peste {n} h",
-    "{n} godz.": "{n} h"
+    "{n} godz.": "{n} h",
+    "Kolumny na Domu": "Coloane pe Acasă",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Se aplică cardurilor „Acum” și camerelor pe ecrane late. Pe telefon rămân mereu 2 coloane."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

@@ -1450,6 +1450,8 @@
     "milczący czujnik": "молчащий датчик",
     "milczących czujników": "молчащих датчиков",
     "ponad {n} godz.": "более {n} ч",
-    "{n} godz.": "{n} ч"
+    "{n} godz.": "{n} ч",
+    "Kolumny na Domu": "Колонки на экране Дом",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Действует для карточек «Сейчас» и комнат на широком экране. На телефоне всегда остаётся 2 колонки."
   }
 }

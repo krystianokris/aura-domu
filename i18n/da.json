@@ -1450,6 +1450,8 @@
     "milczący czujnik": "tavs sensor",
     "milczących czujników": "tavse sensorer",
     "ponad {n} godz.": "over {n} t",
-    "{n} godz.": "{n} t"
+    "{n} godz.": "{n} t",
+    "Kolumny na Domu": "Kolonner på Hjem",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gælder kortene “Nu” og rum på brede skærme. Telefoner beholder altid 2 kolonner."
   }
 }

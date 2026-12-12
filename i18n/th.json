@@ -1478,6 +1478,8 @@
     "milczący czujnik": "เซนเซอร์เงียบ",
     "milczących czujników": "เซนเซอร์เงียบ",
     "ponad {n} godz.": "เกิน {n} ชม.",
-    "{n} godz.": "{n} ชม."
+    "{n} godz.": "{n} ชม.",
+    "Kolumny na Domu": "จำนวนคอลัมน์ในหน้าบ้าน",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "ใช้กับการ์ด “ตอนนี้” และห้องบนหน้าจอกว้าง บนโทรศัพท์จะแสดง 2 คอลัมน์เสมอ"
   }
 }

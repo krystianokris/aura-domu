@@ -1450,7 +1450,9 @@
     "milczący czujnik": "tyst sensor",
     "milczących czujników": "tysta sensorer",
     "ponad {n} godz.": "över {n} h",
-    "{n} godz.": "{n} h"
+    "{n} godz.": "{n} h",
+    "Kolumny na Domu": "Kolumner på Hem",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gäller korten ”Nu” och rum på breda skärmar. På telefoner är det alltid 2 kolumner."
   },
   "countries": {
     "Australia": "Australien",

@@ -1450,6 +1450,8 @@
     "milczący czujnik": "néma érzékelő",
     "milczących czujników": "néma érzékelő",
     "ponad {n} godz.": "több mint {n} óra",
-    "{n} godz.": "{n} óra"
+    "{n} godz.": "{n} óra",
+    "Kolumny na Domu": "Oszlopok az Otthon lapon",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "A „Most” kártyákra és a szobákra vonatkozik széles képernyőn. Telefonon mindig 2 oszlop marad."
   }
 }

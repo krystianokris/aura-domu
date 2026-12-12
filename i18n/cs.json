@@ -1478,6 +1478,8 @@
     "milczący czujnik": "mlčící senzor",
     "milczących czujników": "mlčících senzorů",
     "ponad {n} godz.": "přes {n} h",
-    "{n} godz.": "{n} h"
+    "{n} godz.": "{n} h",
+    "Kolumny na Domu": "Sloupce na Domově",
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Platí pro karty „Teď“ a místnosti na široké obrazovce. Na telefonu zůstávají vždy 2 sloupce."
   }
 }
