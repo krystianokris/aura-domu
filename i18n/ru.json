@@ -1425,6 +1425,17 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Выберите, какой датчик что показывает. Строки без датчика не появляются на вкладке Отопление.",
     "Praca pompy ciepła dziś": "Работа теплового насоса сегодня",
     "grzeje – pompa ciepła pracuje": "нагрев — тепловой насос работает",
-    "zawór {v}otwarty – czeka na pompę ciepła": "клапан {v}открыт — ожидание теплового насоса"
+    "zawór {v}otwarty – czeka na pompę ciepła": "клапан {v}открыт — ожидание теплового насоса",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Полный экран (без шапки и бокового меню Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Меню Home Assistant возвращается кнопкой «Показать меню HA» на плитке «Панель».",
+    "Wygaszacz ekranu": "Заставка экрана",
+    "Wyłączony": "Выключен",
+    "{n} s": "{n} с",
+    "{n} min": "{n} мин",
+    "Zegar i pogoda": "Часы и погода",
+    "Czarny ekran": "Чёрный экран",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "После этого времени без касания появляются часы или чёрный экран. Нажмите, чтобы вернуться. Дверной звонок и тревоги тоже закрывают заставку.",
+    "Pokaż teraz": "Показать сейчас",
+    "Stuknij, aby wrócić": "Нажмите, чтобы вернуться"
   }
 }

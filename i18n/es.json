@@ -1425,6 +1425,17 @@
     "Magazyn – ładowanie (moc)": "Batería – potencia de carga",
     "Osobne czujniki: pobór i oddawanie": "Sensores separados: importación y exportación",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Para inversores que muestran importación y exportación (o carga y descarga) como dos sensores positivos. Aura calcula la diferencia por sí sola, sin sensores auxiliares.",
-    "Uzbrojone {n}/{m}": "Armado {n}/{m}"
+    "Uzbrojone {n}/{m}": "Armado {n}/{m}",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Pantalla completa (sin barra superior ni menú lateral de Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "El menú de Home Assistant vuelve con «Mostrar menú de HA» en la tarjeta Panel.",
+    "Wygaszacz ekranu": "Salvapantallas",
+    "Wyłączony": "Desactivado",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Reloj y tiempo",
+    "Czarny ekran": "Pantalla negra",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Tras este tiempo sin tocar, se muestra un reloj o una pantalla negra. Toca para volver. El timbre y las alarmas también lo cierran.",
+    "Pokaż teraz": "Mostrar ahora",
+    "Stuknij, aby wrócić": "Toca para volver"
   }
 }

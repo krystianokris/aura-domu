@@ -1425,6 +1425,17 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Escolha que sensor mostra o quê. Linhas sem sensor não aparecem no separador Aquecimento.",
     "Praca pompy ciepła dziś": "Funcionamento da bomba de calor hoje",
     "grzeje – pompa ciepła pracuje": "a aquecer – bomba de calor ligada",
-    "zawór {v}otwarty – czeka na pompę ciepła": "válvula {v}aberta – a aguardar a bomba de calor"
+    "zawór {v}otwarty – czeka na pompę ciepła": "válvula {v}aberta – a aguardar a bomba de calor",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Ecrã inteiro (sem cabeçalho nem menu lateral do Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "O menu do Home Assistant volta com «Mostrar menu do HA» no mosaico Painel.",
+    "Wygaszacz ekranu": "Proteção de ecrã",
+    "Wyłączony": "Desligado",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Relógio e meteorologia",
+    "Czarny ekran": "Ecrã preto",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Após este tempo sem toque, aparece um relógio ou um ecrã preto. Toca para voltar. A campainha e os alarmes também a fecham.",
+    "Pokaż teraz": "Mostrar agora",
+    "Stuknij, aby wrócić": "Toca para voltar"
   }
 }
