@@ -660,9 +660,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 .nav::-webkit-scrollbar{display:none}
 .nav button{flex:none;white-space:nowrap}
-@media(hover:hover) and (pointer:fine){
-  .aura[data-nav=top] .nav button[data-clipped]:not(:focus-visible){opacity:0;pointer-events:none}
-}
+.aura[data-nav=top] .nav button[data-clipped]:not(:focus-visible){opacity:0;pointer-events:none}
 /* komputer: strzałki przy przewijanym pasku (myszka nie ma poziomego przewijania); telefon przewija palcem jak dotąd */
 .nav-arrow{display:none;flex:none;width:30px;height:30px;border-radius:50%;color:var(--muted);background:var(--convex);box-shadow:var(--raised-xs);font-size:15px;line-height:1;align-self:center}
 .nav-arrow:hover{color:var(--ink)}
