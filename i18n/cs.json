@@ -1453,6 +1453,17 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Vyberte, který senzor co ukazuje. Řádky bez senzoru se na kartě Vytápění nezobrazí.",
     "Praca pompy ciepła dziś": "Provoz tepelného čerpadla dnes",
     "grzeje – pompa ciepła pracuje": "topení běží – tepelné čerpadlo je v provozu",
-    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}otevřený – čeká na tepelné čerpadlo"
+    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}otevřený – čeká na tepelné čerpadlo",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Celá obrazovka (bez lišty a postranního menu Home Assistantu)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Menu Home Assistantu vrátíte tlačítkem „Zobrazit menu HA“ na dlaždici Ovládací panel.",
+    "Wygaszacz ekranu": "Spořič obrazovky",
+    "Wyłączony": "Vypnuto",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Hodiny a počasí",
+    "Czarny ekran": "Černá obrazovka",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Po této době bez dotyku se zobrazí hodiny nebo černá obrazovka. Klepnutím se vrátíte. Zavře ho i zvonek a alarm.",
+    "Pokaż teraz": "Zobrazit hned",
+    "Stuknij, aby wrócić": "Klepnutím se vrátíte"
   }
 }

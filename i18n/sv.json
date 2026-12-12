@@ -1425,7 +1425,18 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Välj vilken sensor som visar vad. Rader utan sensor visas inte på fliken Värme.",
     "Praca pompy ciepła dziś": "Värmepumpens drifttid i dag",
     "grzeje – pompa ciepła pracuje": "värmer – värmepumpen är igång",
-    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}öppen – väntar på värmepumpen"
+    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}öppen – väntar på värmepumpen",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Helskärm (utan Home Assistants list och sidomeny)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Home Assistant-menyn kommer tillbaka med ”Visa HA-menyn” i rutan Instrumentpanel.",
+    "Wygaszacz ekranu": "Skärmsläckare",
+    "Wyłączony": "Av",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Klocka och väder",
+    "Czarny ekran": "Svart skärm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter så lång tid utan beröring visas en klocka eller en svart skärm. Tryck för att gå tillbaka. Dörrklockan och larm stänger den också.",
+    "Pokaż teraz": "Visa nu",
+    "Stuknij, aby wrócić": "Tryck för att gå tillbaka"
   },
   "countries": {
     "Australia": "Australien",
