@@ -3334,7 +3334,7 @@ class AuraDomu extends HTMLElement {
     this._hass = hass;
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
-    else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+    else if ((old?.connected === false) !== (hass.connected === false) || this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
     this.applyLang();
     if (old?.states && old.states !== hass.states && old.connected !== false && hass.connected !== false && this.isConnected) this.observeEvents(old.states, hass.states || {});
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
@@ -13426,7 +13426,7 @@ class AuraDomu extends HTMLElement {
   // klucz osobny dla każdego pulpitu, żeby dwa pulpity z kartą nie mieszały ustawień
   prefsKey() { return `aura-domu.${String(location.pathname.split('/')[1] || 'lovelace').replace(/[^\w-]/g,'') || 'lovelace'}`; }
   // kopia w przeglądarce osobno dla pulpitu i konta HA (dwa konta w jednej przeglądarce się nie mieszają)
-  localKey() { return `${this.prefsKey()}:${String(this._hass?.user?.id || 'anon').replace(/[^\w-]/g,'')}`; }
+  localKey() { return `${this.prefsKey()}:${encodeURIComponent(this._hass?.user?.id || 'anon')}`; }
   localPrefs() {
     try {
       const own = localStorage.getItem(`${this.localKey()}:prefs`);
@@ -13437,20 +13437,60 @@ class AuraDomu extends HTMLElement {
   }
   // niezapisane zmiany (sekcja + klucz) też w przeglądarce: po przeładowaniu strony trafią do HA
   mirrorPrefs() {
+    const key = this.storeFor;
     try {
-      localStorage.setItem(`${this.localKey()}:prefs`,JSON.stringify(this.store.user));
+      localStorage.setItem(`${key}:prefs`,JSON.stringify(this.store.user));
       const d = [...new Map([...(this.prefsInflight || []),...(this.prefsDirty || [])])].map(([k,v])=>[k,v === undefined ? null : v]);
-      if (d.length) localStorage.setItem(`${this.localKey()}:dirty`,JSON.stringify(d)); else localStorage.removeItem(`${this.localKey()}:dirty`);
+      if (d.length) localStorage.setItem(`${key}:dirty`,JSON.stringify(d)); else localStorage.removeItem(`${key}:dirty`);
+      if (this.prefsReplace || this.prefsInflightReplace) localStorage.setItem(`${key}:replace`,'true');
+      else localStorage.removeItem(`${key}:replace`);
     } catch {}
   }
   ensureStore() {
-    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; }
+    if (this.store && this.storeFor !== this.localKey()) {
+      this.resetPrefsWrite();
+      this.prefsUndo = this.prefsReplace = this.prefsSeen = false;
+      this.screenUndo = this.store = this.prefsCache = null;
+    }
     if (!this.store) {
       this.storeFor = this.localKey();
       this.store = {user:this.localPrefs(),system:normPrefs(null),status:'local'};
-      try { this.prefsDirty = new Map((JSON.parse(localStorage.getItem(`${this.localKey()}:dirty`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])); } catch { this.prefsDirty = new Map(); }
+      this.prefsReplace = false;
+      try {
+        this.prefsDirty = new Map((JSON.parse(localStorage.getItem(`${this.storeFor}:dirty`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v]));
+        this.prefsReplace = localStorage.getItem(`${this.storeFor}:replace`) === 'true';
+      } catch { this.prefsDirty = new Map(); }
     }
     return this.store;
+  }
+  prefsWriteContext() {
+    const hass = this._hass;
+    return {callWS:typeof hass?.callWS === 'function' ? hass.callWS.bind(hass) : null,connection:hass?.connection,user:hass?.user?.id,
+      key:this.prefsKey(),local:this.localKey(),store:this.store,subscriptions:this.prefsUnsubs};
+  }
+  prefsWriteCurrent({connection,user,key,local,store,subscriptions}) {
+    return this.prefsUnsubs === subscriptions && this.store === store && this._hass?.connected !== false &&
+      this._hass?.connection === connection && this._hass?.user?.id === user &&
+      this.prefsKey() === key && this.localKey() === local;
+  }
+  resetPrefsWrite() {
+    clearTimeout(this.prefsTimer);
+    clearTimeout(this.prefsVerifyTimer);
+    if (this.prefsInflight) this.prefsDirty = new Map([...this.prefsInflight,...this.prefsDirty]);
+    if (this.prefsInflightReplace) this.prefsReplace = true;
+    this.prefsTimer = this.prefsVerifyTimer = this.prefsInflight = this.prefsLastWrite = null;
+    this.prefsSaving = this.prefsFailed = this.prefsInflightReplace = false;
+    this.prefsIncoming = undefined;
+    this.prefsAttempt = 0;
+  }
+  schedulePrefsSave(delay = 600) {
+    clearTimeout(this.prefsTimer);
+    const context = this.prefsWriteContext();
+    const timer = this.prefsTimer = setTimeout(()=>{
+      if (this.prefsTimer !== timer) return;
+      this.prefsTimer = null;
+      if (this.prefsWriteCurrent(context)) void this.savePrefs();
+    },delay);
   }
   deviceId() { return this.device ||= Math.random().toString(36).slice(2,10); }
   // czy wersja ustawień zawiera nasze zmiany (sekcja + klucz → wartość; undefined = usunięte)
@@ -13465,15 +13505,24 @@ class AuraDomu extends HTMLElement {
     }
     return lost;
   }
-  scheduleVerify() { clearTimeout(this.prefsVerifyTimer); this.prefsVerifyTimer = setTimeout(()=>void this.verifyWrite(),300); }
+  scheduleVerify() {
+    clearTimeout(this.prefsVerifyTimer);
+    const context = this.prefsWriteContext();
+    const timer = this.prefsVerifyTimer = setTimeout(()=>{
+      if (this.prefsVerifyTimer !== timer) return;
+      this.prefsVerifyTimer = null;
+      if (this.prefsWriteCurrent(context)) void this.verifyWrite();
+    },300);
+  }
   // sprawdzenie po możliwym nadpisaniu: aktualny stan z HA; brak naszych zmian = nakładamy je i zapisujemy jeszcze raz
   async verifyWrite() {
     const last = this.prefsLastWrite;
-    if (!last || !this._hass?.callWS) return;
+    const context = this.prefsWriteContext();
+    if (!last || !context.callWS || !this.prefsWriteCurrent(context)) return;
     if (this.prefsSaving || this.prefsTimer) { this.scheduleVerify(); return; }
     let cur;
-    try { cur = (await this._hass.callWS({type:'frontend/get_user_data',key:this.prefsKey()}))?.value; } catch { return; }
-    if (this.prefsLastWrite !== last) return;
+    try { cur = (await context.callWS({type:'frontend/get_user_data',key:context.key}))?.value; } catch { return; }
+    if (!this.prefsWriteCurrent(context) || this.prefsLastWrite !== last) return;
     this.prefsLastWrite = null;
     const lost = this.lostChanges(cur,last.dirty);
     if (!lost.length) return;
@@ -13487,7 +13536,7 @@ class AuraDomu extends HTMLElement {
     const store = this.ensureStore();
     store.user = this.applyDirty(normPrefs(cur),this.prefsDirty);
     this.prefsCache = null; this.mirrorPrefs();
-    if (!this.prefsTimer) this.prefsTimer = setTimeout(()=>void this.savePrefs(),300);
+    if (!this.prefsTimer) this.schedulePrefsSave(300);
     this.invalidate(); this.queue();
   }
   applyDirty(value,dirty) {
@@ -13504,7 +13553,7 @@ class AuraDomu extends HTMLElement {
   startPrefs() {
     this.ensureStore();
     const conn = this._hass?.connection, key = this.prefsKey(), who = this.localKey(), sharedKey = this.virtualDashboardKey();
-    if (!conn?.subscribeMessage || !this.isConnected) return this.stopPrefs();
+    if (!conn?.subscribeMessage || !this.isConnected || this._hass?.connected === false) return this.stopPrefs();
     if (this.prefsConn === conn && this.prefsFor === who && this.virtualStorageKey === sharedKey) return;
     this.stopPrefs();
     this.prefsConn = conn; this.prefsFor = who;
@@ -13534,7 +13583,7 @@ class AuraDomu extends HTMLElement {
       unsubs.push(release);
       if (scope !== 'user') return;
       this.store.status = 'synced';
-      if (this.prefsDirty?.size && !this.prefsTimer && !this.prefsSaving) { this.prefsFailed = false; void this.savePrefs(); }
+      if ((this.prefsDirty?.size || this.prefsReplace) && !this.prefsTimer && !this.prefsSaving) { this.prefsFailed = false; void this.savePrefs(); }
       this.queue();
     };
     void sub('user',receive=>conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_user_data',key}));
@@ -13545,15 +13594,18 @@ class AuraDomu extends HTMLElement {
     const unsubs = this.prefsUnsubs || [];
     this.prefsUnsubs = [];
     this.prefsConn = null;
+    this.resetPrefsWrite();
+    if (this.store) this.store.status = 'local';
     unsubs.forEach(release=>release());
   }
   gotPrefs(scope,value) {
-    if (scope === 'user') this.prefsSeen = true;
     const store = this.ensureStore();
     if (scope === 'user') {
+      this.prefsSeen = true;
       // własny zapis czeka albo trwa: nie nadpisujemy go teraz, ale zapamiętujemy ostatnią wersję z HA — HA rozsyła zmianę
       // subskrybentom przed potwierdzeniem zapisu, więc nadpisanie przez drugie urządzenie może przyjść właśnie teraz
       if (this.prefsTimer || this.prefsSaving) { this.prefsIncoming = value; return; }
+      if (this.prefsReplace) { this.schedulePrefsSave(); return; }
       // pierwszy raz na tym koncie, a w przeglądarce są ustawienia (np. zapisane bez połączenia): wysyłamy je do HA
       if (value == null && (prefsCount(store.user) || this.prefsDirty?.size)) { void this.savePrefs(); return; }
       // HA nie ma zapisu warunkowego: dwa urządzenia mogą zapisać tę samą wersję naraz i wygrywa ostatni. Każdy zapis ma
@@ -13566,7 +13618,7 @@ class AuraDomu extends HTMLElement {
       // niezapisane zmiany (np. sprzed przeładowania strony) zostają na wierzchu i idą do HA
       store.user = this.prefsDirty?.size ? this.applyDirty(normPrefs(value),this.prefsDirty) : normPrefs(value);
       this.mirrorPrefs();
-      if (this.prefsDirty?.size) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
+      if (this.prefsDirty?.size) this.schedulePrefsSave();
     } else store.system = normPrefs(value);
     this.prefsCache = null;
     this.invalidate(); this.queue();
@@ -13591,25 +13643,26 @@ class AuraDomu extends HTMLElement {
     }
     this.prefsCache = null;
     this.mirrorPrefs();
-    clearTimeout(this.prefsTimer);
-    this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
+    this.schedulePrefsSave();
     this.invalidate(); this.queue();
   }
   async savePrefs() {
     clearTimeout(this.prefsTimer); this.prefsTimer = null;
     const store = this.ensureStore();
-    if (!this._hass?.callWS) { store.status = 'local'; return; }
-    if (this.prefsSaving) { this.prefsTimer = setTimeout(()=>void this.savePrefs(),300); return; }
+    const context = this.prefsWriteContext(), {callWS,key} = context;
+    if (!context.user || !callWS || !this.prefsWriteCurrent(context)) { store.status = 'local'; return; }
+    if (this.prefsSaving) return this.schedulePrefsSave(300);
     // zapis w toku: odpowiedzi subskrypcji są pomijane aż do potwierdzenia (wtedy przychodzi już nasza wersja)
     this.prefsSaving = true;
     const dirty = new Map(this.prefsDirty || []), replace = Boolean(this.prefsReplace);
     this.prefsDirty = new Map(); this.prefsReplace = false;
     this.prefsInflight = dirty;
-    const key = this.prefsKey();
+    this.prefsInflightReplace = replace;
     try {
       // odczyt aktualnej wersji z HA; błąd odczytu przerywa zapis (nie nadpisujemy HA całą lokalną kopią)
       this.prefsIncoming = undefined;
-      const remote = (await this._hass.callWS({type:'frontend/get_user_data',key}))?.value;
+      const remote = (await callWS({type:'frontend/get_user_data',key}))?.value;
+      if (!this.prefsWriteCurrent(context)) return;
       let value = replace || remote == null ? normPrefs(JSON.parse(JSON.stringify(store.user))) : this.applyDirty(normPrefs(JSON.parse(JSON.stringify(remote))),dirty);
       const rev = (Number(remote?._rev) || 0) + 1;
       // historia zapisów: każdy zapis ma identyfikator i dopisuje go do listy ostatnich 20 z wersji, na której powstał.
@@ -13617,11 +13670,13 @@ class AuraDomu extends HTMLElement {
       const id = `${this.deviceId()}.${rev}.${Math.random().toString(36).slice(2,6)}`;
       const log = (Array.isArray(remote?._log) ? remote._log : []).filter(x=>typeof x === 'string').slice(-19);
       value = {...value,_rev:rev,_by:this.deviceId(),_log:[...log,id]};
-      await this._hass.callWS({type:'frontend/set_user_data',key,value});
+      await callWS({type:'frontend/set_user_data',key,value});
+      if (!this.prefsWriteCurrent(context)) return;
       this.prefsLastWrite = {rev,id,dirty,at:Date.now(),attempt:this.prefsAttempt || 0};
       this.prefsAttempt = 0;
       this.prefsFailed = false;
-      this.prefsInflight = new Map();
+      this.prefsInflight = null;
+      this.prefsInflightReplace = false;
       // ostatnia wersja z HA, która przyszła w trakcie zapisu: jeśli to wersja o naszym numerze od innego urządzenia,
       // nasz zapis przegrał — nakładamy nasze zmiany jeszcze raz; jeśli nowsza, bierzemy ją jako podstawę
       const inc = this.prefsIncoming;
@@ -13638,17 +13693,21 @@ class AuraDomu extends HTMLElement {
       store.status = 'synced';
       this.invalidate();
     } catch {
+      if (!this.prefsWriteCurrent(context)) return;
       // bez automatycznego ponawiania w kółko: zapis wróci przy następnej zmianie albo po ponownym połączeniu z HA
       for (const [k,v] of dirty) if (!this.prefsDirty.has(k)) this.prefsDirty.set(k,v);
-      this.prefsInflight = new Map();
+      this.prefsInflight = null;
+      this.prefsInflightReplace = false;
       if (replace) this.prefsReplace = true;
       this.prefsFailed = true;
       this.mirrorPrefs();
       store.status = 'local';
       this.toast(T('Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.'));
     } finally {
-      this.prefsSaving = false;
-      if (this.prefsDirty.size && !this.prefsTimer && !this.prefsFailed) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
+      if (this.prefsWriteCurrent(context)) {
+        this.prefsSaving = false;
+        if ((this.prefsDirty.size || this.prefsReplace) && !this.prefsTimer && !this.prefsFailed) this.schedulePrefsSave();
+      }
     }
     this.queue();
   }

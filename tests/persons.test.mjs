@@ -328,7 +328,9 @@ test('YAML overrides take priority per field and the selector does not reveal ad
 });
 
 test('account preferences round-trip independently, support restore and undo, and reject malformed entries', async () => {
-  const h = linkedPhones(), c = preferredCard(h);
+  const h = linkedPhones();
+  h.user = {...h.user,id:'test-account'};
+  const c = preferredCard(h);
   let written;
   h.callWS = async msg => {
     if (msg.type === 'frontend/set_user_data') written = msg.value;

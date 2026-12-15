@@ -257,3 +257,204 @@ test('#145: section order syncs independently of Home, tile settings and other t
   a.push('frontend/subscribe_user_data', b.remote.value);
   assert.deepEqual(plain(a.card.uiPrefs()), {...ui,sections_climate:['devices','rooms']});
 });
+
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((ok,fail)=>{ resolve = ok; reject = fail; });
+  return {promise,resolve,reject};
+}
+
+function preferenceSessions(t) {
+  const {AuraDomu,storage,location} = loadCard();
+  const connection = {subscribeMessage:async()=>()=>{}};
+  const session = (id,remote,conn = connection) => {
+    const writes = [];
+    const hass = {...makeHass({}),user:{id},connection:conn,connected:true,async callWS(message) {
+      if (message.type === 'frontend/get_user_data') return {value:remote};
+      writes.push(plain(message));
+    }};
+    return {hass,writes};
+  };
+  const mount = hass => {
+    const card = new AuraDomu();
+    Object.defineProperty(card,'isConnected',{value:true});
+    card.config = {rooms:[]};
+    card.queue = card.toast = card.loadEnergyPrefs = () => {};
+    card.hass = hass;
+    t.after(()=>{
+      card.stopPrefs();
+      clearTimeout(card.idleTimer);
+      clearTimeout(card.saverTimer);
+    });
+    return card;
+  };
+  return {session,mount,storage,location};
+}
+
+for (const outcome of ['success','failure']) {
+  test(`preference reads completing after an account switch are ignored (${outcome})`, async t => {
+    const {session,mount,storage} = preferenceSessions(t);
+    const a = session('a',{}), b = session('b',{entities:{'light.b':{hidden:true}}});
+    const read = deferred();
+    const request = a.hass.callWS;
+    a.hass.callWS = message => message.type === 'frontend/get_user_data' ? read.promise : request(message);
+    const card = mount(a.hass), oldKey = card.localKey();
+    await tick(0);
+    card.setPrefs(p=>{ p.entities['light.a'] = {name:'Local A'}; });
+    const pending = card.savePrefs();
+    card.hass = b.hass;
+    card.gotPrefs('user',{entities:{'light.b':{hidden:true}}});
+    const newKey = card.localKey();
+    if (outcome === 'success') read.resolve({value:{entities:{'light.private':{name:'Remote A'}}}});
+    else read.reject(new Error('Read failed'));
+    await pending;
+    assert.deepEqual(a.writes,[]);
+    assert.deepEqual(b.writes,[]);
+    assert.deepEqual(plain(card.prefs().entities),{'light.b':{hidden:true}});
+    assert.match(storage.get(`${oldKey}:dirty`),/Local A/);
+    assert.equal(storage.has(`${newKey}:dirty`),false);
+    assert.doesNotMatch(storage.get(`${newKey}:prefs`),/Local A|Remote A/);
+  });
+
+  test(`preference writes completing after an account switch are ignored (${outcome})`, async t => {
+    const {session,mount,storage} = preferenceSessions(t);
+    const a = session('a',{}), b = session('b',{});
+    const oldWrite = deferred(), newWrite = deferred();
+    for (const [current,completion] of [[a,oldWrite],[b,newWrite]]) {
+      const request = current.hass.callWS;
+      current.hass.callWS = async message => {
+        const result = await request(message);
+        return message.type === 'frontend/set_user_data' ? completion.promise : result;
+      };
+    }
+    const card = mount(a.hass), toasts = [];
+    card.toast = message => toasts.push(message);
+    await tick(0);
+    const oldKey = card.localKey();
+    card.setPrefs(p=>{ p.entities['light.a'] = {name:'Local A'}; });
+    const pending = card.savePrefs();
+    await tick(0);
+    assert.equal(a.writes.length,1);
+    card.hass = b.hass;
+    await tick(0);
+    card.setPrefs(p=>{ p.entities['light.b'] = {name:'Local B'}; });
+    const savingB = card.savePrefs();
+    await tick(0);
+    assert.deepEqual(b.writes.map(write=>write.value.entities),[{'light.b':{name:'Local B'}}]);
+    if (outcome === 'success') oldWrite.resolve();
+    else oldWrite.reject(new Error('Write failed'));
+    await pending;
+    assert.deepEqual(toasts,[]);
+    assert.equal(card.prefsSaving,true);
+    assert.match(storage.get(`${oldKey}:dirty`),/Local A/);
+    assert.match(storage.get(`${card.localKey()}:dirty`),/Local B/);
+    newWrite.resolve();
+    await savingB;
+    assert.equal(storage.has(`${card.localKey()}:dirty`),false);
+    assert.deepEqual(plain(card.prefs().entities),{'light.b':{name:'Local B'}});
+  });
+}
+
+test('reconnecting the same account retries only its pending changes and invalidates the old read', async t => {
+  const {session,mount} = preferenceSessions(t);
+  const a = session('a',{}), oldRead = deferred();
+  const original = a.hass.callWS;
+  a.hass.callWS = message => message.type === 'frontend/get_user_data' ? oldRead.promise : original(message);
+  const card = mount(a.hass);
+  await tick(0);
+  card.setPrefs(p=>{ p.entities['light.a'] = {hidden:true}; });
+  const previous = card.savePrefs();
+  card.hass = {...a.hass,connected:false};
+  card.setPrefs(p=>{ p.entities['light.b'] = {hidden:true}; });
+  const replacement = session('a',{entities:{'light.remote':{name:'Remote'}}},a.hass.connection);
+  card.hass = replacement.hass;
+  await tick(0);
+  oldRead.resolve({value:{entities:{'light.stale':{hidden:true}}}});
+  await previous;
+  assert.deepEqual(a.writes,[]);
+  assert.deepEqual(replacement.writes.map(write=>write.value.entities),[{
+    'light.remote':{name:'Remote'},'light.a':{hidden:true},'light.b':{hidden:true}
+  }]);
+});
+
+test('a dashboard change keeps unsent preferences under the original key on a new card', async t => {
+  const {session,mount,storage,location} = preferenceSessions(t);
+  const old = session('a',{}), newPage = session('a',{entities:{'light.other':{hidden:true}}},{subscribeMessage:async()=>()=>{}});
+  const read = deferred();
+  old.hass.callWS = () => read.promise;
+  const card = mount(old.hass), initialPath = location.pathname;
+  await tick(0);
+  card.setPrefs(p=>{ p.entities['light.a'] = {name:'Local'}; });
+  const oldKey = card.localKey();
+  const pending = card.savePrefs();
+  location.pathname = '/other-dashboard/home';
+  card.hass = newPage.hass;
+  card.gotPrefs('user',{entities:{'light.other':{hidden:true}}});
+  read.resolve({value:{}});
+  await pending;
+  assert.deepEqual(newPage.writes,[]);
+  assert.equal(storage.has(`${card.localKey()}:dirty`),false);
+  card.stopPrefs();
+  location.pathname = initialPath;
+  const reopened = session('a',{});
+  const newCard = mount(reopened.hass);
+  assert.equal(newCard.localKey(),oldKey);
+  await tick(0);
+  assert.deepEqual(reopened.writes.map(write=>write.value.entities),[{'light.a':{name:'Local'}}]);
+});
+
+test('verification started by the previous account cannot change the active account or schedule a retry', async t => {
+  const {session,mount,storage} = preferenceSessions(t);
+  const a = session('a',{}), b = session('b',{});
+  const card = mount(a.hass);
+  await tick(0);
+  card.setPrefs(p=>{ p.entities['light.a'] = {hidden:true}; });
+  await card.savePrefs();
+  const read = deferred();
+  a.hass.callWS = () => read.promise;
+  const verification = card.verifyWrite();
+  card.hass = b.hass;
+  read.resolve({value:{}});
+  await verification;
+  assert.deepEqual(b.writes,[]);
+  assert.equal(card.prefsTimer,null);
+  assert.equal(storage.has(`${card.localKey()}:dirty`),false);
+  assert.deepEqual(plain(card.prefs().entities),{});
+});
+
+test('reopening a card retains a pending account backup replacement while screen data stays local', async t => {
+  const {session,mount,storage} = preferenceSessions(t);
+  const a = session('a',{}), b = session('b',{});
+  const initial = mount(a.hass);
+  await tick(0);
+  assert.equal(initial.importPrefs(JSON.stringify({v:1,entities:{'light.a':{hidden:true}},screen:{'calendar-view':'month'}})),true);
+  const key = initial.localKey();
+  initial.stopPrefs();
+  const other = mount(b.hass);
+  await tick(0);
+  assert.deepEqual(b.writes,[]);
+  assert.deepEqual(plain(other.prefs().entities),{});
+  assert.equal(storage.get('aura-domu:calendar-view'),'month');
+  const reopened = session('a',{entities:{'light.previous':{hidden:true}}});
+  const card = mount(reopened.hass);
+  card.gotPrefs('user',{entities:{'light.previous':{hidden:true}}});
+  await card.savePrefs();
+  assert.deepEqual(reopened.writes.map(write=>write.value.entities),[{'light.a':{hidden:true}}]);
+  assert.equal(reopened.writes[0].value.screen,undefined);
+  assert.equal(storage.has(`${key}:replace`),false);
+});
+
+test('preferences stay local without an identified account', async t => {
+  const {session,mount,storage} = preferenceSessions(t);
+  const anonymous = session(undefined,{}), identified = session('a',{});
+  const card = mount(anonymous.hass), anonymousKey = card.localKey();
+  await tick(0);
+  card.setPrefs(p=>{ p.entities['light.local'] = {hidden:true}; });
+  await card.savePrefs();
+  assert.deepEqual(anonymous.writes,[]);
+  assert.match(storage.get(`${anonymousKey}:dirty`),/light\.local/);
+  card.hass = identified.hass;
+  await tick(0);
+  assert.deepEqual(identified.writes,[]);
+  assert.deepEqual(plain(card.prefs().entities),{});
+});
