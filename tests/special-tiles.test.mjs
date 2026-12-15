@@ -269,3 +269,28 @@ test('auto hero preserves switch state and counts visible specialised tiles sepa
   assert.equal(scenes[1][3],'');
   assert.equal(scenes[0][5],true);
 });
+
+test('UTF-8 file backups fall back to compact JSON when indentation exceeds the byte limit',()=>{
+  const c = fixture(), own = {};
+  for (let i=1;i<=5;i++) {
+    const special = {};
+    for (let j=0;j<30;j++) special['t'+j.toString(16).padStart(32,'0')] = {type:'future',options:{name:'家'.repeat(1100)}};
+    own['own'+i] = {tiles:{special}};
+  }
+  c.gotPrefs('user',{own});
+  const text = c.backupText();
+  assert.ok(Buffer.byteLength(JSON.stringify(JSON.parse(text),null,2)) > 512e3);
+  assert.ok(Buffer.byteLength(text) <= 512e3);
+  const b = fixture();
+  assert.ok(b.importPrefs(text));
+  assert.deepEqual(plain(b.ownTabs()),plain(c.ownTabs()));
+});
+
+test('an edit that would exceed the UTF-8 backup limit cannot overwrite the account',()=>{
+  const c = fixture();
+  c.gotPrefs('user',{...prefs({}),external:'家'.repeat(170600)});
+  const before = c.backupText();
+  assert.ok(Buffer.byteLength(before) <= 512e3);
+  assert.equal(c.editSpecialTile('own1','add',null,{instance:sample('家'.repeat(120))}).reason,'size');
+  assert.equal(c.backupText(),before);
+});

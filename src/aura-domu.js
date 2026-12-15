@@ -3897,7 +3897,7 @@ class AuraDomu extends HTMLElement {
     const tiles = cleanTabTileEntry({...tc,special},false,true);
     const user = this.ensureStore().user, next = {...user.own[tab]};
     if (tiles) next.tiles = tiles; else delete next.tiles;
-    if ((adding || op === 'update') && JSON.stringify({...user,own:{...user.own,[tab]:next}}).length > 512e3) return fail('size');
+    if ((adding || op === 'update') && new TextEncoder().encode(JSON.stringify({...user,own:{...user.own,[tab]:next}})).length > 512e3) return fail('size');
     this.ownSave(q=>{ q.own[tab] = next; });
     return {ok:true,id};
   }
@@ -13773,7 +13773,7 @@ class AuraDomu extends HTMLElement {
     }
     const backup = this.backupScreen === false ? user : {...user,screen,screenComplete:true};
     const pretty = JSON.stringify(backup,null,2);
-    return pretty.length <= 512e3 ? pretty : JSON.stringify(backup);
+    return new TextEncoder().encode(pretty).length <= 512e3 ? pretty : JSON.stringify(backup);
   }
   writeScreen(changes) {
     const before = new Map();
