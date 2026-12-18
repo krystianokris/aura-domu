@@ -203,3 +203,33 @@ test('LG ThinQ: suszarka po angielsku (current_status, remaining_time, remote_co
   assert.equal(d.remote_start, 'binary_sensor.dryer_remote_control_enabled');
   assert.match(c.deviceCard(d), /class="tile active"/);
 });
+
+test('washer and dryer rows use HA enum labels with compatible YAML labels and fallbacks', () => {
+  const phase = 'sensor.washer_phase', legacy = 'sensor.dryer_phase', finish = 'sensor.dryer_finish';
+  const hass = makeHass({language:'de',entities:[
+    {id:'sensor.washer_status',state:'ready'},
+    {id:'sensor.dryer_status',state:'run'},
+    {id:phase,state:'not_running',name:'Waschphase',attrs:{device_class:'enum'}},
+    {id:legacy,state:'not_running',name:'Trocknerphase',attrs:{device_class:'enum'}},
+    {id:finish,state:'integration_only',name:'Programmende',attrs:{device_class:'enum'}},
+    {id:'sensor.dryer_progress',state:'40',attrs:{unit_of_measurement:'%'}},
+  ]});
+  const config = {language:'de',rooms:[{id:'laundry',name:'Waschküche',devices:[
+    {type:'washer',status:'sensor.washer_status',rows:[{entity:phase,label:'Programm <1>'}]},
+    {type:'dryer',status:'sensor.dryer_status',phase:legacy,progress:'sensor.dryer_progress',rows:[{entity:finish}]},
+  ]}]};
+  const card = cardWith(hass,config);
+  hass.formatEntityState = st=>st.state === 'not_running' ? 'Läuft nicht' : st.state;
+  const room = card.getModel().rooms.find(r=>r.id === 'laundry');
+  const [washer,dryer] = room.cfg.devices;
+  assert.ok(room.rows.some(row=>row.id === phase));
+  assert.match(card.deviceCard(washer),/<span>Programm &lt;1&gt;<\/span><b>Läuft nicht<\/b>/);
+  assert.match(card.deviceCard(dryer),/<span>phase<\/span><b>Läuft nicht<\/b>/);
+  assert.match(card.deviceCard(dryer),/<span>Programmende<\/span><b>integration_only<\/b>/);
+  assert.match(card.deviceCard(dryer),/<span>Fortschritt<\/span><b>40 %<\/b>/);
+
+  for (const formatEntityState of [undefined,()=>undefined,()=> ' ',()=>{ throw new Error('Unavailable'); }]) {
+    hass.formatEntityState = formatEntityState;
+    assert.match(card.deviceCard(washer),/<span>Programm &lt;1&gt;<\/span><b>not_running<\/b>/);
+  }
+});

@@ -84,3 +84,11 @@ test('encja w devices jednego pokoju i w lights drugiego (YAML): steruje nią ty
   await card.toggleRoom('b');
   assert.deepEqual(sent, ['light.a','light.b,switch.ctl']);
 });
+
+test('moving an explicit device row removes it from the old tile without changing the configured rows', () => {
+  const device = {type:'washer',name:'Washer',status:'sensor.stan',rows:[{entity:'sensor.filtr',label:'Filter'}]};
+  const {room,where} = setup(own([device]),{'sensor.filtr':{room:'b'}});
+  assert.equal(where('sensor.filtr'),'b');
+  assert.equal(room('a').devices[0].rows,undefined);
+  assert.deepEqual(device.rows,[{entity:'sensor.filtr',label:'Filter'}]);
+});
