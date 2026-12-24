@@ -28,3 +28,37 @@ Ab 0.20.0.
 2. Zurück: noch einmal tippen, × oder Esc.
 
 Handy quer halten, dann ist das Bild größer. Die Pfeile zum Bewegen der Kamera gibt es nur im Fenster.
+
+## Weitere Anleitungen
+
+Schritt für Schritt mit Bildern auf [aura-domu.org](https://aura-domu.org/guides/) (Englisch, die Sprache lässt sich dort umstellen):
+
+**Erste Schritte**
+
+- [Aura domu installieren](https://aura-domu.org/guides/install-aura-domu/)
+- [Das Dashboard anlegen](https://aura-domu.org/guides/add-home-assistant-dashboard/)
+- [Geräte in Räume sortieren](https://aura-domu.org/guides/sort-devices-into-rooms/)
+- [Als Startseite festlegen](https://aura-domu.org/guides/set-default-dashboard/)
+
+**Im Alltag**
+
+- [Die Startseite erklärt](https://aura-domu.org/guides/find-your-way-around/)
+- [Lampen schalten und dimmen](https://aura-domu.org/guides/control-lights/)
+- [Rollos öffnen und schließen](https://aura-domu.org/guides/control-blinds/)
+- [Kamera im Vollbild](https://aura-domu.org/guides/camera-full-screen/)
+
+**Anpassen**
+
+- [Kacheln per Drag and Drop verschieben](https://aura-domu.org/guides/drag-and-drop-dashboard/)
+- [Hell, dunkel und Sprache](https://aura-domu.org/guides/light-dark-language/)
+- [Karten auf Zuhause auswählen](https://aura-domu.org/guides/choose-home-cards/)
+- [Menü aufräumen](https://aura-domu.org/guides/menu-tabs/)
+- [Eigenen Reiter anlegen](https://aura-domu.org/guides/create-custom-tab/)
+- [Gerät umbenennen, verschieben oder ausblenden](https://aura-domu.org/guides/rename-move-hide-device/)
+- [Hinweise auswählen](https://aura-domu.org/guides/home-notices/)
+- [Müllabfuhr anzeigen](https://aura-domu.org/guides/bin-collection-days/)
+
+**Wandtablet und Sicherung**
+
+- [Wandtablet und Bildschirmschoner](https://aura-domu.org/guides/wall-tablet-full-screen/)
+- [Einstellungen sichern](https://aura-domu.org/guides/backup-restore/)
