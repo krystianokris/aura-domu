@@ -7215,6 +7215,8 @@ class AuraDomu extends HTMLElement {
     if (this.holdsPress(container)) { this.heldBack = true; return; }
     const inside = focus && container.contains(focus), key = inside && focus.dataset.id;
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
+    // the hourly forecast scrolls sideways and takes the focus itself, without data-id or data-act (#442)
+    const hours = container.querySelector?.('.hours'), hoursLeft = hours?.scrollLeft, hoursFocused = Boolean(hours) && focus === hours;
     const scrollBoxes = this.captureScrollPositions();
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
     this.signatures[selector] = signature;
@@ -7223,6 +7225,7 @@ class AuraDomu extends HTMLElement {
     let restored = null;
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
+    else if (hoursFocused) restored = container.querySelector('.hours');
     if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
     if (selector === '#draft-slot') {
       if (restored?.disabled && (act === 'draft-undo' || act === 'draft-redo')) {
@@ -7239,6 +7242,7 @@ class AuraDomu extends HTMLElement {
     }
     restored?.focus?.({preventScroll:true});
     this.restoreScrollPositions(scrollBoxes);
+    if (hoursLeft && container.querySelector('.hours')) container.querySelector('.hours').scrollLeft = hoursLeft;
   }
 
   // the button under a finger or mouse button must stay the same element until release, otherwise pointerdown and
