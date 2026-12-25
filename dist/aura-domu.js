@@ -826,6 +826,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .ev-scene .far{fill:none;stroke:currentColor;stroke-width:2;opacity:.35}
 .ev-scene .ev-car{mix-blend-mode:multiply}
 .aura[data-theme=dark] .ev-scene .ev-car:not(.own){filter:invert(1) hue-rotate(180deg) contrast(1.35) brightness(1.3);mix-blend-mode:screen}
+.aura[data-theme=dark] .ev-scene .ev-car.own{mix-blend-mode:normal}
+.ev-pic{display:block;max-width:min(260px,100%);max-height:130px;object-fit:contain;margin:4px 0 10px}
 .ev-scene .box{fill:color-mix(in srgb,var(--high) 62%,transparent);stroke:color-mix(in srgb,currentColor 80%,var(--ink));stroke-width:2}
 .ev-scene .screen{fill:color-mix(in srgb,var(--symbol) 12%,transparent);stroke:currentColor;stroke-width:2}
 .ev-scene :is(.cable,.streak,.bolt,.rim){fill:none;display:none;stroke-linecap:round;stroke-linejoin:round}
@@ -953,6 +955,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #settings .tile .preset svg{width:14px;height:14px}
 #settings .tile :is(.mini,.preset,.modes,.device-actions,input,select)+:is(.modes,.device-actions){margin-top:10px}
 #settings .tile :is(input,select)+:is(.mini,.preset){margin-top:10px}
+#settings .tile .own-path .mini{margin-top:0;min-height:40px}
 #settings .tile .card-list+*{margin-top:12px}
 #settings .tile :is(.card-list,.tab-toggles) .f1-row{min-width:0;box-sizing:border-box}
 #settings .tile :is(.card-list,.tab-toggles) .f1-row :is(b,small){overflow-wrap:anywhere}
@@ -2480,6 +2483,7 @@ const EN = {
   'Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.':'Battery: plus means discharging. Grid: plus means power from the grid. If a sensor counts the other way, tap ⇅.',
   'Kolejność pokoi':'Room order',
   'Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.':'Set the order of rooms on each floor. Saved to your HA account.',
+  'Obrazek auta':'Car picture','Obrazek na karcie auta na zakładce Energia. Wgraj plik do folderu www w Home Assistant i wpisz jego ścieżkę. Najlepiej auto z boku na przezroczystym tle. Zapis: Twoje konto HA.':'The picture on the car card on the Energy tab. Put the file in the www folder of Home Assistant and enter its path. A side view of the car on a transparent background works best. Saved to your HA account.','Nie znaleziono obrazka. Sprawdź ścieżkę i nazwę pliku.':'Picture not found. Check the path and the file name.',
   'Obrazek na górze':'Picture at the top','Własny obrazek w ciemnym motywie':'Own picture in the dark theme','Wtopiony w tło':'Blended in','Bez zmian':'As it is',
   'Tekst nagłówka':'Header text','Własny tekst':'Custom text','Bez tekstu':'No text','Wpisz tekst nagłówka':'Enter header text',
   'Duży':'Large',
@@ -2636,7 +2640,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-76e37e45374d24d8.json","checksum":"76e37e45374d24d84a413ae29cb98ca4f90605f9ebe36164dc33db0ba017c2a0"},{"code":"cs","name":"Čeština","filename":"language-cs-6310b556f9f53567.json","checksum":"6310b556f9f5356714c1124e50855c94a684ef177f606566fe7c8a35c4383d04"},{"code":"da","name":"Dansk","filename":"language-da-0ae54bb16dc910fa.json","checksum":"0ae54bb16dc910fa5eb39263bd08790bf6208acb6ae2a0c4094d9513786b911c"},{"code":"de","name":"Deutsch","filename":"language-de-6d3414e9e8a725d1.json","checksum":"6d3414e9e8a725d1374d3740d2a81ce8d0cb93a0a3101ad1e0e5896ef0b68e54"},{"code":"el","name":"Ελληνικά","filename":"language-el-ead24a47a47adb47.json","checksum":"ead24a47a47adb47aa7c90330aaf86022c8a396660f18ce129210508c59daaee"},{"code":"es","name":"Español","filename":"language-es-1dc09a1b7fba1281.json","checksum":"1dc09a1b7fba12816daa3ac39c5a4be28ff9fab7ffdf3611e905faba1a2671c5"},{"code":"fr","name":"Français","filename":"language-fr-2106a53ecb157656.json","checksum":"2106a53ecb1576562dbe66c1617b7fc1183654b709b4c26f8ba089fb8fa634e8"},{"code":"hu","name":"Magyar","filename":"language-hu-e362862ecee21525.json","checksum":"e362862ecee21525fdf84c02ce672ac33112577b2f67655ea95409691bf14a6b"},{"code":"it","name":"Italiano","filename":"language-it-6832c683921b9a11.json","checksum":"6832c683921b9a1154378f27f2b7f83b01f8108626fff5fa8e31999a32cf73a3"},{"code":"nl","name":"Nederlands","filename":"language-nl-743925ccb4cc6550.json","checksum":"743925ccb4cc65507b1589da385f0c2c2571b9df972c30ceb788e94993ef1b6b"},{"code":"pt","name":"Português","filename":"language-pt-44080bd52619e99e.json","checksum":"44080bd52619e99e3093f6571c45e79a14b9754862c0f32807fbf2bca867a2d6"},{"code":"ro","name":"Română","filename":"language-ro-0c6d44752180927b.json","checksum":"0c6d44752180927b00c48e970577100d87290f6643058e3f81cb1037251fc0c3"},{"code":"ru","name":"Русский","filename":"language-ru-69fdd9d064fe03d3.json","checksum":"69fdd9d064fe03d3d2df600bada773ddc96e56dddfdcb3abfc57a5477502f372"},{"code":"sk","name":"Slovenčina","filename":"language-sk-cca0b76479352ab5.json","checksum":"cca0b76479352ab506e4de4b1d54b6ed66a269600c24ea351e8d0ff64d9136a4"},{"code":"sv","name":"Svenska","filename":"language-sv-53d9492131539263.json","checksum":"53d949213153926318f23b59c90bcbe279afcdb8da944789308a3c1fdfd00d26"},{"code":"th","name":"ไทย","filename":"language-th-bdb140661dc64854.json","checksum":"bdb140661dc648542eefa6e5fc5f44dc7c0519c4bf02e1c4dcc0ad9a893748c5"},{"code":"uk","name":"Українська","filename":"language-uk-158ab6f63c6f559e.json","checksum":"158ab6f63c6f559ead65a5bc86d3145bd38c70010e52df50457fbb60912465cd"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-6be35de286f9ca17.json","checksum":"6be35de286f9ca17974be80c5e22e3d7da3f6358a0e305b24b6ae5abfa1172dc"},{"code":"cs","name":"Čeština","filename":"language-cs-f0b3992dbe093f3d.json","checksum":"f0b3992dbe093f3d3f22184dd95abeaf66072e464631f15d185e79e2c29b9b8d"},{"code":"da","name":"Dansk","filename":"language-da-8fb1995e63298ae9.json","checksum":"8fb1995e63298ae94a0eea4186299eb55b32e0dcf112e4d9d4373ee485ae512e"},{"code":"de","name":"Deutsch","filename":"language-de-8bafc3e0e8c063e7.json","checksum":"8bafc3e0e8c063e777790cd353ce88219fb625e23719b1a0ba7714d2d5700f06"},{"code":"el","name":"Ελληνικά","filename":"language-el-393bad9de89b9001.json","checksum":"393bad9de89b9001cca2cf6142ca7b66c413792008c9991e79191964ddaf9f06"},{"code":"es","name":"Español","filename":"language-es-6eb8a5466d67c003.json","checksum":"6eb8a5466d67c003a2299c2c2d632df916d5418fee63e2dacb889685fbe348cf"},{"code":"fr","name":"Français","filename":"language-fr-d9b5f44e6899dd8e.json","checksum":"d9b5f44e6899dd8e0a80c55b2ecde6339ebf2c47a58481014b8950fe0c883439"},{"code":"hu","name":"Magyar","filename":"language-hu-1326c64b6c7bf526.json","checksum":"1326c64b6c7bf5267c1f480516d18e18ce21d7292e9b91cbaf2e77477f326782"},{"code":"it","name":"Italiano","filename":"language-it-c65243e29e4235b7.json","checksum":"c65243e29e4235b780acc271cc4affd57c03461a335d792156852e4b1e1d2e10"},{"code":"nl","name":"Nederlands","filename":"language-nl-a79870eb0243d31b.json","checksum":"a79870eb0243d31b476c9a203198a2550eb3e654be88968c32aec4ed2518e6f5"},{"code":"pt","name":"Português","filename":"language-pt-29b5bcf87908e01a.json","checksum":"29b5bcf87908e01a1b482ea71ad8645361ba3f4e14a3093a7673ab9244501c6d"},{"code":"ro","name":"Română","filename":"language-ro-c057265282219dea.json","checksum":"c057265282219dea5bbcddba0ab48a9c7603dbe01a390789435bf27920c32d01"},{"code":"ru","name":"Русский","filename":"language-ru-8566fcda27b08216.json","checksum":"8566fcda27b08216223c12a320cdb3b80212f752e847a4e8e755fd9c6bcf2ee0"},{"code":"sk","name":"Slovenčina","filename":"language-sk-512990c84b982050.json","checksum":"512990c84b982050c59041a508a88d0568fa917bc6d0c151368d2d897fd3bc43"},{"code":"sv","name":"Svenska","filename":"language-sv-2061bb1072d388f3.json","checksum":"2061bb1072d388f3a6bce12c5f48d0ee4c842c5b868b1ee1044a5d2154f1dd06"},{"code":"th","name":"ไทย","filename":"language-th-c64aaf6bcf82c502.json","checksum":"c64aaf6bcf82c5020b529c2b2ab87d1ecae9ca1a96f4b1fddb64532c94cc1775"},{"code":"uk","name":"Українська","filename":"language-uk-2e4d01d294658f8e.json","checksum":"2e4d01d294658f8ee209136ade2cb1d156bb77686ba4322c4fe3471a4a39c8bc"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3268,11 +3272,14 @@ const personTrackerBatteryValue = (a,strict = false) => {
 };
 // #371: czujniki statystyk ładowania wybrane w Ustawieniach, osobno dla każdego auta (klucz: czujnik baterii albo mocy)
 const EV_CHARGE_KEY = /^ev_charge:(?:charger|[a-z0-9_]+\.[a-z0-9_]+(?:#[a-z0-9_]+)?)$/;
+// #435: własny obrazek auta, te same ścieżki co obrazek na górze własnej zakładki
+const evImageOk = v => typeof v === 'string' && v.length <= 140 && OWN_ICON_IMG.test(v) && !v.includes('..');
 const cleanEvCharge = v => {
   if (!isObj(v)) return undefined;
   const out = {};
   for (const k of EV_CHARGE) if (typeof v[k] === 'string' && ENTITY_REF.test(v[k])) out[k] = v[k];
   if (Object.hasOwn(METER_PERIOD,v.charge_period)) out.charge_period = v.charge_period;
+  if (evImageOk(v.image)) out.image = v.image;
   return Object.keys(out).length ? out : undefined;
 };
 const PREF_CLEAN = {
@@ -15142,7 +15149,7 @@ class AuraDomu extends HTMLElement {
     const out = list.map(ev=>{
       const own = this.evChargeOwn(this.evChargeKey(ev));
       if (!own || ev.small) return ev;
-      return {...ev,...own,card:ev.card || EV_CHARGE.some(k=>own[k])};
+      return {...ev,...own,card:ev.card || EV_CHARGE.some(k=>own[k]) || Boolean(own.image && ev.soc)};
     });
     const own = this.evChargeOwn('ev_charge:charger');
     if (own && EV_CHARGE.some(k=>own[k]) && !list.some(ev=>this.evChargeKey(ev) === 'ev_charge:charger')) out.push({name:'',soc:null,power:null,range:null,charging:null,charger:true,card:true,statsOnly:true,...own});
@@ -15179,6 +15186,35 @@ class AuraDomu extends HTMLElement {
     const groups = [...this.evChargeTargets()].map(([key,ev])=>`<p class="ev-charge-name">${escapeHTML(this.displayText(ev.name || T(ev.charger || !ev.soc ? 'Ładowarka' : 'Samochód')))}</p><div class="cost-sensors">${Object.entries(EV_CHARGE_PICK).map(([field,[label]])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('evcharge','evcharge-pick',`${key}|${field}`)}</div>`).join('')}</div>`).join('');
     if (!groups) return '';
     return `<article class="tile wide-tile" id="ev-charge-settings"><span class="label">${icon('car')}${escapeHTML(T('Statystyki ładowania'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.'))}</p>${groups}</div></article>`;
+  }
+  // #435: obrazek auta z karty na zakładce Energia; bez wyboru zostaje obrazek z YAML albo rysunek Aury
+  evPictureTargets() { return [...this.evChargeTargets()].filter(([,ev])=>ev.soc); }
+  evPictureSettings() {
+    if ((this.config?.energy_page?.ev !== undefined ? this.config.energy_page.ev : this.prefs().energy.ev) === false) return '';
+    const cars = this.evPictureTargets(), label = escapeHTML(T('Obrazek auta'));
+    if (!cars.length) return '';
+    const rows = cars.map(([key,ev])=>{
+      const own = this.evChargeOwn(key)?.image || '', id = escapeHTML(key);
+      return `<p class="ev-charge-name">${escapeHTML(this.displayText(ev.name || T('Samochód')))}</p>${own ? `<img class="ev-pic" src="${escapeHTML(own)}" alt="" onerror="this.remove()">` : ''}
+        <div class="own-path"><input class="ed-input ev-pic-path" data-id="${id}" value="${escapeHTML(own)}" placeholder="/local/auto.png" autocomplete="off" spellcheck="false" aria-label="${label}"><button class="mini" data-act="ev-pic" data-id="${id}" aria-pressed="${Boolean(own)}">${escapeHTML(T('Użyj'))}</button>${own ? `<button class="mini" data-act="ev-pic-reset" data-id="${id}">${escapeHTML(T('Domyślne'))}</button>` : ''}</div>`;
+    }).join('');
+    return `<article class="tile wide-tile" id="ev-picture-settings"><span class="label">${icon('car')}${label}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Obrazek na karcie auta na zakładce Energia. Wgraj plik do folderu www w Home Assistant i wpisz jego ścieżkę. Najlepiej auto z boku na przezroczystym tle. Zapis: Twoje konto HA.'))}</p>${rows}</div></article>`;
+  }
+  setEvImage(key,val) {
+    if (!this.evPictureTargets().some(([k])=>k === key) || val && !evImageOk(val)) return;
+    this.setPrefs(p=>{
+      const next = {...(isObj(p.energy[key]) ? p.energy[key] : {})};
+      if (val) next.image = val; else delete next.image;
+      if (Object.keys(next).length) p.energy[key] = next; else delete p.energy[key];
+    });
+  }
+  // zapis dopiero, gdy plik naprawdę się wczyta: literówka w ścieżce nie zostawia karty bez auta
+  pickEvImage(key,val) {
+    if (!evImageOk(val)) { this.toast(T('Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png')); return; }
+    const img = new Image();
+    img.onload = ()=>this.setEvImage(key,val);
+    img.onerror = ()=>this.toast(T('Nie znaleziono obrazka. Sprawdź ścieżkę i nazwę pliku.'));
+    img.src = val;
   }
   evSource() {
     return this.memo('evsrc',()=>{
@@ -15729,7 +15765,7 @@ class AuraDomu extends HTMLElement {
       <path class="streak" d="M1230 330h70 M1250 380h64 M1226 430h58"/>
       <g class="charger"><path class="far" d="M1296 170v420"/><rect class="box" x="1304" y="250" width="32" height="104" rx="12"/><rect class="screen" x="1311" y="268" width="18" height="20" rx="5"/><path class="cable" d="M1320 354c0 110-22 150-70 140-46-10-56-80-64-150"/></g>
       <image class="ev-car${img === EV_CAR ? '' : ' own'}" href="${escapeHTML(img)}" x="110" y="150" width="1140" height="490" preserveAspectRatio="xMidYMid meet"/>
-      <g transform="translate(557 512) scale(.82 1)"><circle class="rim" r="74"/></g><g transform="translate(1108 470) scale(.7 1)"><circle class="rim" r="68"/></g>
+      ${img === EV_CAR ? '<g transform="translate(557 512) scale(.82 1)"><circle class="rim" r="74"/></g><g transform="translate(1108 470) scale(.7 1)"><circle class="rim" r="68"/></g>' : ''}
       <path class="bolt" d="M1196 250l-12 20h14l-12 20"/>
     </svg>`;
   }
@@ -19859,7 +19895,7 @@ class AuraDomu extends HTMLElement {
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
-      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.evChargeSettings()}${this.pvForecastSettings()}`,state('energy'))}
+      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.evPictureSettings()}${this.evChargeSettings()}${this.pvForecastSettings()}`,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec,state('devices'))}
       ${section('diagnostics','Diagnostyka konfiguracji','settings',diagnostics)}
@@ -21583,6 +21619,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'cam-sound') { this.popPlayer?.setSound(!this.popPlayer.sound); return; }
     if (act === 'cam-move') void this.camMove(id,button.dataset.val);
     if (act === 'cam-preset') void this.camPreset(id,Number(button.dataset.val));
+    if (act === 'ev-pic') this.pickEvImage(id,String([...this.shadowRoot.querySelectorAll('.ev-pic-path')].find(x=>x.dataset.id === id)?.value || '').trim());
+    if (act === 'ev-pic-reset') this.setEvImage(id,'');
     if (act === 'ptz-cam') { this.ptzCam = id; this.queue(); }
     if (act === 'ptz-split') this.setCamPtz(id,o=>{ if (button.dataset.val === 'yes') o.split = true; else delete o.split; });
     if (act === 'ptz-speed') this.setCamPtz(id,o=>{ o.speed = Number(button.dataset.val); });
