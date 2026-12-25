@@ -16916,8 +16916,12 @@ class AuraDomu extends HTMLElement {
   footballTable() {
     const row = this.footballTableRow();
     const txt = v => isObj(v) ? String(v.name ?? v.displayName ?? v.shortDisplayName ?? '') : String(v ?? '');
+    // logo wiersza: team_logo (Soccer Live), logo (Football Hub) albo team.logo / team.logos (ESPN)
+    const pic = v => safePic(typeof v === 'string' ? v : isObj(v) ? v.href || v.url || '' : '');
+    const logoOf = x => pic(x.team_logo) || pic(x.logo) || (isObj(x.team) ? pic(x.team.logo) || pic(Array.isArray(x.team.logos) ? x.team.logos[0] : '') : '');
     return this.fbStandingsOf(row).filter(isObj).map((x,i)=>({rank:Number(x.rank ?? x.position ?? x.pos ?? i + 1),name:txt(x.team_name ?? x.team ?? x.name ?? x.displayName),
-      abbr:String(x.abbreviation ?? x.team_abbr ?? x.abbr ?? (isObj(x.team) ? x.team.abbreviation : '') ?? '').toUpperCase(),played:x.played ?? x.gp ?? x.games_played ?? x.gamesPlayed ?? '',points:Number(x.points ?? x.pts)}))
+      abbr:String(x.abbreviation ?? x.team_abbr ?? x.abbr ?? (isObj(x.team) ? x.team.abbreviation : '') ?? '').toUpperCase(),played:x.played ?? x.gp ?? x.games_played ?? x.gamesPlayed ?? '',points:Number(x.points ?? x.pts),
+      logo:logoOf(x)}))
       .filter(x=>x.name && Number.isFinite(x.points)).sort((a,b)=>a.rank - b.rank);
   }
   footballFixtures(team) {
@@ -17149,7 +17153,7 @@ class AuraDomu extends HTMLElement {
     if (table.length) {
       const at = mine ? table.indexOf(mine) : 0, from = Math.max(0,Math.min(at - 1,table.length - 3)), rows = this.fbTableAll ? table : table.slice(from,from + 3), max = table[0].points || 1;
       tableTile = tile('trophy',T('Tabela – {n}',{n:m.leagueName || T('liga')}),'',spoil ? muted('Tabela ukryta, bo tryb bez spoilerów jest włączony.')
-        : `<div class="fb-table"><div class="fb-row head"><span></span><span></span><span></span><span></span><span>${T('M')}</span><b>${T('Pkt')}</b></div>${rows.map(x=>`<div class="fb-row${x === mine ? ' me' : ''}"><span class="n">${x.rank}</span>${this.fbCrest({name:x.name,abbr:x.abbr || abbrOf(x.name)},26)}<span class="nm">${escapeHTML(x.name)}</span><span class="bar"><i style="width:${Math.round(x.points / max * 100)}%"></i></span><span class="pl">${escapeHTML(String(x.played))}</span><b>${x.points}</b></div>`).join('')}</div>
+        : `<div class="fb-table"><div class="fb-row head"><span></span><span></span><span></span><span></span><span>${T('M')}</span><b>${T('Pkt')}</b></div>${rows.map(x=>`<div class="fb-row${x === mine ? ' me' : ''}"><span class="n">${x.rank}</span>${this.fbCrest({name:x.name,abbr:x.abbr || abbrOf(x.name),logo:x.logo},26)}<span class="nm">${escapeHTML(x.name)}</span><span class="bar"><i style="width:${Math.round(x.points / max * 100)}%"></i></span><span class="pl">${escapeHTML(String(x.played))}</span><b>${x.points}</b></div>`).join('')}</div>
         ${table.length > 3 ? `<div class="device-actions"><button class="mini" data-act="fb-table">${T(this.fbTableAll ? 'Pokaż mniej' : 'Cała tabela')}</button></div>` : ''}`,'wide');
     }
     // ostatnie mecze ulubionej drużyny i terminarz
