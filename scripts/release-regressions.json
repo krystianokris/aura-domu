@@ -752,6 +752,10 @@
       "camera-move-413.test.mjs",
       "central-heating.test.mjs",
       "heat-pump-detect.test.mjs"
+    ],
+    "0.20.4 own car picture and language copy of another version": [
+      "ev-picture-435.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

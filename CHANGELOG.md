@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.4
+
+- **Your own car picture (#435):** choose it for each car in Settings → Energy → Car picture. Use a file from the `www` folder of Home Assistant, for example `/local/car.png`. Default brings back Aura's drawing. Own pictures now also stay visible in the dark theme.
+- **Language after an update (#434, PR #437):** when the language file cannot be downloaded, Aura keeps your language from the copy stored in the browser instead of switching to English. It helps from the next update on, because the open page must already have this version.
+- Thank you all for your suggestions and reports!
+
 ## 0.20.3
 
 - **12-hour clock:** the time on Home and on the screensaver now stays on one line. Only a.m./p.m. is smaller.
