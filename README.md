@@ -173,7 +173,7 @@ A dedicated Media tab with a player dialog for supported speakers, soundbars, ra
 
 **Browse and play.** Open a device on **Media** and select **Media library**. Use **Player** to switch devices while browsing. Aura discovers compatible players from Home Assistant. If available, open a folder, search for a title, artist, album, playlist, station or podcast, and choose **Play**. The media source and player determine the categories, search results and formats. A player with queue support also offers **Play next** and **Add to queue**. A player without library support can still use its usual controls.
 
-**Music Assistant.** With the official Home Assistant integration, the matching speaker can also expose **Favourites** and **Queue**. Favourites come from that speaker's Music Assistant library. Where the integration exposes the favourite button, you can add the currently playing track. The queue shows the current item and the entries supplied by Home Assistant. Some versions supply only the current and next items. Use **Refresh** to pick up changes from another controller. If **Play** appears beside a queue entry, it jumps to that entry in the existing queue.
+**Music Assistant.** With the official Home Assistant integration, the matching speaker can also expose **Favourites** and **Queue**. Favourites come from that speaker's Music Assistant library. To see the favourites of your own Music Assistant account, enter its username in **Settings → Devices → Music Assistant account** (saved to your Home Assistant account; the field is shown when the integration supports it). Where the integration exposes the favourite button, you can add the currently playing track. The queue shows the current item and the entries supplied by Home Assistant. Some versions supply only the current and next items. Use **Refresh** to pick up changes from another controller. If **Play** appears beside a queue entry, it jumps to that entry in the existing queue.
 
 Set up and authenticate media sources or Music Assistant in Home Assistant. Aura uses the signed-in Home Assistant account and its permissions. A player marked read-only in Aura can show media data where Home Assistant permits it, with playback and other write controls hidden. The list can be empty, or a request can fail if a source is unavailable. Setup in Aura needs no YAML, scripts or separate credentials. Library contents, search terms and the selected player are kept only while the dialog is open.
 
@@ -204,7 +204,7 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.20.4`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.20.5`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. For the Inter Tight font, download all `font-*` assets from the same release into `/config/www/fonts/`. Without them Aura uses your device’s system font.
 5. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
@@ -463,7 +463,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.20.4`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.20.5`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |

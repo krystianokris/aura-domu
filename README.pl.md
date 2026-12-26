@@ -172,7 +172,7 @@ Osobna zakładka Multimedia z oknem odtwarzacza dla obsługiwanych głośników,
 
 **Przeglądanie i odtwarzanie.** Na zakładce **Multimedia** otwórz urządzenie i wybierz **Biblioteka multimediów**. Przycisk **Odtwarzacz** pozwala zmienić urządzenie podczas przeglądania. Aura automatycznie wykrywa zgodne odtwarzacze w Home Assistancie. Jeśli odtwarzacz na to pozwala, otwórz folder lub wyszukaj utwór, wykonawcę, album, playlistę, stację radiową albo podcast, a następnie wybierz **Graj**. Kategorie, wyniki i formaty zależą od źródła oraz odtwarzacza. Jeśli odtwarzacz obsługuje kolejkę, dostępne są też przyciski **Odtwórz jako następny** i **Dodaj do kolejki**. Na urządzeniach bez biblioteki pozostają zwykłe przyciski sterowania.
 
-**Music Assistant.** Przy oficjalnej integracji Home Assistanta zgodny głośnik może udostępnić także **Ulubione** i **Kolejkę**. Ulubione pochodzą z biblioteki instancji Music Assistanta przypisanej do tego głośnika. Jeśli integracja udostępnia odpowiedni przycisk, można dodać do ulubionych bieżący utwór. Kolejka pokazuje bieżącą pozycję i pozycje zwrócone przez Home Assistanta. Niektóre wersje zwracają tylko bieżący i następny utwór. Użyj przycisku **Odśwież**, aby pobrać zmiany z innego urządzenia. Jeśli obok pozycji kolejki jest przycisk **Graj**, przechodzi on do tej pozycji w bieżącej kolejce.
+**Music Assistant.** Przy oficjalnej integracji Home Assistanta zgodny głośnik może udostępnić także **Ulubione** i **Kolejkę**. Ulubione pochodzą z biblioteki instancji Music Assistanta przypisanej do tego głośnika. Aby widzieć ulubione swojego konta Music Assistant, wpisz jego nazwę użytkownika w **Ustawienia → Urządzenia → Konto Music Assistant** (zapis na Twoim koncie Home Assistanta; pole widać, gdy integracja to obsługuje). Jeśli integracja udostępnia odpowiedni przycisk, można dodać do ulubionych bieżący utwór. Kolejka pokazuje bieżącą pozycję i pozycje zwrócone przez Home Assistanta. Niektóre wersje zwracają tylko bieżący i następny utwór. Użyj przycisku **Odśwież**, aby pobrać zmiany z innego urządzenia. Jeśli obok pozycji kolejki jest przycisk **Graj**, przechodzi on do tej pozycji w bieżącej kolejce.
 
 Źródła multimediów i Music Assistanta skonfiguruj w Home Assistancie. Aura korzysta z uprawnień zalogowanego użytkownika. Przy ustawieniu **Tylko podgląd** dane są widoczne w zakresie udostępnianym przez Home Assistanta, a przyciski odtwarzania i innych zmian są ukryte. Lista może być pusta, a niedostępne źródło może zwrócić błąd. W Aurze nie trzeba dodawać YAML-a, skryptów ani osobnych danych logowania. Zawartość biblioteki, wyszukiwane hasła i wybrany odtwarzacz są przechowywane tylko do zamknięcia okna.
 
@@ -203,7 +203,7 @@ Marketplace i HACS instalują ilustracje nagłówków obok modułu. Aura wczytuj
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.20.4`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.20.5`, typ **Moduł JavaScript**.
 3. Aby wyświetlać wbudowane ilustracje nagłówków, pobierz wszystkie pliki `header-*.webp` z tego samego wydania do `/config/www/img/`. Sam moduł również działa i wyświetla grafikę zastępczą w miejscu każdej brakującej ilustracji.
 4. Aby używać czcionki Inter Tight, pobierz wszystkie pliki `font-*` z tego samego wydania do `/config/www/fonts/`. Bez nich Aura używa czcionki systemowej urządzenia.
 5. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
@@ -470,7 +470,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Własne zmiany zapisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.20.4`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Tak samo pliki `font-*` do `/config/www/fonts/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.20.5`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Tak samo pliki `font-*` do `/config/www/fonts/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |

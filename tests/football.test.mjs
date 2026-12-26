@@ -184,3 +184,14 @@ test('Soccer Live: tabela z `standings_groups`, skróty z meczów, kolejka = roz
   assert.match(body, />TOT<\/text>/);
   assert.match(html['#football-pills'], /Kolejka 15/);
 });
+
+test('tabela: gdy logo się nie wczyta, w jego miejscu zostaje tarcza Aury', () => {
+  const table = {id:'sensor.standings', state:'2', attrs:{table:[
+    {rank:1, team:'Harbour City', logo:'/local/missing.png', played:14, points:31}, {rank:2, team:'Northfield', played:14, points:27}]}};
+  const {c, html, storage} = card([team('PRE'), table]);
+  storage.set('aura-domu:football', JSON.stringify({crest:'logo'}));
+  c.renderFootball();
+  // the picture removes itself on an error: the shield next to it shows then, and the row keeps its columns
+  const cells = [...html['#football-body'].matchAll(/<span class="cr">(.*?)<\/span><span class="nm">/gs)].map(m => [m[1].includes('src="/local/missing.png"'), m[1].includes('fb-shield')]);
+  assert.deepEqual(cells, [[true, true], [false, true]]);
+});

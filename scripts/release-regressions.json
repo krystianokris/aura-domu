@@ -756,6 +756,11 @@
     "0.20.4 own car picture and language copy of another version": [
       "ev-picture-435.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.20.5 Music Assistant account, logos in the football table, hourly forecast scroll (440, PR 441 443)": [
+      "music-assistant-account-440.test.mjs",
+      "football.test.mjs",
+      "weather-hours-scroll-442.test.mjs"
     ]
   },
   "translationKeys": [

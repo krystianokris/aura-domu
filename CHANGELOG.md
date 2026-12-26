@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.5
+
+- **Favourites of your Music Assistant account (#440):** enter your Music Assistant username in Settings → Devices → Music Assistant account, and the media library shows the favourites of that account. Aura checks the name first and tells you when Music Assistant does not know it. Without a choice the list stays as before.
+- **Team logos in the football table (#438, PR #441):** when you choose logos from the integration, the table now shows them too. A team without a logo keeps its shield.
+- **Hourly forecast (#442, PR #443):** it no longer jumps back to the start when the weather updates, and it keeps the keyboard focus.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.20.4
 
 - **Your own car picture (#435):** choose it for each car in Settings → Energy → Car picture. Use a file from the `www` folder of Home Assistant, for example `/local/car.png`. Default brings back Aura's drawing. Own pictures now also stay visible in the dark theme.

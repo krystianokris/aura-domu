@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.20.4
+// Aura domu — karta Home Assistanta · v0.20.5
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.20.4 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.20.5 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -956,6 +956,10 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #settings .tile :is(.mini,.preset,.modes,.device-actions,input,select)+:is(.modes,.device-actions){margin-top:10px}
 #settings .tile :is(input,select)+:is(.mini,.preset){margin-top:10px}
 #settings .tile .own-path .mini{margin-top:0;min-height:40px}
+#settings .tile .ma-user-form{flex-wrap:wrap}
+#settings .tile .ma-user-form input{flex:1 1 180px;max-width:320px}
+#settings .tile .ma-user-form+.note-line{margin:10px 0 0}
+#settings .tile .ma-user-form+.note-line:empty{margin:0}
 #settings .tile .card-list+*{margin-top:12px}
 #settings .tile :is(.card-list,.tab-toggles) .f1-row{min-width:0;box-sizing:border-box}
 #settings .tile :is(.card-list,.tab-toggles) .f1-row :is(b,small){overflow-wrap:anywhere}
@@ -1303,7 +1307,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .fb-table{display:grid;width:100%}
 .fb-row{display:grid;grid-template-columns:20px 28px minmax(0,1fr) minmax(50px,1.4fr) 28px 34px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent);font-size:14px}
 .fb-row.head{border-top:0;padding:0 0 4px;color:var(--muted);font-size:12px}.fb-row.head b{font-weight:400;color:var(--muted)}
-.fb-row.head + .fb-row{border-top:0}.fb-row.me .nm{color:var(--ink);font-weight:600}.fb-row .n,.fb-row .pl{color:var(--muted);font-variant-numeric:tabular-nums}.fb-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.fb-row.head + .fb-row{border-top:0}.fb-row .cr{display:grid;justify-items:center}.fb-row .fb-logo+.fb-shield{display:none}.fb-row.me .nm{color:var(--ink);font-weight:600}.fb-row .n,.fb-row .pl{color:var(--muted);font-variant-numeric:tabular-nums}.fb-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .fb-row .bar{height:5px;border-radius:5px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}.fb-row .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 70%,transparent),var(--hot))}
 .fb-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fb-fix{display:grid;grid-template-columns:46px 28px minmax(0,1fr) 20px;gap:10px;align-items:center;width:100%;font-size:14px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.fb-fix:first-child{border-top:0}.fb-fix small{color:var(--muted)}.fb-fix:not(.fb-fact)>span:not(.fb-where){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2483,6 +2487,7 @@ const EN = {
   'Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.':'Battery: plus means discharging. Grid: plus means power from the grid. If a sensor counts the other way, tap ⇅.',
   'Kolejność pokoi':'Room order',
   'Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.':'Set the order of rooms on each floor. Saved to your HA account.',
+  'Konto Music Assistant':'Music Assistant account','Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.':'Favourites in the media library will show the list of this account. Enter the username from Music Assistant, it can differ from the one in Home Assistant. Without a choice the list stays as before. Saved to your HA account.','Sprawdzam konto…':'Checking the account…','Ulubione pokazują teraz konto „{name}”.':'Favourites now show the account “{name}”.','Music Assistant nie zna konta „{name}”. Sprawdź nazwę: {path}.':'Music Assistant does not know the account “{name}”. Check the name: {path}.','Nie udało się sprawdzić konta. Sprawdź nazwę i czy Music Assistant działa.':'Could not check the account. Check the name and whether Music Assistant is running.',
   'Obrazek auta':'Car picture','Obrazek na karcie auta na zakładce Energia. Wgraj plik do folderu www w Home Assistant i wpisz jego ścieżkę. Najlepiej auto z boku na przezroczystym tle. Zapis: Twoje konto HA.':'The picture on the car card on the Energy tab. Put the file in the www folder of Home Assistant and enter its path. A side view of the car on a transparent background works best. Saved to your HA account.','Nie znaleziono obrazka. Sprawdź ścieżkę i nazwę pliku.':'Picture not found. Check the path and the file name.',
   'Obrazek na górze':'Picture at the top','Własny obrazek w ciemnym motywie':'Own picture in the dark theme','Wtopiony w tło':'Blended in','Bez zmian':'As it is',
   'Tekst nagłówka':'Header text','Własny tekst':'Custom text','Bez tekstu':'No text','Wpisz tekst nagłówka':'Enter header text',
@@ -3288,6 +3293,9 @@ const cleanEvCharge = v => {
   if (evImageOk(v.image)) out.image = v.image;
   return Object.keys(out).length ? out : undefined;
 };
+// #440: nazwa użytkownika Music Assistant, której ulubione pokazuje biblioteka multimediów
+const maUserOk = v => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= 100 && !/[\u0000-\u001f\u007f]/.test(v);
+const maUserUnknown = error => (error?.translation_key ?? error?.error?.translation_key) === 'invalid_username';
 const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
@@ -3306,6 +3314,7 @@ const PREF_CLEAN = {
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : ['bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
@@ -7047,6 +7056,7 @@ class AuraDomu extends HTMLElement {
       if (btn && !this.press && (!ev.pointerType || ev.pointerType === 'mouse')) { if (btn.dataset.ring === 'orb') this.startAssist(); else this.openRing(btn.dataset.ring,btn.dataset.id,btn.dataset.act === 'room'); }
     });
     this.root.addEventListener('submit', ev => {
+      if (ev.target.matches?.('.ma-user-form')) { ev.preventDefault(); void this.pickMaUser(ev.target.querySelector('.ma-user-name')?.value); return; }
       if (!ev.target.matches('.energy-cost-form')) return;
       ev.preventDefault();
       this.saveEnergyCostConfig(new FormData(ev.target));
@@ -8198,6 +8208,63 @@ class AuraDomu extends HTMLElement {
       types,instance:music ? entry.config_entry_id || entry.device_id : undefined,
     };
   }
+  // #440: konto Music Assistant z Ustawień; akcja bez pola username (starszy HA) działa jak dotąd
+  maUserSupported() {
+    const fields = this._hass?.services?.music_assistant?.get_library?.fields;
+    return Boolean(fields?.username || isObj(fields) && Object.values(fields).some(group=>group?.fields?.username));
+  }
+  maUser() {
+    const name = this.uiPrefs().ma_user;
+    return maUserOk(name) && this.maUserSupported() ? name : '';
+  }
+  maUserUnknownText(name) {
+    return T('Music Assistant nie zna konta „{name}”. Sprawdź nazwę: {path}.',{name,path:[T('Ustawienia'),T('Urządzenia'),T('Konto Music Assistant')].join(' → ')});
+  }
+  maSpeakers() {
+    const {entities = {},states = {}} = this._hass || {};
+    return Object.keys(entities).filter(id=>id.startsWith('media_player.') && entities[id]?.platform === 'music_assistant' && states[id]);
+  }
+  maUserTile() {
+    if (!this.maUserSupported() || !this.maSpeakers().length) return '';
+    const own = this.uiPrefs().ma_user || '', label = escapeHTML(T('Konto Music Assistant')), check = this.maUserCheck?.user === this._hass?.user?.id ? this.maUserCheck : null;
+    return `<article class="tile wide-tile" id="ma-user-settings"><span class="label">${icon('film')}${label}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.'))}</p>
+      <form class="own-path ma-user-form"><input class="ed-input ma-user-name" value="${escapeHTML(check?.name ?? own)}" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${label}"><button type="button" class="mini" data-act="ma-user" aria-pressed="${Boolean(own)}">${escapeHTML(T('Użyj'))}</button>${own ? `<button type="button" class="mini" data-act="ma-user-reset">${escapeHTML(T('Domyślne'))}</button>` : ''}</form>
+      <p class="note-line" role="status">${escapeHTML(check?.text || '')}</p></div></article>`;
+  }
+  setMaUser(name) {
+    this.maUserCheck = null;
+    this.setPrefs(p=>{ if (name) p.ui.ma_user = name; else delete p.ui.ma_user; });
+  }
+  // zapis dopiero, gdy Music Assistant zna to konto: literówka nie psuje ulubionych
+  async pickMaUser(value) {
+    const name = String(value ?? '').trim();
+    if (!name) { this.setMaUser(''); return; }
+    if (!maUserOk(name) || this.maUserCheck?.pending || !this.maUserSupported()) return;
+    const hass = this._hass, user = hass.user?.id, connection = hass.connection;
+    const check = this.maUserCheck = {name,user,pending:true,text:T('Sprawdzam konto…')};
+    this.queue();
+    let results = [];
+    try {
+      const ids = this.maSpeakers();
+      const registry = await hass.callWS({type:'config/entity_registry/get_entries',entity_ids:ids});
+      const entries = [...new Set(ids.map(id=>registry?.[id]?.config_entry_id).filter(x=>typeof x === 'string' && x))];
+      results = await Promise.allSettled(entries.map(entry=>hass.callWS({type:'call_service',domain:'music_assistant',service:'get_library',
+        service_data:{config_entry_id:entry,media_type:'playlist',favorite:true,limit:1,offset:0,username:name},return_response:true})));
+    } catch {
+      // bez listy głośników nie da się sprawdzić konta
+    }
+    if (this.maUserCheck !== check) return;
+    if (user !== this._hass?.user?.id || connection !== this._hass?.connection) { this.maUserCheck = null; this.queue(); return; }
+    if (results.some(r=>r.status === 'fulfilled')) {
+      this.setMaUser(name);
+      this.toast(T('Ulubione pokazują teraz konto „{name}”.',{name}));
+      return;
+    }
+    const text = results.some(r=>maUserUnknown(r.reason)) ? this.maUserUnknownText(name) : T('Nie udało się sprawdzić konta. Sprawdź nazwę i czy Music Assistant działa.');
+    this.maUserCheck = {name,user,text};
+    this.toast(text);
+    this.queue();
+  }
   playerLibraryCurrent(player,library,row = this.playerRow(player.id),features = this.playerLibraryFeatures(row)) {
     return this.player === player && player.library === library && player.id === library.id &&
       library.user === this._hass?.user?.id && library.connection === this._hass?.connection &&
@@ -8326,10 +8393,11 @@ class AuraDomu extends HTMLElement {
     const offset = page ? library.offset + size : 0;
     const mediaType = features.types.includes(value) ? value : library.mediaType || features.types[0];
     const queue = mode === 'queue', favourites = mode === 'favourites';
+    const maUser = favourites ? this.maUser() : '';
     const domain = queue || favourites ? 'music_assistant' : 'media_player';
     const service = queue ? 'get_queue' : favourites ? 'get_library' : mode+'_media';
     const data = mode === 'search' ? {search_query:query} : queue ? (features.queuePages ? {limit:size,...(offset ? {offset} : {})} : {})
-      : favourites ? {config_entry_id:features.favourites,media_type:mediaType,favorite:true,limit:size,offset}
+      : favourites ? {config_entry_id:features.favourites,media_type:mediaType,favorite:true,limit:size,offset,...(maUser ? {username:maUser} : {})}
       : node ? {media_content_id:node.id,media_content_type:node.type} : {};
     const serviceAvailable = this._hass.services?.[domain]?.[service];
     const signature = JSON.stringify([mode,data]);
@@ -8361,7 +8429,7 @@ class AuraDomu extends HTMLElement {
       if (current()) {
         const code = String(error?.error?.code ?? error?.code ?? error?.status ?? '').toLowerCase();
         if (['unauthorized','forbidden','permission_denied','access_denied','401','403'].includes(code)) this.closePlayer();
-        else Object.assign(library,{title:'',error:true});
+        else Object.assign(library,{title:'',error:maUser && maUserUnknown(error) ? this.maUserUnknownText(maUser) : true});
       }
     } finally {
       if (current()) {
@@ -8410,7 +8478,7 @@ class AuraDomu extends HTMLElement {
       ${features.play && item.canPlay ? button('play','Graj',i,null,item.title) : ''}
       ${features.enqueue && item.canPlay ? button('next','Odtwórz jako następny',i,null,item.title)+button('add','Dodaj do kolejki',i,null,item.title) : ''}
       ${features.jump && item.queueId && !item.current ? button('jump','Graj',i,null,item.title) : ''}</div></li>`).join('');
-    const message = library.request || library.resolving && !library.mode ? T('Wczytywanie multimediów…') : library.error ? T('Nie udało się wczytać multimediów.')
+    const message = library.request || library.resolving && !library.mode ? T('Wczytywanie multimediów…') : typeof library.error === 'string' ? library.error : library.error ? T('Nie udało się wczytać multimediów.')
       : !library.mode ? T('Ten odtwarzacz nie udostępnia biblioteki multimediów.') : library.loaded && !items ? T('Brak danych') : '';
     update(results,`${filters}<div class="mp-library-tools">${library.mode === 'browse' && library.path.length ? button('back','Wstecz') : ''}
       ${library.mode === 'queue' && !library.request ? button('refresh','Odśwież') : ''}</div>
@@ -17157,7 +17225,7 @@ class AuraDomu extends HTMLElement {
     if (table.length) {
       const at = mine ? table.indexOf(mine) : 0, from = Math.max(0,Math.min(at - 1,table.length - 3)), rows = this.fbTableAll ? table : table.slice(from,from + 3), max = table[0].points || 1;
       tableTile = tile('trophy',T('Tabela – {n}',{n:m.leagueName || T('liga')}),'',spoil ? muted('Tabela ukryta, bo tryb bez spoilerów jest włączony.')
-        : `<div class="fb-table"><div class="fb-row head"><span></span><span></span><span></span><span></span><span>${T('M')}</span><b>${T('Pkt')}</b></div>${rows.map(x=>`<div class="fb-row${x === mine ? ' me' : ''}"><span class="n">${x.rank}</span>${this.fbCrest({name:x.name,abbr:x.abbr || abbrOf(x.name),logo:x.logo},26)}<span class="nm">${escapeHTML(x.name)}</span><span class="bar"><i style="width:${Math.round(x.points / max * 100)}%"></i></span><span class="pl">${escapeHTML(String(x.played))}</span><b>${x.points}</b></div>`).join('')}</div>
+        : `<div class="fb-table"><div class="fb-row head"><span></span><span></span><span></span><span></span><span>${T('M')}</span><b>${T('Pkt')}</b></div>${rows.map(x=>`<div class="fb-row${x === mine ? ' me' : ''}"><span class="n">${x.rank}</span><span class="cr">${x.logo && this.footballPrefs().crest === 'logo' ? this.fbCrest({logo:x.logo},26) : ''}${this.fbCrest({name:x.name,abbr:x.abbr || abbrOf(x.name)},26)}</span><span class="nm">${escapeHTML(x.name)}</span><span class="bar"><i style="width:${Math.round(x.points / max * 100)}%"></i></span><span class="pl">${escapeHTML(String(x.played))}</span><b>${x.points}</b></div>`).join('')}</div>
         ${table.length > 3 ? `<div class="device-actions"><button class="mini" data-act="fb-table">${T(this.fbTableAll ? 'Pokaż mniej' : 'Cała tabela')}</button></div>` : ''}`,'wide');
     }
     // ostatnie mecze ulubionej drużyny i terminarz
@@ -19899,7 +19967,7 @@ class AuraDomu extends HTMLElement {
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
-    const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
+    const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
     const diagnostics = tile('settings','Diagnostyka konfiguracji',`<p class="note-line">${escapeHTML(T('Wyniki na podstawie danych widocznych dla tego konta.'))}</p>
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
@@ -21634,6 +21702,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'cam-move') void this.camMove(id,button.dataset.val);
     if (act === 'cam-preset') void this.camPreset(id,Number(button.dataset.val));
     if (act === 'ev-pic') this.pickEvImage(id,String([...this.shadowRoot.querySelectorAll('.ev-pic-path')].find(x=>x.dataset.id === id)?.value || '').trim());
+    if (act === 'ma-user') void this.pickMaUser(this.$('.ma-user-name')?.value);
+    if (act === 'ma-user-reset') this.setMaUser('');
     if (act === 'ev-pic-reset') this.setEvImage(id,'');
     if (act === 'ptz-cam') { this.ptzCam = id; this.queue(); }
     if (act === 'ptz-split') this.setCamPtz(id,o=>{ if (button.dataset.val === 'yes') o.split = true; else delete o.split; });
@@ -21969,7 +22039,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.20.4 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.20.5 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
