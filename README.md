@@ -44,7 +44,7 @@
 | **Built for every screen** | Responsive layouts, built-in full-screen mode and five screensaver styles for wall tablets. |
 | **A distinctive visual experience** | Animated illustrations, live weather scenes, a home mood orb and automatic light and dark themes. |
 | **Personalisation that follows you** | Device customisations and custom tabs follow your Home Assistant account; screen-specific preferences stay on each device. |
-| **Open to everyone** | Free and open source, with 17 interface languages. |
+| **Open to everyone** | Free and open source, with 19 interface languages. |
 
 ## Get started
 
@@ -54,10 +54,10 @@ If Aura is useful to you, consider [giving the project a star](https://github.co
 
 A soft neumorphic look, light and dark theme, drawn scenes instead of photos, and tiles that rise out of concave dimples when you open a tab. Works on a desktop, a wall tablet and a phone.
 
-> **Beta: new features arrive often.** The interface is in **English, Polish, German, Romanian, Dutch, French, Czech, Swedish, Italian, Greek, Danish, Thai, Slovak, Russian, Portuguese, Spanish, Hungarian and Ukrainian**. It follows the language of your Home Assistant profile and uses English if that language is not available. You can also set `language: en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu` or `uk`, or choose a language on each device in **Settings**. Want to add yours? See the [translation guide](i18n/README.md). Room and device names come from your own Home Assistant areas and entities. Feedback and ideas are very welcome: [report a bug or suggest a change](../../issues/new/choose).
+> **Beta: new features arrive often.** The interface is in **English, Polish, German, Romanian, Dutch, French, Czech, Swedish, Italian, Greek, Danish, Thai, Slovak, Russian, Portuguese, Spanish, Hungarian, Ukrainian and Bulgarian**. It follows the language of your Home Assistant profile and uses English if that language is not available. You can also set `language: en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu`, `uk` or `bg`, or choose a language on each device in **Settings**. Want to add yours? See the [translation guide](i18n/README.md). Room and device names come from your own Home Assistant areas and entities. Feedback and ideas are very welcome: [report a bug or suggest a change](../../issues/new/choose).
 
 ## Contents
-[Features](#features) · [Installation](#installation) · [Zero-config start](#zero-config-start) · [Configuration](#configuration) · [Options](#all-options) · [Full screen](#full-screen-dashboard) · [FAQ](#faq)
+[Features](#features) · [Installation](#installation) · [Zero-config start](#zero-config-start) · [Configuration](#configuration) · [Options](#all-options) · [Full screen](#full-screen-dashboard) · [Short guides](docs/GUIDES.md) · [FAQ](#faq)
 
 ## Features
 
@@ -181,7 +181,7 @@ Set up and authenticate media sources or Music Assistant in Home Assistant. Aura
 Create up to five personal tabs in **Settings → Menu tabs → Add tab**. Choose a name, icon and optional header picture, then add and arrange entity tiles through Customise. Use them for a garden, workshop, favourite devices or any other collection of entities. Custom tabs are saved to your Home Assistant account. See [Change devices without YAML](#change-devices-without-yaml) for details.
 
 ### Settings
-Theme (light, dark, automatic — light from sunrise, dark after sunset), **language** (one list: same as Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar, Українська), **animations** (always, stop after 2 min without touch, off), **show / hide tabs** (remembered on each device, like the theme; set `hidden_tabs` for a default everywhere), a **ready-made configuration** to copy, a **settings backup** (copy to clipboard or save as a `.json` file, restore from text or file; Home Assistant backups include these settings too), and a link to Home Assistant settings.
+Theme (light, dark, automatic — light from sunrise, dark after sunset), **language** (one list: same as Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar, Українська, Български), **animations** (always, stop after 2 min without touch, off), **show / hide tabs** (remembered on each device, like the theme; set `hidden_tabs` for a default everywhere), a **ready-made configuration** to copy, a **settings backup** (copy to clipboard or save as a `.json` file, restore from text or file; Home Assistant backups include these settings too), and a link to Home Assistant settings.
 
 ![Settings](docs/screenshots/settings.webp)
 
@@ -251,11 +251,13 @@ All users of the same dashboard share the definitions. Admins can edit, remove, 
 
 If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
 
-**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and your layout is not saved before that. The size of the picture at the top is a setting of this device and applies right away.
+**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and your layout is not saved before that. The size of the picture at the top is a setting of this device and applies right away. [Short guide with picture](docs/GUIDES.md#edit-a-page)
 
 **Section ordering.** Customise lets you move and reset sections independently on Rooms, Covers, Media, Climate and Security. Section order is saved to your HA account without changing Home, individual tile order or YAML. Security section visibility remains specific to each device.
 
 **Buttons on the camera.** **Settings → Devices → Buttons on the camera** puts up to 3 buttons for a gate, door or garage (`button`, `input_button`, `script`, `switch`, `lock`, `cover`) under the camera picture and in its live window. A tap only asks, the second tap sends the command.
+
+**Camera on the full screen.** Tap the picture in the camera window to fill the screen. Tap again, or use × or Esc, to go back. [Short guide with picture](docs/GUIDES.md#camera-on-the-full-screen)
 
 **Own tabs.** **Settings → Menu tabs → Add tab** creates an empty tab with your own name and icon (up to 5, none by default). Open it, tap the gear and add tiles for any entity with **Add tile**. Aura sorts them by type and uses its usual tiles: lights with dimmer, switches, blinds and gates with their buttons, thermostats, media, scenes and scripts with one-tap start, sensors and cameras. Arrows change the order, **Remove** takes a tile away. Icons: the Aura icons, about 110 Home Assistant icons with a search, any MDI icon by name (`mdi:flower-tulip`) or an own picture from the HA `www` folder (`/local/…`). The picture on top can be one of the Aura pictures, none, or an own picture. Name, icon, picture and tiles are saved in your HA account in a section of their own, so they survive updates, a new device or a cleared browser cache. The button next to the tab in Settings renames it, changes icon and picture or deletes it.
 
@@ -377,7 +379,7 @@ rooms:
 | `persons_address` | `true` shows the street and town on the People cards. Off by default; also in Settings → Home and household. |
 | `persons_since` | `true` adds since when a person is in their zone to the People cards (*Away since 08:25*). Off by default. |
 | `people` | Household members for the Home chip (*At home 3/4*) and the Security tab; default: every `person.*`; `people: false` hides them. |
-| `language` | `en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es` or `hu`. Default: the language of your HA profile, or `en` if it is not available. A choice made in **Settings → Language** on a device wins over this. |
+| `language` | `en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu`, `uk` or `bg`. Default: the language of your HA profile, or `en` if it is not available. A choice made in **Settings → Language** on a device wins over this. |
 | `labels` | Optional translations for your own names and descriptions. For example, `labels: {en: {Salon: Living room}}`. Use the exact original text as the key. Missing labels keep the original name. |
 | `load_font` | `false` disables the bundled Inter Tight font; Aura then uses the system font. The font is loaded from your Home Assistant, never from Google. |
 

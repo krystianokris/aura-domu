@@ -44,7 +44,7 @@
 | **Na każdy ekran** | Układ dopasowuje się do komputera, tabletu i telefonu. Wbudowany tryb pełnoekranowy oraz pięć stylów wygaszacza sprawdzają się na tabletach ściennych. |
 | **Wyjątkowy wygląd** | Animowane ilustracje, sceny pogodowe, kula nastroju domu oraz automatyczne jasne i ciemne motywy. |
 | **Twoje ustawienia na różnych urządzeniach** | Dostosowania urządzeń i własne zakładki są zapisane na koncie Home Assistanta, a ustawienia ekranu pozostają lokalne. |
-| **Dostępna dla wszystkich** | Projekt darmowy i open source, z interfejsem w 17 językach. |
+| **Dostępna dla wszystkich** | Projekt darmowy i open source, z interfejsem w 19 językach. |
 
 ## Pierwsze kroki
 
@@ -54,7 +54,7 @@ Jeśli Aura domu Ci się przydaje, możesz [dodać gwiazdkę na GitHubie](https:
 
 Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sceny zamiast zdjęć i kafelki, które przy wejściu na zakładkę wyłaniają się z wklęsłych dołków. Działa na komputerze, tablecie na ścianie i telefonie.
 
-> **Wersja beta, nowe funkcje pojawiają się często.** Czekam na opinie i pomysły — [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Interfejs jest **po polsku, angielsku, niemiecku, rumuńsku, holendersku, francusku, czesku, szwedzku, włosku, grecku, duńsku, tajsku, słowacku, rosyjsku, portugalsku, hiszpańsku, węgiersku i ukraińsku**. Karta bierze język z profilu użytkownika HA, a gdy nie jest dostępny, używa angielskiego. Możesz też ustawić `language: pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu` albo `uk` lub wybrać język na danym urządzeniu w **Ustawieniach**. Chcesz dodać swój język? Zobacz [przewodnik dla tłumaczy](i18n/README.md) (po angielsku).
+> **Wersja beta, nowe funkcje pojawiają się często.** Czekam na opinie i pomysły — [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Interfejs jest **po polsku, angielsku, niemiecku, rumuńsku, holendersku, francusku, czesku, szwedzku, włosku, grecku, duńsku, tajsku, słowacku, rosyjsku, portugalsku, hiszpańsku, węgiersku, ukraińsku i bułgarsku**. Karta bierze język z profilu użytkownika HA, a gdy nie jest dostępny, używa angielskiego. Możesz też ustawić `language: pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu`, `uk` albo `bg` lub wybrać język na danym urządzeniu w **Ustawieniach**. Chcesz dodać swój język? Zobacz [przewodnik dla tłumaczy](i18n/README.md) (po angielsku).
 
 ## Spis treści
 [Co potrafi](#co-potrafi) · [Instalacja](#instalacja) · [Start bez konfiguracji](#start-bez-konfiguracji) · [Konfiguracja](#konfiguracja) · [Opcje](#wszystkie-opcje) · [Pełny ekran](#pulpit-na-cały-ekran) · [FAQ](#faq)
@@ -180,7 +180,7 @@ Osobna zakładka Multimedia z oknem odtwarzacza dla obsługiwanych głośników,
 W **Ustawienia → Zakładki w menu → Dodaj zakładkę** utworzysz do pięciu własnych zakładek. Możesz nadać im nazwę, ikonę i opcjonalny obrazek nagłówka, a następnie dodawać i układać kafelki encji w trybie Dostosuj. Przydadzą się do ogrodu, warsztatu czy ulubionych urządzeń. Własne zakładki zapisują się na koncie Home Assistanta. Szczegóły znajdziesz w sekcji [Zmiana urządzeń bez YAML](#zmiana-urządzeń-bez-yaml).
 
 ### Ustawienia
-Motyw (jasny, ciemny, automatyczny — jasny od wschodu słońca, ciemny po zachodzie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar, Українська), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania, **kopia ustawień** (do schowka albo jako plik `.json`, wczytanie z tekstu lub z pliku; kopia zapasowa Home Assistanta też je zawiera) i wejście do ustawień Home Assistanta.
+Motyw (jasny, ciemny, automatyczny — jasny od wschodu słońca, ciemny po zachodzie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar, Українська, Български), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania, **kopia ustawień** (do schowka albo jako plik `.json`, wczytanie z tekstu lub z pliku; kopia zapasowa Home Assistanta też je zawiera) i wejście do ustawień Home Assistanta.
 
 ![Ustawienia](docs/screenshots/settings.webp)
 
@@ -257,11 +257,13 @@ Potem zostaje tylko poprawić nazwy, dopisać urządzenia (pralka, drukarka, kuw
 
 Jeśli Aura źle rozpozna urządzenie, użyj **Dostosuj** w jego pokoju albo znajdź je w **Ustawienia → Urządzenia w Aura**. Możesz zmienić nazwę, kategorię i pokój albo ukryć urządzenie. Nic nie zmienia się w Home Assistancie. Zmiany zapisują się na Twoim koncie użytkownika HA i działają na wszystkich Twoich urządzeniach.
 
-**Edycja strony.** Stuknij trybik na dowolnej stronie. Przeciągnij kafelek za uchwyt albo stuknij go, aby go przesunąć, ukryć lub zmienić na pasku na dole. Cofnij, Ponów i **Anuluj** działają, dopóki nie stukniesz **Zakończ**; wcześniej układ nie jest zapisywany. Rozmiar obrazu u góry to ustawienie tego urządzenia i działa od razu.
+**Edycja strony.** Stuknij trybik na dowolnej stronie. Przeciągnij kafelek za uchwyt albo stuknij go, aby go przesunąć, ukryć lub zmienić na pasku na dole. Cofnij, Ponów i **Anuluj** działają, dopóki nie stukniesz **Zakończ**; wcześniej układ nie jest zapisywany. Rozmiar obrazu u góry to ustawienie tego urządzenia i działa od razu. [Krótki poradnik ze zdjęciem (po angielsku)](docs/GUIDES.md#edit-a-page)
 
 **Kolejność sekcji.** W trybie Dostosuj możesz niezależnie przesuwać i resetować sekcje na zakładkach Pokoje, Rolety, Multimedia, Klimat i Ochrona. Kolejność sekcji zapisuje się na Twoim koncie HA bez zmieniania Domu, kolejności pojedynczych kafelków ani YAML. Widoczność sekcji Ochrony pozostaje osobna dla każdego urządzenia.
 
 **Przyciski przy kamerze.** **Ustawienia → Urządzenia → Przyciski przy kamerze**: do 3 przycisków bramy, furtki albo garażu (`button`, `input_button`, `script`, `switch`, `lock`, `cover`) pod obrazem kamery i w jej oknie na żywo. Pierwsze stuknięcie tylko pyta, drugie wysyła polecenie.
+
+**Kamera na pełnym ekranie.** Stuknij obraz w oknie kamery, aby wypełnił ekran. Stuknij ponownie albo użyj × lub Esc, aby wrócić. [Krótki poradnik ze zdjęciem (po angielsku)](docs/GUIDES.md#camera-on-the-full-screen)
 
 **Własne zakładki.** **Ustawienia → Zakładki w menu → Dodaj zakładkę** tworzy pustą zakładkę z własną nazwą i ikoną (najwyżej 5, domyślnie żadnej). Otwórz ją, stuknij koło zębate i dodaj kafelki dowolnych encji przez **Dodaj kafelek**. Aura układa je według rodzaju i używa zwykłych kafelków: światła ze ściemniaczem, przełączniki, rolety i bramy z przyciskami, termostaty, multimedia, sceny i skrypty uruchamiane jednym stuknięciem, czujniki i kamery. Strzałki zmieniają kolejność, **Usuń** zabiera kafelek. Ikony: ikony Aury, około 110 ikon Home Assistanta z wyszukiwaniem, dowolna ikona MDI po nazwie (`mdi:flower-tulip`) albo własny obrazek z folderu `www` w HA (`/local/…`). Obrazek na górze: jeden z obrazków Aury, brak albo własny. Nazwa, ikona, obrazek i kafelki zapisują się na Twoim koncie HA w osobnej sekcji, więc przetrwają aktualizacje, nowe urządzenie i wyczyszczenie pamięci przeglądarki. Przycisk obok zakładki w Ustawieniach zmienia nazwę, ikonę, obrazek albo ją usuwa.
 
@@ -384,7 +386,7 @@ Więcej przykładów:
 | `persons_address` | `true` pokazuje ulicę i miasto na kartach Osób. Domyślnie wyłączone; także w Ustawienia → Dom i domownicy. |
 | `persons_since` | `true` dopisuje na kartach Osób, od kiedy osoba jest w danej strefie (*Poza domem od 08:25*). Domyślnie wyłączone. |
 | `people` | Domownicy do chipu na ekranie Dom (*W domu 3/4*) i na zakładce Ochrona; domyślnie wszystkie `person.*`; `people: false` je ukrywa. |
-| `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es` albo `hu`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
+| `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu`, `uk` albo `bg`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
 | `labels` | Opcjonalne tłumaczenia własnych nazw i opisów, np. `labels: {en: {Salon: Living room}}`. Kluczem jest dokładny oryginalny napis. Bez wpisu karta pokazuje oryginał. |
 | `load_font` | `false` wyłącza dołączoną czcionkę Inter Tight; Aura używa wtedy czcionki systemowej. Czcionka wczytuje się z Twojego Home Assistanta, nigdy z Google. |
 
