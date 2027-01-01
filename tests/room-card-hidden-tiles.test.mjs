@@ -50,3 +50,19 @@ test('a room with every tile hidden does not say that there is no reading', () =
   tabs(c, {'room-grid:lights:salon':{hide:['entity:light.main','entity:light.led']}, 'room-grid:covers:salon':{hide:['entity:cover.a']}, 'room-grid:climate:salon':{hide:['entity:climate.a']}});
   assert.doesNotMatch(c.roomStatus(room(c)).text, /Brak odczytu|świat|Zgaszone/);
 });
+
+test('the lights of the whole home leave it out too: the window with all lights and “Turn all off”', async () => {
+  const c = home();
+  tabs(c, {'room-grid:lights:salon':{hide:['entity:light.led']}});
+  assert.deepEqual(ids(c.homeLights(c.getModel().rows)), ['light.main']);
+  assert.doesNotMatch(c.lightsListHTML(), /light\.led/);
+  await c.allOff();
+  assert.equal(c.calls.length, 0);
+});
+
+test('a tile hidden earlier in another section (a socket that is now a light) still counts', () => {
+  const c = home();
+  tabs(c, {'room-grid:sockets:salon':{hide:['entity:light.led']}});
+  assert.equal(c.roomStatus(room(c)).on, 1);
+  assert.deepEqual(ids(c.homeLights(c.getModel().rows)).sort(), ['light.led','light.main']);
+});
