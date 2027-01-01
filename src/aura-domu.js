@@ -10015,16 +10015,17 @@ class AuraDomu extends HTMLElement {
     return row.domain === 'light' && (Array.isArray(modes) && modes.length ? modes.some(m=>m !== 'onoff' && m !== 'unknown') : row.attrs.brightness != null);
   }
   ringShades(room) {
-    const seen = new Set();
+    const seen = this.roomHiddenTiles(room);
     return listOf(room.cfg?.covers).map(item=>({item,row:this.row(item.entity)}))
       .filter(({item,row})=>available(row) && !row.hidden && !seen.has(row.id) && this.coverKindOf(row,item) === 'shade' && seen.add(row.id)).map(({row})=>row);
   }
   // termostaty, którym można teraz zmienić temperaturę; zwykły termostat ma pierwszeństwo przed klimatyzacją
   ringClimates(room) {
     const rows = room.cfg ? listOf(room.cfg.climate).map(i=>this.row(i.entity)) : room.rows.filter(r=>r.domain === 'climate' && !r.hrv);
+    const hidden = this.roomHiddenTiles(room);
     const list = rows.filter(r=>{
       const sf = Number(r?.attrs.supported_features);
-      return available(r) && !r.hidden && r.domain === 'climate' && r.state !== 'off' && r.attrs.temperature != null && Number.isFinite(Number(r.attrs.temperature)) && (!sf || (sf & 1) > 0);
+      return available(r) && !r.hidden && !hidden.has(r.id) && r.domain === 'climate' && r.state !== 'off' && r.attrs.temperature != null && Number.isFinite(Number(r.attrs.temperature)) && (!sf || (sf & 1) > 0);
     });
     return [...list.filter(r=>!this.isAC(r)),...list.filter(r=>this.isAC(r))];
   }
@@ -12010,7 +12011,28 @@ class AuraDomu extends HTMLElement {
       ${p.mode === 'selected' ? `<p class="note-line">${T('Pomieszczenie pominięte w średniej zostaje widoczne w Pokojach i w Klimacie.')}</p>` : ''}
       <div class="device-rows"><div><span>${T('Teraz')}</span><b>${escapeHTML(now)}</b></div></div></div></article>`;
   }
-  roomLights(room) { return room.rows.filter(row=>(!room.lightIds || room.lightIds.has(row.id)) && this.isLight(row) && available(row)); }
+  // entities whose tile is hidden on the page of this room (Customise), alone or with its header:
+  // the room card, the floor line and the buttons for the whole room leave them alone
+  roomHiddenTiles(room) {
+    const out = new Set(), all = this.uiPrefs().tab_tiles;
+    if (!all) return out;
+    for (const section of ['lights','fans','sockets','climate','covers','other']) {
+      const tab = roomGridKey(room.id,section), hide = all[tab]?.hide;
+      if (!Array.isArray(hide) || !hide.length) continue;
+      let keys = hide;
+      if (hide.some(key=>String(key).startsWith('sep:'))) {
+        const items = room.cfg ? this.roomTileSections(room).find(s=>s.id === section).items : [];
+        const groups = this.roomTileGroups(this.tabCustom(tab),items.map(item=>`entity:${item.entity}`));
+        keys = [...hide,...groups.flatMap(g=>g.sep && hide.includes(`sep:${g.sep.id}`) ? g.keys : [])];
+      }
+      for (const key of keys) if (String(key).startsWith('entity:')) out.add(key.slice(7));
+    }
+    return out;
+  }
+  roomLights(room) {
+    const hidden = this.roomHiddenTiles(room);
+    return room.rows.filter(row=>(!room.lightIds || room.lightIds.has(row.id)) && !hidden.has(row.id) && this.isLight(row) && available(row));
+  }
 
   // waluta cen prądu: ręczny wybór z Ustawień, inaczej waluta z Home Assistant (Ustawienia → System → Ogólne)
   haCurrency() { const x = String(this._hass?.config?.currency || '').trim().toUpperCase(); return /^[A-Z]{3}$/.test(x) ? x : 'EUR'; }
@@ -12720,7 +12742,8 @@ class AuraDomu extends HTMLElement {
       status.push(st ? `${name}: ${this.stateText(st)}` : name);
     }
     // pokój ma urządzenia, ale chwilowo nic nie odpowiada (np. bramka po aktualizacji): „brak odczytu”; pusty pokój (#94) nie brzmi jak błąd
-    const silent = room.cfg && (room.cfg.temperature || room.cfg.humidity || listOf(room.cfg.lights).length || listOf(room.cfg.covers).length || listOf(room.cfg.climate).length);
+    const hidden = this.roomHiddenTiles(room), any = list=>listOf(list).some(item=>!hidden.has(item.entity));
+    const silent = room.cfg && (room.cfg.temperature || room.cfg.humidity || any(room.cfg.lights) || any(room.cfg.covers) || any(room.cfg.climate));
     const count = n => plN(n,'encja','encje','encji'), others = room.cfg && !silent && !status.length ? this.roomOthers(room) : 0;
     return {lights,on,text:status.join(' · ') || (!room.cfg ? count(room.rows.length) : silent ? T('Brak odczytu') : others ? count(others) : T('Gotowy na pierwsze urządzenie'))};
   }
