@@ -1093,6 +1093,24 @@
     ],
     "0.47.0 long waste names on the screensaver": [
       "kiosk-screensaver.test.mjs"
+    ],
+    "0.48.0 robot vacuum and lawn mower error reason": [
+      "vacuum-error.test.mjs"
+    ],
+    "0.48.0 back button on phones closes open windows": [
+      "mobile-back-button.test.mjs"
+    ],
+    "0.48.0 watering state on the room tile": [
+      "watering-room-tile.test.mjs"
+    ],
+    "0.48.0 heating plan presets comfort and eco": [
+      "heating-plan-presets-512.test.mjs"
+    ],
+    "0.48.0 notice list item path": [
+      "notice-path-513.test.mjs"
+    ],
+    "0.48.0 unavailable battery sensors in battery list": [
+      "battery-list-unavailable-514.test.mjs"
     ]
   },
   "translationKeys": [
