@@ -3602,7 +3602,7 @@ const cleanOwnTab = t => {
 // bundle45 test builds kept own tabs in ui.own_tabs / ui.tab_tiles: still readable, moved to `own` on load
 const cleanOwnTabs = v => isObj(v) ? Object.fromEntries(OWN_TABS.filter(k=>isObj(v[k])).map(k=>[k,v[k]])) : undefined;
 const MENU_LINK_MAX = 8;
-const menuLinkPathOk = v => typeof v === 'string' && /^\/[^\s\u0000-\u001f]{0,159}$/.test(v.trim());
+const menuLinkPathOk = v => typeof v === 'string' && /^\/(?!\/)[^\s\u0000-\u001f]{0,159}$/.test(v.trim());
 const cleanMenuLink = x => {
   if (!isObj(x)) return undefined;
   const name = typeof x.name === 'string' ? x.name.trim().slice(0,24) : '', path = typeof x.path === 'string' ? x.path.trim() : '';

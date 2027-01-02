@@ -33,7 +33,7 @@ test('a JSON list in the state works too, and the path is escaped', () => {
 });
 
 test('without a path, or with a wrong one, the notice looks as before', () => {
-  const bad = [undefined, null, '', 'lovelace/x', 'https://example.com', 'javascript:alert(1)', '/with space', 42, ['/x'], {a:1}, `/${'x'.repeat(160)}`];
+  const bad = [undefined, null, '', 'lovelace/x', '//example.com/x', 'https://example.com', 'javascript:alert(1)', '/with space', 42, ['/x'], {a:1}, `/${'x'.repeat(160)}`];
   for (const path of bad) {
     const c = setup([{title:'Gate open', path}]), list = own(c);
     assert.equal(list.length, 1);

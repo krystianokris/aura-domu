@@ -5,6 +5,9 @@
 - **Back button on phones:** pressing Back while a window, picker, player, ring menu, camera full screen or expanded bottom menu is open now closes the topmost one and keeps the current page. Closing with X removes the extra history step cleanly.
 - **Room tile with watering:** a room such as Garden no longer shows the card title "Watering" when nothing is watering. It shows the active zone or program while watering, and "Not watering" or the normal room status when idle.
 - **Robot vacuum and lawn mower:** when the robot stops with an error, its tile says why, for example that the clean water tank is empty. It works with every robot that gives the reason to Home Assistant.
+- **Heating plan:** new optional **Presets instead of temperatures** mode (off by default) for thermostats that offer both `comfort` and `eco` presets, such as Versatile Thermostat; thermostats without both presets keep the plan temperatures.
+- **Notices:** items in a list sensor can now include a `path` (starting with `/`) to show a **Show** button that opens that Home Assistant page.
+- **Battery list:** devices whose battery sensor is `unavailable` or `unknown` now appear at the end of the battery list as "Unavailable" without counting as low batteries.
 
 ## 0.47.0
 

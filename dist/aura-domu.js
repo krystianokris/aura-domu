@@ -1002,6 +1002,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .bat-line{display:flex;align-items:center;gap:10px}
 .bat-line>svg{width:20px;height:20px;flex:none;color:var(--bad)}
 .bat-line[data-warn=false]>svg{color:var(--good)}
+.bat-line[data-lost=true]>svg{color:var(--muted)}
 .bat-line>span{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}
 .bat-line small{color:var(--muted)}
 .bat-line[data-muted=true]>svg,.bat-line[data-muted=true]>span{opacity:.55}
@@ -2663,6 +2664,7 @@ const EN = {
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje. Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once. Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
   'Te godziny się łączą. Ciepło będzie: {r}.':'These hours join together. Warm will be: {r}.','Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The plan automation was changed in Home Assistant. Saving from Aura will replace those changes.','Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.':'The plan automation was changed in Home Assistant. Deleting the plan removes it together with those changes.','Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.':'The list of thermostats changed, but the plan automation was edited in Home Assistant, so Aura leaves it alone. Save the plan in Aura to replace it.','Zastąp zmiany':'Replace changes','Usuń mimo to':'Delete anyway','Nie udało się usunąć planu w Home Assistant.':'Could not delete the plan in Home Assistant.','Nie udało się zaktualizować planu w Home Assistant.':'Could not update the plan in Home Assistant.','Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.':'Plan saved, but an unused room Schedule was left in Home Assistant.',
   'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
+  'Presety zamiast temperatur':'Presets instead of temperatures','Ciepło włącza preset Komfort, a Oszczędnie preset Eco. Temperatury są wtedy w termostacie.':'Warm sets the preset Comfort, and Save sets Eco. The temperatures are then in the thermostat.','Bez tych presetów, więc z temperaturą: {r}':'Without these presets, so with a temperature: {r}','{a}: preset Komfort, poza tym Eco':'{a}: preset Comfort, otherwise Eco','Bez tych presetów: Ciepło {w}°, Oszczędnie {s}°':'Without these presets: Warm {w}°, Save {s}°',
   'Własne godziny: {r}':'Own times: {r}','Jak wszystkie: {a}–{b}':'Like all rooms: {a}–{b}','Wybierz godziny i dni. Każdy pokój może mieć własne.':'Choose times and days. Each room can have its own.','Dni tygodnia':'Days of the week','Wybierz dni tygodnia.':'Choose the days of the week.','Ciepło będzie: {r}.':'Warm will be: {r}.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The times in the Schedule helper were changed in Home Assistant. Saving from Aura will replace those changes.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.':'The times in the Schedule helper were changed in Home Assistant. Deleting the plan removes them together with those changes.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.':'The times in the Schedule helper were changed in Home Assistant. The times shown here come from Home Assistant.','Jak wszystkie':'Like all rooms','Własne godziny':'Own times',
   'Termostaty ogrzewania: {n} · sterowanie w zakładce {t}':'Heating thermostats: {n} · control them in the {t} tab',
   'żaden':'none',
@@ -2960,7 +2962,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-5444e8c395a38e49.json","checksum":"5444e8c395a38e495f165ce1a1cd7068661f054f0c90544fa687ffb6686f1faa"},{"code":"cs","name":"Čeština","filename":"language-cs-893b72bac19361b6.json","checksum":"893b72bac19361b6120bb4902ca09be8e292d4bc7ddadb30d9f705293de41671"},{"code":"da","name":"Dansk","filename":"language-da-d1cefc3157c17100.json","checksum":"d1cefc3157c17100997e3acf42e3410a7cf8c9d2b3b6f3090882a557ff934438"},{"code":"de","name":"Deutsch","filename":"language-de-5a4cb2972584ccda.json","checksum":"5a4cb2972584ccda23c6d0ea301b966959279dae43e5c10252b620abc7912c08"},{"code":"el","name":"Ελληνικά","filename":"language-el-2e46bddcdd5cc3a8.json","checksum":"2e46bddcdd5cc3a85ef9d6fd748acd72956336b8cc2c70a55c2999398c4163c0"},{"code":"es","name":"Español","filename":"language-es-d95b449142a80b4e.json","checksum":"d95b449142a80b4eba588b7f5b6e2f3e73a7eac90cd06f55b6ac766385803ac2"},{"code":"fr","name":"Français","filename":"language-fr-0e812eee766866d3.json","checksum":"0e812eee766866d3c31e1f3cb7cfd32ae605aa0d5930903d47ce03dbc30eac15"},{"code":"hu","name":"Magyar","filename":"language-hu-9361a3ec9c41617f.json","checksum":"9361a3ec9c41617f0b42bcd39d1dd0c7e9bfa203a3d4e56174b63614e94118be"},{"code":"it","name":"Italiano","filename":"language-it-c1a5443eab726017.json","checksum":"c1a5443eab726017b0f7f174e3b3f41a66c05db53d2b996cc5d96606790a53b9"},{"code":"nl","name":"Nederlands","filename":"language-nl-8bc568f56b25f3f1.json","checksum":"8bc568f56b25f3f14c4fcf89feb67883cc500a00002513412437e62e1490eb74"},{"code":"pt","name":"Português","filename":"language-pt-3d5727b1cc9c5276.json","checksum":"3d5727b1cc9c527672d03a73d54ca09804c628d55c0f89ff22759c101e4019a0"},{"code":"ro","name":"Română","filename":"language-ro-e8718664f6764a96.json","checksum":"e8718664f6764a962ec26a852fb792eacc163dd19e6e672d6a1ab4e49f62889a"},{"code":"ru","name":"Русский","filename":"language-ru-e8397773f6fd4191.json","checksum":"e8397773f6fd41912eca75856295d1d01efd18890a3ab8618c24bf4a31ee149d"},{"code":"sk","name":"Slovenčina","filename":"language-sk-281f5a5affce0554.json","checksum":"281f5a5affce0554737b9866301ba8250c1522e6bb40606165303160e4fff136"},{"code":"sv","name":"Svenska","filename":"language-sv-2102fb222b332fed.json","checksum":"2102fb222b332fedf832adc7d052d8488bca222da00bd816ea608b725bfe9b42"},{"code":"th","name":"ไทย","filename":"language-th-a34398986d39c45e.json","checksum":"a34398986d39c45eee105ba90eff4835b9e9223d3b5ec53d6355ebd52f89ec9c"},{"code":"uk","name":"Українська","filename":"language-uk-a390e6ef2849e7f8.json","checksum":"a390e6ef2849e7f8c33a3e311b10d444c76e4598b9b5998030774e9c9a1d85ef"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-53a5643d1bc46959.json","checksum":"53a5643d1bc4695982f53ed57f0a252b6b2ac7e5511eb51c854a227682a86d75"},{"code":"cs","name":"Čeština","filename":"language-cs-cb3da3037f262915.json","checksum":"cb3da3037f26291524428f5fd87b2f8ba1cb6548a47e8879af423b5ec5a83d69"},{"code":"da","name":"Dansk","filename":"language-da-0855fe0a0b39c225.json","checksum":"0855fe0a0b39c22522f5748b47d5063ec5212a666a2b8cedea18f9d27ba8ebe9"},{"code":"de","name":"Deutsch","filename":"language-de-bde45a15b9ebbce6.json","checksum":"bde45a15b9ebbce603622da0ecc42b4ffd8c7f253826f61f3c12d62dd78eed01"},{"code":"el","name":"Ελληνικά","filename":"language-el-0a8ba13f0946f0a7.json","checksum":"0a8ba13f0946f0a76169dd96c901568181ea548cfbbe6a3bb3e6b9e85c4987a7"},{"code":"es","name":"Español","filename":"language-es-77ba34c3b0585f20.json","checksum":"77ba34c3b0585f2076af0322615b0d67e23b2624ad70568cbfb5c50c03a25670"},{"code":"fr","name":"Français","filename":"language-fr-2b82d861a1d20ca2.json","checksum":"2b82d861a1d20ca2b0c3f168cc1782e02e7d4c9db7b538e2025e146c7dc4a9b3"},{"code":"hu","name":"Magyar","filename":"language-hu-0e2794194f0d0002.json","checksum":"0e2794194f0d00023078ea964400c1020f71b1ef5a1a3dd28c4f2769acc9f458"},{"code":"it","name":"Italiano","filename":"language-it-025dc50d27a7b6a6.json","checksum":"025dc50d27a7b6a67a01884781fce36ed327ca8d1843d5c4be0bcd52c7eac8f1"},{"code":"nl","name":"Nederlands","filename":"language-nl-545ffe43ade23764.json","checksum":"545ffe43ade2376430e325a684993b414079bcd3ba67a9ffcd0575d86ed7dfa4"},{"code":"pt","name":"Português","filename":"language-pt-4c219394e1ac3491.json","checksum":"4c219394e1ac3491775e81337bccc5c9ce1457f7b7c21dcd02641d3f2c0b6d5c"},{"code":"ro","name":"Română","filename":"language-ro-2e9ea27c158f3aeb.json","checksum":"2e9ea27c158f3aeb9969525a998d980edc5acdf837c8d5fef54b1d0cb62ce211"},{"code":"ru","name":"Русский","filename":"language-ru-17a83cbda7253730.json","checksum":"17a83cbda7253730daa09f94c5721d729a554e7bb9dd18ea4e352bfcfc951868"},{"code":"sk","name":"Slovenčina","filename":"language-sk-85c92278f05b69f7.json","checksum":"85c92278f05b69f7282555f322fb273aea7abfac54da3e9f34f0636c8f410363"},{"code":"sv","name":"Svenska","filename":"language-sv-16627c0f9e273c60.json","checksum":"16627c0f9e273c6090e81a2ddfe64ed3644f46462c69e6ffb5faa1c56e2b1993"},{"code":"th","name":"ไทย","filename":"language-th-8878ec96d37b1672.json","checksum":"8878ec96d37b1672d0d0a1fc3e3511d8c32fff42fc112d47e9f1a3b612d2c080"},{"code":"uk","name":"Українська","filename":"language-uk-655f2474c7c024e0.json","checksum":"655f2474c7c024e044c88df7d73481063f9a72e8e584cb7248edc5f5760c319a"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3187,7 +3189,8 @@ const noticeItems = (r,attr) => {
   return raw.map(x=>{
     if (!isObj(x)) return {title:str(x),text:''};
     const title = str(x.title) || str(x.name) || str(x.headline) || str(x.event), body = str(x.text) || str(x.message) || str(x.description);
-    return {title:title || body,text:title ? body : '',severity:x.severity ?? x.level ?? x.priority,icon:x.icon};
+    // #513 a page to open, with the same rule as the menu shortcuts; a wrong path is ignored
+    return {title:title || body,text:title ? body : '',severity:x.severity ?? x.level ?? x.priority,icon:x.icon,...(menuLinkPathOk(x.path) && {path:x.path.trim()})};
   }).filter(x=>x.title);
 };
 // komunikat HA (markdown) jako zwykły tekst: linki, pogrubienia, nagłówki i kod bez znaczników
@@ -3600,7 +3603,7 @@ const cleanOwnTab = t => {
 // bundle45 test builds kept own tabs in ui.own_tabs / ui.tab_tiles: still readable, moved to `own` on load
 const cleanOwnTabs = v => isObj(v) ? Object.fromEntries(OWN_TABS.filter(k=>isObj(v[k])).map(k=>[k,v[k]])) : undefined;
 const MENU_LINK_MAX = 8;
-const menuLinkPathOk = v => typeof v === 'string' && /^\/[^\s\u0000-\u001f]{0,159}$/.test(v.trim());
+const menuLinkPathOk = v => typeof v === 'string' && /^\/(?!\/)[^\s\u0000-\u001f]{0,159}$/.test(v.trim());
 const cleanMenuLink = x => {
   if (!isObj(x)) return undefined;
   const name = typeof x.name === 'string' ? x.name.trim().slice(0,24) : '', path = typeof x.path === 'string' ? x.path.trim() : '';
@@ -11164,16 +11167,18 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'batteries') {
       const rows = this.getModel().rows, thr = this.batteryLow(), mode = this.batteryChipMode();
       const all = this.allBatteries(rows), weak = all.filter(r=>this.batteryWeak(r,thr));
+      // #514 unavailable batteries stand at the end of both views; they are not low
+      const lost = this.lostBatteries(rows,all), lostIds = new Set(lost.map(r=>r.id)), total = all.length + lost.length;
       const silentAt = new Map((this.noticeOn('silent') ? this.silentSensors(rows,Date.now(),true) : []).map(x=>[x.row.id,x.at])), silent = all.filter(r=>silentAt.has(r.id) && !weak.includes(r));
-      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : [...weak,...silent];
-      const names = this.batteryNames(all,true);
+      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = [...(showAll ? all : [...weak,...silent]),...lost];
+      const names = this.batteryNames([...all,...lost],true);
       const line = r => {
-        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, at = silentAt.get(r.id), can = isLow || at > 0, muted = can && this.batteryMuted(r.id);
-        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML([this.batteryText(r),this.displayText(r.roomName || this.haAreaName(r.id)),at ? T('Kontakt {t}',{t:this.when(at)}) : ''].filter(Boolean).join(' · '))}</small></span>${can ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
+        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, at = silentAt.get(r.id), isLost = lostIds.has(r.id), can = isLow || at > 0 || isLost, muted = can && this.batteryMuted(r.id);
+        return `<div class="bat-line" data-warn="${isLow}"${isLost ? ' data-lost="true"' : ''} data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML([isLost ? T('Niedostępne') : this.batteryText(r),this.displayText(r.roomName || this.haAreaName(r.id)),at ? T('Kontakt {t}',{t:this.when(at)}) : ''].filter(Boolean).join(' · '))}</small></span>${can ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
       };
-      const toggleAll = all.length > weak.length + silent.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
-      this.setHTML('.aura-dialog',`<h2>${T(showAll || silent.length ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
-        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length || silent.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
+      const toggleAll = all.length > weak.length + silent.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:total}))}</button></div>` : '';
+      this.setHTML('.aura-dialog',`<h2>${T(showAll || silent.length || lost.length ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:total,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
+        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length || silent.length || lost.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
         <p class="note-line">${T('Próg słabej baterii')}</p><div class="modes">${[10,15,20,25].map(n=>`<button class="preset" data-act="ed-batlow" data-val="${n}" aria-pressed="${thr === n}">${n}%</button>`).join('')}</div>
         <p class="note-line">${T('Ekran główny')}</p><div class="modes">${btn('ed-batchip',T('Tylko gdy słabe'),'',mode === 'auto','bolt')}${btn('ed-batchip',T('Zawsze (wszystkie)'),'all',mode === 'all','battery')}${btn('ed-batchip',T('Ukryty'),'off',mode === 'off','power')}</div>
         ${foot('')}`);
@@ -12713,16 +12718,29 @@ class AuraDomu extends HTMLElement {
     }
     return names;
   }
-  allBatteries(rows) {
+  // batteries of the home: no phones, cars, home storage, hidden entities or devices without a battery
+  batteryInHome() {
     const reg = this._hass?.entities || {}, phones = new Set(this.personCards().map(p=>p.battery).filter(Boolean));
     const none = noBatteryDevices(this._hass?.states,reg);
     const energySoc = new Set((this.energySources()?.battery || []).map(b=>b.soc).filter(Boolean));
-    const ok = r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && !none.has(reg[r.id]?.device_id) && available(r);
-    const pct = rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && ok(r) && Number.isFinite(Number(r.state)));
+    return r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && !none.has(reg[r.id]?.device_id);
+  }
+  isPctBattery(r) { return r?.domain === 'sensor' && r.attrs?.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || ''); }
+  allBatteries(rows) {
+    const reg = this._hass?.entities || {}, ok = this.batteryInHome();
+    const pct = rows.filter(r=>this.isPctBattery(r) && available(r) && ok(r) && Number.isFinite(Number(r.state)));
     // urządzenie z baterią w % już jest na liście, więc jego dodatkowy czujnik „słaba bateria” (np. Zigbee2MQTT) pomijamy
     const withPct = new Set(pct.map(r=>reg[r.id]?.device_id).filter(Boolean));
     const bin = rows.filter(r=>this.isBinBattery(r) && ['on','off'].includes(r.state) && ok(r) && !withPct.has(reg[r.id]?.device_id));
     return [...pct,...bin].sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
+  }
+  // #514 battery sensors without a reading, only for the battery list: the chip, the notices and allBatteries() leave them out.
+  // A device that still has a battery in the list is not shown twice
+  lostBatteries(rows,listed = this.allBatteries(rows)) {
+    const reg = this._hass?.entities || {}, ok = this.batteryInHome(), dev = r=>reg[r.id]?.device_id;
+    const seen = new Set(listed.map(dev).filter(Boolean)), lost = rows.filter(r=>(this.isPctBattery(r) || this.isBinBattery(r)) && !available(r) && ok(r) && !seen.has(dev(r)));
+    const withPct = new Set(lost.filter(r=>this.isPctBattery(r)).map(dev).filter(Boolean));
+    return lost.filter(r=>this.isPctBattery(r) || !withPct.has(dev(r))).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
   }
   // batteries of the Security tab: a list written in YAML stays as it is, the automatic one leaves out devices without a battery
   securityBatteries(cfg) {
@@ -13746,7 +13764,7 @@ class AuraDomu extends HTMLElement {
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
-  // (np. szablon z ostrzeżeniami pogodowymi). Lista: teksty albo obiekty {title, text, severity, icon}.
+  // (np. szablon z ostrzeżeniami pogodowymi). Lista: teksty albo obiekty {title, text, severity, icon, path}.
   ownNotices(e,seen,since) {
     const r = this.row(e.entity);
     if (!r || !available(r)) return [];
@@ -13758,7 +13776,7 @@ class AuraDomu extends HTMLElement {
     const list = noticeItems(r,e.attribute);
     if (list) return list.slice(0,10).map(it=>{
       const s = chosen === 'info' ? '' : chosen || sev(it.severity) || base, key = `own:${r.id}:${hashText(`${it.title}\u0000${it.text}`)}`;
-      return seen.has(key) ? null : {key,glyph:glyphOf(it.icon,e.icon) || (s ? 'bell' : 'spark'),title:it.title.slice(0,80),text:it.text.length > 160 ? `${it.text.slice(0,157)}…` : it.text,at:this.changedAt(r.id),kind:'own',sev:s,dismiss:true};
+      return seen.has(key) ? null : {key,glyph:glyphOf(it.icon,e.icon) || (s ? 'bell' : 'spark'),title:it.title.slice(0,80),text:it.text.length > 160 ? `${it.text.slice(0,157)}…` : it.text,at:this.changedAt(r.id),kind:'own',sev:s,...(it.path && {ha:it.path}),dismiss:true};
     }).filter(Boolean);
     const binary = ['binary_sensor','input_boolean','switch','light','fan'].includes(r.domain);
     if (binary ? r.state !== 'on' : NOTICE_QUIET.test(fold(r.state))) return [];
@@ -22963,14 +22981,24 @@ class AuraDomu extends HTMLElement {
     return [{eid:plan.eid,ids:shared,src,tw:plan.tw,ts:plan.ts},...mine.map(r=>{ const o = own(r.id); return {eid:o.eid,ids:[r.id],src:null,tw:o.tw,ts:o.ts}; })];
   }
   hpSig(groups) { return groups.map(g=>[...g.ids,...(g.src ? [`*${g.src}`] : [])].join(',')).join('|'); }
-  hpAutomationConfig(groups) {
-    const M = this.heatModesCfg();
+  // #512: thermostats with both presets can follow the plan with comfort / eco instead of temperatures (off by default)
+  hpHasPresets(id) { return ['comfort','eco'].every(m=>this.heatPresets(id).includes(m)); }
+  hpPresets() {
+    const x = this.hpDraft;
+    if (!x) return;
+    if (x.presets) delete x.presets; else x.presets = true;
+    this.hpRender();
+  }
+  hpAutomationConfig(groups,presets = false) {
+    const M = this.heatModesCfg(), byPreset = id => presets && this.hpHasPresets(id), ids = g => [...g.ids,...(g.src ? [g.src] : [])];
+    const preset = (list,m) => list.length ? [{action:'climate.set_preset_mode',target:{entity_id:list},data:{preset_mode:m},continue_on_error:true}] : [];
+    const temps = (g,t,main) => [...set(g.ids.filter(id=>!byPreset(id)),t),...(g.src && !byPreset(g.src) ? set([g.src],main) : [])];
     const set = (list,t) => list.length ? [{action:'climate.set_temperature',target:{entity_id:list},data:{temperature:t},continue_on_error:true}] : [];
     const warm = g => {
-      const leave = [...g.ids,...(g.src ? [g.src] : [])].filter(id=>['none','eco'].every(m=>this.heatPresets(id).includes(m)));
-      return [...(leave.length ? [{action:'climate.set_preset_mode',target:{entity_id:leave},data:{preset_mode:'none'},continue_on_error:true}] : []),...set(g.ids,g.tw),...(g.src ? set([g.src],M.comfort.main) : [])];
+      const leave = ids(g).filter(id=>!byPreset(id) && ['none','eco'].every(m=>this.heatPresets(id).includes(m)));
+      return [...preset(ids(g).filter(byPreset),'comfort'),...preset(leave,'none'),...temps(g,g.tw,M.comfort.main)];
     };
-    const save = g => [...set(g.ids,g.ts),...(g.src ? set([g.src],M.eco.main) : [])];
+    const save = g => [...preset(ids(g).filter(byPreset),'eco'),...temps(g,g.ts,M.eco.main)];
     const list = groups.filter(g=>g.eid && (g.ids.length || g.src));
     return {alias:T('Aura plan ogrzewania'),description:T('Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.'),mode:'queued',
       triggers:list.map((g,i)=>({trigger:'state',entity_id:g.eid,to:['on','off'],not_from:['unavailable','unknown'],id:`p${i}`})),conditions:[],
@@ -22997,7 +23025,7 @@ class AuraDomu extends HTMLElement {
       const o = i ? this.hpRoomPrefs(ids[0] || '') : hp;
       return o?.eid ? {eid:o.eid,ids,src,tw:o.tw,ts:o.ts} : null;
     });
-    return groups.every(Boolean) ? this.hpAutomationConfig(groups) : null;
+    return groups.every(Boolean) ? this.hpAutomationConfig(groups,hp.presets === true) : null;
   }
   // czy automatyzacja w HA jest dokładnie taka, jaką zapisała Aura (nie ma jej wcale: nie ma czego chronić)
   hpOurs(cur) {
@@ -23070,7 +23098,7 @@ class AuraDomu extends HTMLElement {
     const rooms = this.hpRoomList(), drafts = [draft,...rooms.map(r=>draft.rooms?.[r.id]).filter(Boolean)];
     if (drafts.some(o=>this.hpParts(o).some(p=>!p.days.length))) { this.toast(T('Wybierz dni tygodnia.')); return; }
     if (!drafts.every(o=>this.hpValid(o))) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
-    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts};
+    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts,...(draft.presets === true ? {presets:true} : {})};
     const own = rooms.filter(r=>draft.rooms?.[r.id]).map(r=>({...r,plan:{...draft.rooms[r.id]}}));
     this.hpBusy = true; this.hpReview = null; this.hpRender();
     try {
@@ -23079,7 +23107,7 @@ class AuraDomu extends HTMLElement {
       Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpWeek(plan),items));
       for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpWeek(r.plan),items));
       const map = new Map(own.map(r=>[r.id,r.plan])), groups = this.hpGroups(plan,id=>map.get(id));
-      const fp = await this.hpWrite(this.hpAutomationConfig(groups));
+      const fp = await this.hpWrite(this.hpAutomationConfig(groups,plan.presets === true));
       // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny (dopiero gdy automatyzacja już go nie używa)
       let left = false;
       for (const r of rooms.filter(r=>!draft.rooms?.[r.id] && this.hpRoomPrefs(r.id)?.sid)) { try { await this.hpScheduleDrop(this.hpRoomPrefs(r.id).sid); } catch { left = true; } }
@@ -23122,6 +23150,8 @@ class AuraDomu extends HTMLElement {
     if (!hp.eid || !this.hpAdmin() || this.hpBusy || !this.hpAutomation()) return;
     const groups = this.hpGroups(hp,id=>this.hpRoomPrefs(id)), sig = this.hpSig(groups);
     if (sig === String(hp.ids ?? '') || this.hpSynced === sig) return;
+    // #512: an unavailable thermostat does not list its presets, so the plan waits instead of giving it temperatures
+    if (hp.presets === true && groups.some(g=>[...g.ids,...(g.src ? [g.src] : [])].some(id=>!available(this.row(id))))) return;
     this.hpSynced = sig;
     const stale = () => this.hpBusy || this.hpPrefs().ids !== hp.ids || this.hpPrefs().fp !== hp.fp;
     try {
@@ -23129,7 +23159,7 @@ class AuraDomu extends HTMLElement {
       if (stale()) { this.hpSynced = null; return; }
       if (!this.hpOurs(cur)) this.hpSyncNote = 'edited';
       else {
-        const cfg = this.hpAutomationConfig(groups), same = this.hpPrint(cur) === this.hpPrint(cfg);
+        const cfg = this.hpAutomationConfig(groups,hp.presets === true), same = this.hpPrint(cur) === this.hpPrint(cfg);
         const fp = same ? this.hpPrint(cur) : await this.hpWrite(cfg);
         this.hpSyncNote = '';
         if (stale()) { this.hpSynced = null; return; }
@@ -23192,13 +23222,15 @@ class AuraDomu extends HTMLElement {
     }
     const on = auto?.state === 'on', warm = sch?.state === 'on', live = this.hpLive(hp), next = this.hpTime(sch?.attributes?.next_event,live);
     const range = this.hpText(live);
-    const what = hp.from ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,w:format(M.comfort.rooms),s:format(M.eco.rooms)}) : T('Ustawiony na innym koncie HA');
+    const temps = {w:format(M.comfort.rooms),s:format(M.eco.rooms)}, {src,ids} = this.hpTargets();
+    const what = !hp.from ? T('Ustawiony na innym koncie HA') : hp.presets !== true ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,...temps}) : T('{a}: preset Komfort, poza tym Eco',{a:range});
+    const noPreset = hp.from && hp.presets === true && [...ids,...(src ? [src] : [])].some(id=>!this.hpHasPresets(id)) ? `<small>${escapeHTML(T('Bez tych presetów: Ciepło {w}°, Oszczędnie {s}°',temps))}</small>` : '';
     const status = !on ? T('Wstrzymany') : warm ? (next ? T('Teraz Ciepło · od {t} Oszczędnie',{t:next}) : T('Teraz Ciepło')) : (next ? T('Teraz Oszczędnie · od {t} Ciepło',{t:next}) : T('Teraz Oszczędnie'));
     const own = this.hpRoomList().map(r=>({...r,o:this.hpRoomPrefs(r.id)})).filter(r=>r.o);
     const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${this.hpText(this.hpLive(r.o))}`).join(' · ')}))}</small>` : '';
     const power = `<button class="toggle" data-act="hp-toggle" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Wstrzymaj plan' : 'Włącz plan'))}" ${this.pending.has('hp') ? 'disabled' : ''}>${icon('power')}</button>`;
     return wrap(`<article class="tile${on ? ' active' : ''}"><div class="ac-head">${head}${power}</div><div class="card-body">
-      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}${admin && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.'))}</p>` : ''}
+      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${noPreset}${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}${admin && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.'))}</p>` : ''}
       ${admin && hp.from ? `<button class="mini" data-act="hp-open">${T('Zmień plan')}</button>` : ''}</div></article>`);
   }
   hpRender() { if (this.editing?.type === 'heatplan') { delete this.signatures['.aura-dialog']; this.renderEditor(); } }
@@ -23206,7 +23238,7 @@ class AuraDomu extends HTMLElement {
     this.hpReview = null; this.hpHours = {}; this.hpLooked = '';
     const hp = this.hpPrefs(), M = this.heatModesCfg();
     const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,...this.hpExtra(o),tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
-    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
+    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),...(hp.presets === true ? {presets:true} : {}),rooms};
     this.openEditor({type:'heatplan'});
     void this.hpLook();
   }
@@ -23241,7 +23273,13 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const more = (o,room) => HP_SLOTS.some(([f],n)=>n && !o[f]) ? `<button class="mini hp-slot-add" data-act="hp-slot-add" data-room="${escapeHTML(room)}" ${busy}>${icon('plus')}${T('Dodaj godziny')}</button>` : '';
     const note = (o,room) => `<p class="note-line hp-warn" data-hp-note="${escapeHTML(room)}">${escapeHTML(this.hpNote(o))}</p>`;
-    const fields = (o,room = '') => `${slots(o,room)}${note(o,room)}${more(o,room)}${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
+    // #512: temperatures are shown only where the plan uses them
+    const {src} = this.hpTargets(), all = [...rooms.map(r=>r.id),...(src ? [src] : [])], plainIds = all.filter(id=>!this.hpHasPresets(id));
+    const byTemp = room => !x.presets || (room ? plainIds.includes(room) : plainIds.some(id=>!x.rooms?.[id]));
+    const fields = (o,room = '') => `${slots(o,room)}${note(o,room)}${more(o,room)}${byTemp(room) ? `${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}` : ''}`;
+    const nameOf = id => id === src ? this.displayText(this.heatCfg().source_name || T('termostat główny')) : rooms.find(r=>r.id === id)?.name || id;
+    const presets = x.presets || plainIds.length < all.length ? `<div class="hp-tools"><button class="mini" data-act="hp-presets" aria-pressed="${x.presets === true}" ${busy}>${T('Presety zamiast temperatur')}</button></div>
+      <p class="note-line">${escapeHTML(T('Ciepło włącza preset Komfort, a Oszczędnie preset Eco. Temperatury są wtedy w termostacie.'))}${x.presets && plainIds.length ? ` ${escapeHTML(T('Bez tych presetów, więc z temperaturą: {r}',{r:plainIds.map(nameOf).join(', ')}))}` : ''}</p>` : '';
     const roomRows = rooms.map(r=>{
       const o = x.rooms?.[r.id];
       return `<div class="hp-room${o ? ' own' : ''}"><div class="ac-row"><b>${escapeHTML(r.name)}</b><button class="mini" data-act="hp-own" data-room="${escapeHTML(r.id)}" aria-pressed="${Boolean(o)}" ${busy}>${T(o ? 'Jak wszystkie' : 'Własne godziny')}</button></div>
@@ -23252,7 +23290,7 @@ class AuraDomu extends HTMLElement {
       : [of.auto && 'Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.',of.hours && 'Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.'].filter(Boolean);
     const changed = !review && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.'))}</p>` : '';
     return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Wybierz godziny i dni. Każdy pokój może mieć własne.'))}</p>${changed}
-      <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>
+      <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>${presets}
       ${rooms.length > 1 ? `<p class="note-line">${T('Pokoje')}</p><div class="hp-rooms">${roomRows}</div>` : ''}
       <p class="note-line">${escapeHTML(T('Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.'))}</p>
       ${review ? `${warn.map(t=>`<p class="note-line hp-warn" role="alert">${escapeHTML(T(t))}</p>`).join('')}
@@ -25846,6 +25884,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'hp-open') this.hpOpen();
     if (act === 'hp-step') this.hpStep(button.dataset.k,Number(button.dataset.d),button.dataset.room || '');
     if (act === 'hp-own') this.hpOwn(button.dataset.room);
+    if (act === 'hp-presets') this.hpPresets();
     if (act === 'hp-day') this.hpDay(button.dataset.room || '',Number(button.dataset.n),Number(button.dataset.day));
     if (act === 'hp-allday') this.hpAllDay(button.dataset.room || '',Number(button.dataset.n));
     if (act === 'hp-slot-add') this.hpSlotAdd(button.dataset.room || '');
@@ -26118,7 +26157,7 @@ class AuraDomu extends HTMLElement {
       const id = button.dataset.val, cur = button.closest('[data-sev]')?.dataset.sev, next = {info:'warn',warn:'alert',alert:'info'}[cur] || 'warn';
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
-    if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.closeEditor(); this.openHaPage('/config/updates'); }
+    if (act === 'notice-ha' && menuLinkPathOk(button.dataset.val)) { if (this.editing?.type === 'notices') this.closeEditor(); const back = location.pathname; this.openHaPage(button.dataset.val); watchAway(back,this.returnDelay()); }
     if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent','stopped','bins'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
     if (act === 'stop-min' && ENTITY_REF.test(button.dataset.val || '')) {
