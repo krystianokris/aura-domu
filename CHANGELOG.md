@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.49.0
 
+- **Simplified Chinese (简体中文):** Aura now speaks 20 languages, including Simplified Chinese (`zh-Hans`, `zh-CN`, `zh-SG`).
 - **Devices in YAML and virtual devices:** `select` and `input_select` rows now show a picker, and `number` and `input_number` rows show `−` and `+` buttons that follow `min`, `max` and `step` (tap the value to open it in Home Assistant).
 - **Virtual devices:** any `mdi:` icon can now be chosen or typed in the icon picker, just like on regular devices.
-- **Custom tabs and added tiles:** the tile button in Customise now says **Edit** instead of **Chips** (since it also changes the name and icon), and **Change entity** copies the chips to the new entity when it has none yet.
+- **Custom tabs and added tiles:** the tile button in Customise now says **Edit** instead of **Chips**, **Change entity** keeps the chips when the new entity has none yet, sensor chips and added tiles use their sensor icon (`device_class` or custom icon), tiles added to a room hide the name of that same room, and cameras added with **Add tile** show their camera preview.
 - **Weather — Sun tile:** shows how much longer today is than the shortest day of the year (or shorter than the longest day after the summer solstice), calculated locally from Home Assistant’s latitude on both hemispheres and hidden without coordinates or in polar day/night.
+- **Blind groups:** saving a new group from **Blinds → Customise** now saves its tiles right away so Cancel in Customise cannot undo it, editing a saved group lets you toggle whether its tile appears on **Home** or **Blinds**, and an existing group stays editable even if its member blinds are hidden.
+- Thank you all for your suggestions, translations, reports and fixes!
 
 ## 0.48.0
 

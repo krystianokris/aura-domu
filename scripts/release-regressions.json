@@ -1111,6 +1111,30 @@
     ],
     "0.48.0 unavailable battery sensors in battery list": [
       "battery-list-unavailable-514.test.mjs"
+    ],
+    "0.49.0 select picker and number stepper in YAML and virtual devices": [
+      "device-value-controls-515.test.mjs"
+    ],
+    "0.49.0 virtual device mdi icons": [
+      "virtual-icons-519.test.mjs"
+    ],
+    "0.49.0 keep chips when swapping an added tile entity": [
+      "swap-chips.test.mjs",
+      "home-tile-chips-188.test.mjs"
+    ],
+    "0.49.0 sun tile day length shift from solstice": [
+      "sun-tile.test.mjs"
+    ],
+    "0.49.0 simplified chinese language zh-hans": [
+      "i18n.test.mjs",
+      "language-assets.test.mjs",
+      "picker.test.mjs"
+    ],
+    "0.49.0 chip icons, hide same-room subtitle, camera preview in customEntityTile": [
+      "tile-chips-room-camera.test.mjs"
+    ],
+    "0.49.0 blind groups save from Blinds Customise and edit tile visibility": [
+      "cover-group-494.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1450,6 +1474,8 @@
     "Nadchodzące wydarzenia",
     "Konserwacja",
     "Brak wolnych miejsc na kopię zakładki.",
-    "Kopia ma własny układ i steruje tymi samymi encjami w Home Assistant."
+    "Kopia ma własny układ i steruje tymi samymi encjami w Home Assistant.",
+    "Dzień dłuższy od najkrótszego",
+    "Dzień krótszy od najdłuższego"
   ]
 }
