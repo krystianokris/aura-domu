@@ -9470,7 +9470,7 @@ class AuraDomu extends HTMLElement {
     }
     this.closePicker();
     // tylko wartość z aktualnej listy (pokój mógł w międzyczasie zniknąć), a ponowny wybór tego samego nic nie zapisuje
-    const isIcon = pick.kind === 'devicon' || pick.kind === 'virtual-device' && pick.id === 'icon';
+    const isIcon = pick?.kind === 'devicon' || pick?.kind === 'virtual-device' && pick.id === 'icon';
     if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val) && !(isIcon && OWN_ICON_MDI.test(val))) return;
     if (p.apply) { p.apply(val); return; }
     if (pick.kind === 'person-device') this.setPrefs(q=>{
