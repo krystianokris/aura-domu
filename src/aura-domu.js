@@ -5961,9 +5961,19 @@ class AuraDomu extends HTMLElement {
     this.targets = new Map();
     this.powerLog = [];
     this.signatures = {};
-    this.onPop = () => {
+    this.modalKey = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`;
+    this.modalSeq = 0;
+    this.modalStack = [];
+    this.modalPopCount = 0;
+    this.modalPopQueued = false;
+    this.modalExpectedPop = null;
+    this.modalPopTimer = null;
+    this.poppingModal = false;
+    this.unmounting = false;
+    this.onPop = ev => {
       if (this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
       this.startSharedDashboardPrefs();
+      if (this.handleModalPop(ev)) return;
       this.fromHash();
     };
     this.onSharedDashboardLocation = () => this.startSharedDashboardPrefs();
@@ -6224,6 +6234,7 @@ class AuraDomu extends HTMLElement {
       style.dataset.auraFont = '';
       document.head.append(style);
     }
+    this.unmounting = false;
     if (!this.root) this.mount(); else this.observeTop();
     stopAway();
     this.startPrefs();
@@ -6281,6 +6292,12 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.unmounting = true;
+    clearTimeout(this.modalPopTimer);
+    this.modalPopTimer = null;
+    this.modalExpectedPop = null;
+    this.modalPopCount = 0;
+    this.modalStack = [];
     this.chartCache = null;
     this.cancelTileDrag();
     this.cancelHassRender();
@@ -6339,6 +6356,7 @@ class AuraDomu extends HTMLElement {
     window.removeEventListener('hashchange',this.onPop);
     this.resetTileLight();
     this.ui.event = null;
+    this.unmounting = false;
   }
 
   invalidate() { this.model = null; }
@@ -8224,6 +8242,9 @@ class AuraDomu extends HTMLElement {
 
   mount() {
     this.closePlayer();
+    this.closePicker();
+    this.closeRing();
+    this.closeEditor();
     this.navLinksSig = null;
     this.navOrder = null;
     this.revealedTab = null;
@@ -8316,12 +8337,12 @@ class AuraDomu extends HTMLElement {
       if (this.hpDialogPending && ev.target.matches?.('.hp-time')) { this.hpDialogPending = false; this.queue(); }
       if (!this.navOpen) return;
       const nav = this.$('.nav');
-      if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.navOpen = false; this.queue(); }
+      if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.setNavOpen(false); this.queue(); }
     });
     this.root.addEventListener('keydown', ev => {
       if (ev.repeat && ['Enter',' '].includes(ev.key) && ev.target.matches?.('[data-act="sec-action-run"]')) ev.preventDefault();
     });
-    this.root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.navOpen) { this.navOpen = false; this.queue(); requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true})); } });
+    this.root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.navOpen) { this.setNavOpen(false); this.queue(); requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true})); } });
     this.root.addEventListener('input', ev => {
       if (this.editing?.type === 'special' && ev.target.closest('.special-form')) {
         const {name,value} = ev.target, draft = this.editing.draft;
@@ -8383,7 +8404,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { const pickBack = this.editing?.pickBack; this.gateAsk = null; if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); this.pickReturn(pickBack); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.$('.aura-dialog')?.open) return; const pickBack = this.editing?.pickBack; this.gateAsk = null; if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); this.modalDrop('camfull'); this.modalDrop('editor-sub'); this.modalDrop('editor'); this.pickReturn(pickBack); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{
       if (this.editing?.saving) ev.preventDefault();
       // Esc / wstecz przy kamerze na pełnym ekranie zamyka tylko pełny ekran, okienko zostaje
@@ -8394,7 +8415,7 @@ class AuraDomu extends HTMLElement {
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
-    pick.addEventListener('close', () => { if (pick.open) return; this.picking = null; this.$(pick.dataset.back)?.focus({preventScroll:true}); });
+    pick.addEventListener('close', () => { if (pick.open) return; this.picking = null; this.modalDrop('picker'); this.$(pick.dataset.back)?.focus({preventScroll:true}); });
     // stuknięcie obok okienka zamyka je (samo okienko też jest celem stuknięcia w tło, więc sprawdzamy miejsce)
     pick.addEventListener('click', ev => {
       if (ev.target !== pick) return;
@@ -8408,8 +8429,11 @@ class AuraDomu extends HTMLElement {
       if (ring.open) return;
       const from = this.ring && this.ringAnchor();
       this.ring = null; this.ringSig = null; ring.innerHTML = '';
+      this.modalDrop('ring');
       from?.focus({preventScroll:true});
     });
+    const demoDlg = this.$('.demo-dialog');
+    demoDlg?.addEventListener('close', () => { if (!demoDlg.open) this.modalDrop('demo'); });
     ring.addEventListener('click', ev => { if (ev.target === ring && this.ring?.ready) this.closeRing(); });
     // nowe dotknięcie menu oznacza, że poprzednie już się skończyło
     ring.addEventListener('pointerdown', ev => { if (this.ring && ev.isPrimary) this.ring.ready = true; });
@@ -9307,6 +9331,7 @@ class AuraDomu extends HTMLElement {
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
+    this.modalPush('picker');
     if (kind === 'security_action') dlg.querySelector('.pick-search')?.focus();
     const now = dlg.querySelector('[aria-pressed=true]');
     now?.focus({preventScroll:true});
@@ -9321,17 +9346,29 @@ class AuraDomu extends HTMLElement {
     const pick = this.picking, dlg = this.$('.pick-dialog');
     if (pick?.kind !== 'energy' || !this.row(id)) return;
     const back = {id:pick.id,text:dlg?.querySelector('.pick-search')?.value || '',top:dlg?.querySelector('.pick-list')?.scrollTop || 0};
-    this.closePicker();
+    this.closePicker('back');
     this.openEditor({type:'entity',id,pickBack:back});
   }
   pickReturn(back) {
-    if (!back || this.ui.page !== 'settings' || !this.isConnected) return;
+    if (!back || this.ui.page !== 'settings' || !this.isConnected) { this.modalDrop('pick-back'); return; }
     this.openPicker('energy',back.id);
+    if (!this.$('.pick-dialog')?.open) this.modalDrop('pick-back');
     const dlg = this.$('.pick-dialog'), search = dlg?.querySelector('.pick-search'), list = dlg?.querySelector('.pick-list');
     if (search && back.text) { search.value = back.text; search.dispatchEvent(new Event('input',{bubbles:true})); }
     if (list) list.scrollTop = back.top;
   }
-  closePicker() { const dlg = this.$('.pick-dialog'); if (dlg?.open) dlg.close(); this.picking = null; }
+  closePicker(keepHistory = false) {
+    const dlg = this.$('.pick-dialog');
+    if (keepHistory === 'back') {
+      let i = this.modalStack.length - 1;
+      while (i >= 0 && this.modalStack[i].kind !== 'picker') i--;
+      if (i >= 0) this.modalStack[i].kind = 'pick-back';
+    } else {
+      this.modalDrop('picker',keepHistory === true);
+    }
+    if (dlg?.open) dlg.close();
+    this.picking = null;
+  }
   // icon picker: any mdi: name can be typed, also one that is not on the list
   pickTyped(text) {
     const list = this.$('.pick-dialog')?.querySelector('.pick-list');
@@ -9642,6 +9679,7 @@ class AuraDomu extends HTMLElement {
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
     this.renderPlayer();
     dlg.showModal();
+    this.modalPush('player');
     // HA can scroll a shadow host instead of the document. Multiple players can share that container.
     for (let el = this; el; el = el.parentElement || el.getRootNode()?.host) {
       let lock = mediaScrollLocks.get(el);
@@ -9662,6 +9700,8 @@ class AuraDomu extends HTMLElement {
     if (!p) return;
     this.player = null;
     if (['player_choice','speaker_group'].includes(this.picking?.kind)) this.closePicker();
+    this.modalDrop('player-library');
+    this.modalDrop('player');
     clearInterval(p.timer);
     for (const el of p.locks) {
       const lock = mediaScrollLocks.get(el);
@@ -9865,6 +9905,7 @@ class AuraDomu extends HTMLElement {
     const library = p.library;
     if (cmd === 'close') {
       p.library = null;
+      this.modalDrop('player-library');
       this.renderPlayer();
       (p.dlg.querySelector('[data-library-cmd=open]') || p.dlg.querySelector('[data-cmd=close]'))?.focus({preventScroll:true});
       return;
@@ -9883,6 +9924,7 @@ class AuraDomu extends HTMLElement {
       }
       p.library = {id:row.id,user:this._hass?.user?.id,connection:this._hass?.connection,readonly:this.readOnly(row.id),
         path:[],items:[],query:'',mode,instance:features.instance,capability:features[mode]};
+      if (cmd === 'open') this.modalPush('player-library');
       if (features.lookup) void this.resolvePlayerLibraryEntry(p,p.library);
       this.renderPlayer();
       p.libraryView.querySelector('[data-library-cmd=close]')?.focus({preventScroll:true});
@@ -10553,11 +10595,12 @@ class AuraDomu extends HTMLElement {
     this.ring = {kind,id,bulb,page:this.ui.page,ready:!held};
     this.ringSig = null;
     dlg.showModal();
+    this.modalPush('ring');
     this.renderRing();
     dlg.querySelector('.ring-item')?.focus({preventScroll:true});
     return true;
   }
-  closeRing() { const dlg = this.$('.ring-dialog'); if (dlg?.open) dlg.close(); }
+  closeRing() { this.modalDrop('ring'); const dlg = this.$('.ring-dialog'); if (dlg?.open) dlg.close(); }
   renderRing() {
     const ring = this.ring, dlg = this.$('.ring-dialog');
     if (!ring || !dlg?.open) return;
@@ -10705,7 +10748,7 @@ class AuraDomu extends HTMLElement {
     const instance = {type:ed.kind,options:ed.draft};
     const result = valid ? this.editSpecialTile(ed.tab,ed.id ? 'update' : 'add',ed.id,{instance,expected:ed.expected}) : {reason:'context'};
     if (result.ok) {
-      this.$('.aura-dialog').close();
+      this.closeEditor();
       this.toast(T('Zapisano'));
       return;
     }
@@ -10723,7 +10766,21 @@ class AuraDomu extends HTMLElement {
     delete this.signatures['.aura-dialog'];
     this.renderEditor();
     const dlg = this.$('.aura-dialog');
-    if (!dlg.open) dlg.showModal();
+    const wasOpen = Boolean(dlg?.open);
+    if (dlg && !wasOpen) {
+      dlg.showModal();
+      this.modalPush('editor');
+    }
+    if (what?.back) this.modalPush('editor-sub');
+    else this.modalDrop('editor-sub');
+  }
+  closeEditor(keepHistory = false) {
+    const dlg = this.$('.aura-dialog');
+    if (this.picking && this.$('.pick-dialog')?.open) this.closePicker(keepHistory);
+    this.modalDrop('camfull',keepHistory);
+    this.modalDrop('editor-sub',keepHistory);
+    this.modalDrop('editor',keepHistory);
+    if (dlg && dlg.open !== false) dlg.close?.();
   }
   editorAction(act,val) {
     const ed = this.editing, id = ed.id;
@@ -10749,7 +10806,7 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-sec-action-icon') this.openPicker('security_action_icon');
       if (act === 'ed-sec-action-save') {
         this.editTabTile('security','action',id,[],1,{name:ed.name,icon:ed.icon,confirm:ed.confirm});
-        this.$('.aura-dialog').close();
+        this.closeEditor();
       }
       return;
     }
@@ -10777,7 +10834,7 @@ class AuraDomu extends HTMLElement {
             else if (list.length < MENU_LINK_MAX) list.push(item);
             if (list.length) q.ui.menu_links = list; else delete q.ui.menu_links;
           });
-          this.$('.aura-dialog').close();
+          this.closeEditor();
           this.toast(T('Zapisano'));
         }
         if (act === 'ed-menulink-del' && ed.index >= 0) {
@@ -10786,7 +10843,7 @@ class AuraDomu extends HTMLElement {
             list.splice(ed.index,1);
             if (list.length) q.ui.menu_links = list; else delete q.ui.menu_links;
           });
-          this.$('.aura-dialog').close();
+          this.closeEditor();
           this.toast(T('Usunięto'));
         }
         return;
@@ -10820,7 +10877,7 @@ class AuraDomu extends HTMLElement {
           const prefs = this.tabPrefs();
           if (key in prefs) { delete prefs[key]; try { localStorage.setItem('aura-domu:tabs',JSON.stringify(prefs)); } catch {} }
         }
-        this.$('.aura-dialog').close();
+        this.closeEditor();
         this.toast(T('Zapisano'));
         if (isNew) { this.tabEdit = key; this.openDraft(key); this.navigate(key); }
       }
@@ -10832,7 +10889,7 @@ class AuraDomu extends HTMLElement {
           delete q.own[key];
           if (isObj(q.ui.tab_names) && key in q.ui.tab_names) { const m = {...q.ui.tab_names}; delete m[key]; if (Object.keys(m).length) q.ui.tab_names = m; else delete q.ui.tab_names; }
         })) return;
-        this.$('.aura-dialog').close();
+        this.closeEditor();
         this.toast(T('Usunięto'));
         if (this.ui.page === key) this.navigate('settings');
       }
@@ -10842,7 +10899,7 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-ownsep-save') {
         const v = String(this.$('.own-sep-name')?.value || '').trim().slice(0,40);
         if (!sepNameOk(v)) { this.toast(T('Podaj nazwę nagłówka')); return; }
-        if (this.ownSepEdit(ed.tab,ed.key ? 'rename' : 'add',ed.key,v)) { this.$('.aura-dialog').close(); this.toast(T('Zapisano')); }
+        if (this.ownSepEdit(ed.tab,ed.key ? 'rename' : 'add',ed.key,v)) { this.closeEditor(); this.toast(T('Zapisano')); }
       }
       return;
     }
@@ -10850,13 +10907,13 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-sectitle-save' || act === 'ed-sectitle-reset') {
         const v = act === 'ed-sectitle-reset' ? null : String(this.$('.sec-title-name')?.value || '').trim().slice(0,40);
         this.editSectionTitle(ed.tab,ed.key,v && v !== T(ed.key) ? v : null);
-        this.$('.aura-dialog').close();
+        this.closeEditor();
         this.toast(T('Zapisano'));
       }
       return;
     }
     if (ed.type === 'ownsepmove') {
-      if (act === 'ed-ownsep-move') { this.ownSepEdit(ed.tab,'move-to',ed.key,String(val || '')); this.$('.aura-dialog').close(); }
+      if (act === 'ed-ownsep-move') { this.ownSepEdit(ed.tab,'move-to',ed.key,String(val || '')); this.closeEditor(); }
       return;
     }
     if (ed.type === 'tabname') {
@@ -10866,13 +10923,13 @@ class AuraDomu extends HTMLElement {
         if (!this.editSharedArea('navigation',navigation=>rename(navigation.names ||= {}))) {
           this.setPrefs(q=>{ const names = {...q.ui.tab_names}; rename(names); if (Object.keys(names).length) q.ui.tab_names = names; else delete q.ui.tab_names; });
         }
-        this.$('.aura-dialog').close();
+        this.closeEditor();
       }
       return;
     }
     if (ed.type === 'notices') {
       const list = this.noticeList(this.getModel().rows);
-      if (!list.length) { this.$('.aura-dialog')?.close?.(); return; }
+      if (!list.length) { this.closeEditor(); return; }
       this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot(this.noticeClearHTML(list,'mini'))}`);
       return;
     }
@@ -10890,7 +10947,7 @@ class AuraDomu extends HTMLElement {
     }
     if (ed.type === 'room' && act === 'ed-pick') {
       this.setPrefs(p=>{ const r = isObj(p.rooms[ed.room]) ? {...p.rooms[ed.room]} : {}; if (val) r[ed.kind] = val; else delete r[ed.kind]; if (Object.keys(r).length) p.rooms[ed.room] = r; else delete p.rooms[ed.room]; });
-      this.$('.aura-dialog').close();
+      this.closeEditor();
       return;
     }
     if (act === 'ed-hide') {
@@ -11440,7 +11497,7 @@ class AuraDomu extends HTMLElement {
     ed.saving = false;
     if (this.editing !== ed) return;
     if (result.status === 'saved') {
-      this.$('.aura-dialog')?.close();
+      this.closeEditor();
       this.toast(T(action === 'delete' ? 'Usunięto' : 'Zapisano'));
       return;
     }
@@ -13241,6 +13298,24 @@ class AuraDomu extends HTMLElement {
     const v = this.targets.get(row.id)?.value ?? row.attrs.temperature;
     return Number.isFinite(Number(v)) ? Number(v) : null;
   }
+  roomWatering(devices) {
+    const specs = devices.filter(d=>d.type === 'irrigation').map(d=>this.wateringOf(d.entity)).filter(Boolean);
+    if (!specs.length) return null;
+    const run = [], playing = [];
+    let queued = false, live = false;
+    for (const spec of specs) {
+      const zones = spec.zones.map(id=>this.row(id)).filter(r=>r && !r.hidden);
+      const programs = spec.programs.map(id=>this.row(id)).filter(r=>r && !r.hidden);
+      if (!zones.length || zones.some(available)) live = true;
+      for (const r of spec.zones.map(id=>this.row(id)).filter(waterOn)) run.push(this.wateringName(r,'zone'));
+      for (const r of programs.filter(p=>this.wateringProgram(spec,p).on)) playing.push(this.wateringName(r,'program'));
+      if (this.wateringQueued(spec)) queued = true;
+    }
+    const active = run.length ? `${T('Podlewa')}: ${andList(run)}`
+      : playing.length ? `${T('Podlewa')}: ${andList(playing)}`
+      : queued ? T('Następna sekcja za chwilę') : '';
+    return {active,idle:live ? T('Nie podlewa') : T('Brak odczytu')};
+  }
   roomStatus(room) {
     const lights = this.roomLights(room);
     const on = lights.filter(row=>row.state === 'on').length;
@@ -13248,11 +13323,19 @@ class AuraDomu extends HTMLElement {
     const status = [];
     if (lights.length) status.push(on ? plN(on,'światło','światła','świateł') : T('Zgaszone'));
     if (temp != null) status.push(format(temp,this.tempUnit()));
-    if (!status.length && room.cfg?.devices?.length) {
-      const device = room.cfg.devices.find(d=>this.row(d.status)) || room.cfg.devices[0];
-      const st = this.row(device.status);
-      const name = this.displayText(this.row(device.entity)?.alias || device.name || T('Urządzenie'));
-      status.push(st ? `${name}: ${this.stateText(st)}` : name);
+    const devices = listOf(room.cfg?.devices);
+    const water = this.roomWatering(devices);
+    if (water?.active) status.push(water.active);
+    if (!status.length && devices.length) {
+      const other = devices.filter(d=>d.type !== 'irrigation');
+      if (other.length) {
+        const device = other.find(d=>this.row(d.status)) || other[0];
+        const st = this.row(device.status);
+        const name = this.displayText(this.row(device.entity)?.alias || device.name || T('Urządzenie'));
+        status.push(st ? `${name}: ${this.stateText(st)}` : name);
+      } else if (water) {
+        status.push(water.idle);
+      }
     }
     // pokój ma urządzenia, ale chwilowo nic nie odpowiada (np. bramka po aktualizacji): „brak odczytu”; pusty pokój (#94) nie brzmi jak błąd
     const any = section=>{ const hidden = this.roomHiddenTiles(room,section); return listOf(room.cfg[section]).some(item=>!hidden.has(item.entity)); };
@@ -13936,7 +14019,7 @@ class AuraDomu extends HTMLElement {
       const want = [...new Set(Array.isArray(this.config?.nav_bottom) ? this.config.nav_bottom : ['home','rooms','climate','security'])].filter(k=>visible.includes(k));
       const main = [...want,...visible.filter(k=>!want.includes(k))].slice(0,4);
       navEl.querySelectorAll('[data-go], .nav-link').forEach(b=>{ b.dataset.slot = b.dataset.go && main.includes(b.dataset.go) ? 'main' : 'more'; });
-      if (!bottom) this.navOpen = false;
+      if (!bottom) this.setNavOpen(false);
       navEl.classList.toggle('open',bottom && Boolean(this.navOpen));
       this.$('.nav-scrim').hidden = !(bottom && this.navOpen);
       const more = navEl.querySelector('.nav-more');
@@ -15302,6 +15385,7 @@ class AuraDomu extends HTMLElement {
     on = Boolean(on && part?.querySelector('.pop-cam-full'));
     if (on === Boolean(this.camFull)) return;
     this.camFull = on;
+    if (on) this.modalPush('camfull'); else this.modalDrop('camfull');
     this.popCamFull();
     if (!on) { this.exitCamFullscreen(); return; }
     if (document.fullscreenElement || document.webkitFullscreenElement) return;
@@ -16006,7 +16090,7 @@ class AuraDomu extends HTMLElement {
     if (!code) { this.renderEditor(); return; }
     const ok = await this.call(`${ed.id}:alarm`,'alarm_control_panel',ed.service,{entity_id:ed.id,code},'Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.');
     if (this.editing !== ed) return;
-    if (ok) this.$('.aura-dialog').close(); else this.renderEditor();
+    if (ok) this.closeEditor(); else this.renderEditor();
   }
   // domownicy: encje person.* (albo lista `people`), zdjęcie z profilu HA, stan: w domu / poza domem / strefa
   peopleRows() {
@@ -21758,7 +21842,7 @@ class AuraDomu extends HTMLElement {
     const ok = this.calWritable().some(x=>x.entity === o.cal) && await this.call(`calevent:${o.cal}`,'calendar','create_event',this.calEventData(o),failed);
     ed.saving = false;
     if (!ok) { ed.error = T(failed); show(); this.$('.special-error')?.focus?.(); return; }
-    if (this.editing === ed) this.$('.aura-dialog')?.close();
+    if (this.editing === ed) this.closeEditor();
     if (this.calView() === 'month' || this.ui.page === 'home') { this.calMonth = o.d0.slice(0,7); this.calSel = o.d0; }
     this.toast(T('Dodano: {n}',{n:`${o.summary.trim()} · ${cap(this.binDate(o.d0,{weekday:'short',day:'numeric',month:'short'}))}`}));
     this.calRefresh();
@@ -23003,7 +23087,7 @@ class AuraDomu extends HTMLElement {
         for (const r of rooms) { const k = this.hpKey(r.id); if (map.has(r.id)) p.rooms[k] = map.get(r.id); else delete p.rooms[k]; }
       },false,true);
       this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null; this.hpLooked = ''; this.hpFound = null; this.hpForeign = false;
-      this.$('.aura-dialog')?.close?.();
+      this.closeEditor();
       this.toast(T(left ? 'Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.' : 'Plan ogrzewania zapisany'));
     } catch {
       this.hpBusy = false; this.hpLooked = ''; this.hpRender();
@@ -23027,7 +23111,7 @@ class AuraDomu extends HTMLElement {
     }
     this.setPrefs(p=>{ delete p.rooms['@heatplan']; for (const k of Object.keys(p.rooms)) if (k.startsWith('@hp:')) delete p.rooms[k]; },false,true);
     this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null; this.hpLooked = ''; this.hpFound = null; this.hpForeign = false;
-    this.$('.aura-dialog')?.close?.();
+    this.closeEditor();
     this.toast(T('Plan ogrzewania usunięty'));
   }
   // nowy albo usunięty termostat: administrator otwiera Ogrzewanie, Aura po cichu poprawia automatyzację.
@@ -24466,7 +24550,7 @@ class AuraDomu extends HTMLElement {
     if (OWN_TABS.includes(this.tabEdit)) this.tabEdit = null;
     if (['owntab','ownsep','ownsepmove','special'].includes(ed?.type) || ed?.type === 'entity' && (ed.ownTab || ed.tab)) {
       if (pick) this.closePicker();
-      this.$('.aura-dialog')?.close();
+      this.closeEditor();
       this.editing = null;
     } else if (pick?.kind === 'tab_add' && OWN_TABS.includes(pick.id)) this.closePicker();
   }
@@ -24478,7 +24562,7 @@ class AuraDomu extends HTMLElement {
     if (this.picking?.kind === 'ui' && ['home_rooms','people'].includes(this.picking.id) || this.picking?.kind === 'room' ||
         this.picking?.kind === 'tab_add' && this.picking.id === 'home') this.closePicker();
     if (['tabname','entity'].includes(this.editing?.type)) {
-      this.$('.aura-dialog')?.close();
+      this.closeEditor();
       this.editing = null;
     }
     this.invalidate();
@@ -25240,7 +25324,7 @@ class AuraDomu extends HTMLElement {
   refreshScreen() {
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = screenOptions.theme.includes(t) ? t : 'auto'; } catch {}
     this.pageHeroSizes = this.calendarDetailsHidden = this.calViewMode = this.energyCostData = undefined;
-    this.navOpen = false;
+    this.setNavOpen(false);
     this.revealedTab = null;
     this.applyLang();
     for (const page of resizableHeroTabs) this.applyPageHeroSize(page);
@@ -25340,7 +25424,7 @@ class AuraDomu extends HTMLElement {
   }
   // przejście do strony Home Assistanta bez przeładowania
   openHaPage(path) {
-    history.pushState(null,'',path);
+    if (!this.consumeModalHistory(path)) history.pushState(null,'',path);
     window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));
   }
   undoImport() {
@@ -25378,7 +25462,7 @@ class AuraDomu extends HTMLElement {
       this.applyPageHeroSize(page);
     }
     this.themeMode = 'auto';
-    this.navOpen = false;
+    this.setNavOpen(false);
     this.applyLang();
     this.wake();
     this.applyKiosk();
@@ -25414,6 +25498,131 @@ class AuraDomu extends HTMLElement {
     if (!initial) this.render();
   }
 
+  currentUrl() {
+    return `${location.pathname || ''}${location.search || ''}${location.hash || ''}`;
+  }
+  modalHistoryAvailable() {
+    return typeof history !== 'undefined' && typeof history.pushState === 'function' &&
+      typeof history.replaceState === 'function' && typeof history.go === 'function';
+  }
+  modalHistoryActive() {
+    return Boolean(this.modalHistoryAvailable() && history.state?.auraModal === this.modalKey);
+  }
+  modalPush(kind) {
+    if (this.unmounting || !this.modalHistoryAvailable()) return;
+    const top = this.modalStack[this.modalStack.length - 1];
+    if (kind === 'picker' && top?.kind === 'pick-back') {
+      top.kind = 'picker';
+      return;
+    }
+    if (this.modalStack.some(m=>m.kind === kind)) return;
+    const id = ++this.modalSeq;
+    this.modalStack.push({id,kind,hash:location.hash || ''});
+    const state = {auraModal:this.modalKey,id};
+    try {
+      if (this.modalPopCount > 0 && this.modalHistoryActive()) {
+        this.modalPopCount--;
+        history.replaceState(state,'',this.currentUrl());
+      } else {
+        history.pushState(state,'',this.currentUrl());
+      }
+    } catch {}
+  }
+  modalDrop(kind,keepHistory = false) {
+    let i = this.modalStack.length - 1;
+    while (i >= 0 && this.modalStack[i].kind !== kind) i--;
+    if (i < 0) return false;
+    this.modalStack.splice(i,1);
+    if (this.unmounting || this.poppingModal || keepHistory) return true;
+    this.modalPopCount++;
+    this.scheduleModalPop();
+    return true;
+  }
+  scheduleModalPop() {
+    if (this.modalPopQueued) return;
+    this.modalPopQueued = true;
+    Promise.resolve().then(()=>{
+      this.modalPopQueued = false;
+      const n = this.modalPopCount;
+      this.modalPopCount = 0;
+      if (!n || this.unmounting || !this.modalHistoryActive()) return;
+      const top = this.modalStack[this.modalStack.length - 1];
+      this.modalExpectedPop = top ? top.id : 0;
+      clearTimeout(this.modalPopTimer);
+      this.modalPopTimer = setTimeout(()=>{ this.modalExpectedPop = null; },500);
+      try { history.go(-n); } catch { this.modalExpectedPop = null; }
+    });
+  }
+  consumeModalHistory(url) {
+    if (!this.modalPopCount || !this.modalHistoryActive()) return false;
+    this.modalPopCount = 0;
+    try { history.replaceState(null,'',url); return true; } catch { return false; }
+  }
+  setNavOpen(on) {
+    on = Boolean(on);
+    if (on === Boolean(this.navOpen)) return;
+    this.navOpen = on;
+    if (on) this.modalPush('nav');
+    else this.modalDrop('nav');
+  }
+  closeModalEntry(entry) {
+    if (entry.kind === 'picker') this.closePicker();
+    else if (entry.kind === 'player-library') { if (this.player?.library) void this.playerLibraryCommand('close'); }
+    else if (entry.kind === 'player') this.closePlayer();
+    else if (entry.kind === 'ring') this.closeRing();
+    else if (entry.kind === 'demo') { const d = this.$('.demo-dialog'); if (d?.open) d.close(); }
+    else if (entry.kind === 'camfull') this.setCamFull(false);
+    else if (entry.kind === 'editor-sub') {
+      if (this.editing?.back === 'lights') { this.openEditor({type:'lights'}); const d = this.$('.aura-dialog'); if (d) d.scrollTop = this.lightsScroll || 0; }
+      else if (this.editing?.back === 'server') { this.openServers(); const d = this.$('.aura-dialog'); if (d) d.scrollTop = this.serverScroll || 0; }
+    } else if (entry.kind === 'editor') {
+      if (this.editing?.saving) return;
+      this.closeEditor();
+    } else if (entry.kind === 'nav') {
+      this.setNavOpen(false);
+      this.queue();
+    }
+  }
+  handleModalPop(ev) {
+    if (ev?.type === 'hashchange') return false;
+    const state = ev && 'state' in ev ? ev.state : (typeof history !== 'undefined' ? history.state : null);
+    const ours = state?.auraModal === this.modalKey;
+    const landedId = ours ? Number(state.id) || 0 : 0;
+    if (this.modalExpectedPop !== null && landedId === this.modalExpectedPop) {
+      this.modalExpectedPop = null;
+      clearTimeout(this.modalPopTimer);
+      return true;
+    }
+    this.modalExpectedPop = null;
+    clearTimeout(this.modalPopTimer);
+    if (this.modalStack.length) {
+      const cut = this.modalStack.findIndex(m=>m.id > landedId);
+      if (cut >= 0) {
+        const popped = this.modalStack.slice(cut);
+        if (popped.length === 1 && popped[0].kind === 'editor' && this.editing?.saving) return true;
+        this.modalStack.length = cut;
+        const baseHash = popped[0].hash;
+        this.poppingModal = true;
+        try {
+          for (let i = popped.length - 1; i >= 0; i--) this.closeModalEntry(popped[i]);
+        } finally {
+          this.poppingModal = false;
+        }
+        return landedId > 0 || baseHash === (location.hash || '');
+      }
+    }
+    if (ours && !this.modalStack.some(m=>m.id === landedId) && this.modalHistoryAvailable()) {
+      const now = Date.now();
+      if (now - (this.modalSkipAt || 0) > 400) this.modalSkipCount = 0;
+      this.modalSkipAt = now;
+      if ((this.modalSkipCount = (this.modalSkipCount || 0) + 1) <= 5 && (history.length || 0) > 1) {
+        try { history.back(); } catch {}
+        return true;
+      }
+    }
+    return false;
+  }
+
   navigate(page,area = '') {
     if (page !== 'room' && !Object.prototype.hasOwnProperty.call(pages,page)) page = 'home';
     this.resetTileLight();
@@ -25426,7 +25635,10 @@ class AuraDomu extends HTMLElement {
     Object.assign(this.ui,{page,area,event:null});
     clearTimeout(this.eventTimer);
     const hash = page === 'room' ? `#pokoje/${encodeURIComponent(area)}` : pages[page] ? `#${pages[page]}` : '';
-    if (location.hash !== hash) history.pushState(null,'',hash || location.pathname + location.search);
+    const url = hash || location.pathname + (location.search || '');
+    if (location.hash !== hash) {
+      if (!this.consumeModalHistory(url)) history.pushState(null,'',url);
+    }
     this.render();
     this.scrollToCard();
   }
@@ -25459,7 +25671,7 @@ class AuraDomu extends HTMLElement {
   click(ev) {
     // kliknięcie po puszczeniu przytrzymanego przycisku nie przełącza świateł
     if (this.ringSkip) { this.ringSkip = false; ev.preventDefault(); return; }
-    if (this.navOpen && !ev.target.closest?.('.nav')) { ev.preventDefault(); ev.stopPropagation(); this.navOpen = false; this.queue(); return; }
+    if (this.navOpen && !ev.target.closest?.('.nav')) { ev.preventDefault(); ev.stopPropagation(); this.setNavOpen(false); this.queue(); return; }
     // tryb „Dostosuj” w pokoju: stuknięcie w urządzenie otwiera ustawienia Aura zamiast go przełączać
     // cel ustalamy tak samo jak dalej (także przycisk trafiony w trakcie animacji wejścia), dopiero potem blokujemy
     let virtualEdit = false;
@@ -25498,7 +25710,7 @@ class AuraDomu extends HTMLElement {
     if (button?.dataset.act === 'nav-scroll') { const nav = this.$('.nav'); nav.scrollBy({left:Number(button.dataset.dir) * nav.clientWidth * .6,behavior:'smooth'}); return; }
     if (button && (button.dataset.go || button.dataset.room)) {
       if (this.navOpen && button.dataset.slot === 'more') requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true}));
-      this.navOpen = false;
+      this.setNavOpen(false);
     }
     if (!button) {
       const opener = ev.target.closest?.('.media-card')?.querySelector?.('.media-open');
@@ -25518,7 +25730,7 @@ class AuraDomu extends HTMLElement {
         const sfDay = ev.target.closest?.('.sf-day[data-day]')?.dataset?.day || '';
         if (sfDay) this.weatherDay = sfDay;
       }
-      if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.();
+      if (this.editing?.type === 'notices') this.closeEditor();
       this.navigate(go);
     }
     if (act === 'weather-day' && button.dataset.day) {
@@ -25581,7 +25793,7 @@ class AuraDomu extends HTMLElement {
       try { localStorage.setItem('aura-domu:theme',this.themeMode); } catch {}
       this.queue();
     }
-    if (act === 'nav-more') { this.navOpen = !this.navOpen; this.queue(); }
+    if (act === 'nav-more') { this.setNavOpen(!this.navOpen); this.queue(); }
     if (act === 'clock-mode') { try { localStorage.setItem('aura-domu:clock',button.dataset.mode); } catch {} this.tick?.(); this.queue(); }
     if (act === 'nav-mode' || act === 'nav-style') {
       try { localStorage.setItem(act === 'nav-mode' ? 'aura-domu:nav' : 'aura-domu:nav-style',button.dataset.mode); } catch {}
@@ -25798,20 +26010,20 @@ class AuraDomu extends HTMLElement {
     if (act?.startsWith('server-') && this.serverAction(act,button)) return;
     if (act?.startsWith('vent-') && this.hrvAction(act,button)) return;
     if (act?.startsWith('garden-') && this.gardenAction(act,button)) return;
-    if (act === 'ed-close' && !this.editing?.saving) this.$('.aura-dialog').close();
+    if (act === 'ed-close' && !this.editing?.saving) this.closeEditor();
     if (act === 'virtual-new') { this.openVirtualEditor('',button.dataset.val); return; }
     if (act === 'virtual-edit') { this.openVirtualEditor(button.dataset.val); return; }
     if (act === 'virtual-backup' && this.canManageVirtual()) {
       this.openEditor({type:'virtual-backup',scope:this.virtualEditorScope(),base:this.virtualRecords,text:JSON.stringify({v:1,devices:this.virtualDefinitions},null,2)});
       return;
     }
-    if (act === 'ed-ha') { const id = button.dataset.val || this.editing?.id; this.$('.aura-dialog').close(); if (id) this.details(id,true); }
+    if (act === 'ed-ha') { const id = button.dataset.val || this.editing?.id; if (this.editing) this.editing.pickBack = null; this.closeEditor(true); if (id) this.details(id,true); }
     if (act && act.startsWith('ed-') && this.editing) this.editorAction(act,button.dataset.val);
     if (act?.startsWith('shared-')) { this.sharedDashboardAction(act,button.dataset.val); return; }
     if (act === 'tab-hide-page') { this.hideTabPage(button.dataset.val); return; }
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
-    if (act === 'menu-link' && menuLinkPathOk(button.dataset.path)) { this.navOpen = false; const back = location.pathname; this.openHaPage(button.dataset.path); watchAway(back,this.returnDelay()); return; }
+    if (act === 'menu-link' && menuLinkPathOk(button.dataset.path)) { this.setNavOpen(false); const back = location.pathname; this.openHaPage(button.dataset.path); watchAway(back,this.returnDelay()); return; }
     if (act === 'menu-link-new') { if (this.menuLinks().length < MENU_LINK_MAX) this.openEditor({type:'menulink',index:-1,name:'',path:'',icon:'spark'}); return; }
     if (act === 'menu-link-edit') {
       const i = Number(button.dataset.val), item = (cleanMenuLinks(this.uiPrefs().menu_links) || [])[i];
@@ -25905,7 +26117,7 @@ class AuraDomu extends HTMLElement {
       const id = button.dataset.val, cur = button.closest('[data-sev]')?.dataset.sev, next = {info:'warn',warn:'alert',alert:'info'}[cur] || 'warn';
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
-    if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.openHaPage('/config/updates'); }
+    if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.closeEditor(); this.openHaPage('/config/updates'); }
     if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent','stopped','bins'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
     if (act === 'stop-min' && ENTITY_REF.test(button.dataset.val || '')) {
@@ -26224,9 +26436,10 @@ class AuraDomu extends HTMLElement {
     if (this.config?.demo) {
       const row = this.row(id);
       if (!row) return;
+      const dlg = this.$('.demo-dialog');
       this.$('.demo-dialog h2').textContent = row.name;
       this.$('.demo-dialog p').textContent = `${this.stateText(row)} · ${row.id}`;
-      this.$('.demo-dialog').showModal();
+      if (dlg && !dlg.open) { dlg.showModal(); this.modalPush('demo'); }
       return;
     }
     this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));
@@ -26448,7 +26661,7 @@ class AuraDomu extends HTMLElement {
   // the bell window is gone: its 3 minutes must not close the same camera opened by hand later
   bellCameraEnd() { clearTimeout(this.bellCameraTimer); this.bellCameraAt = 0; }
   bellCameraOpen() { return Boolean(this.bellCameraAt && this.$('.aura-dialog')?.open && this.editing?.type === 'devpop'); }
-  bellCameraClose(cam,at) { const d = this.$('.aura-dialog'); if (this.bellCameraAt === at && d?.open && this.editing?.type === 'devpop' && this.editing.id === cam) d.close(); }
+  bellCameraClose(cam,at) { const d = this.$('.aura-dialog'); if (this.bellCameraAt === at && d?.open && this.editing?.type === 'devpop' && this.editing.id === cam) this.closeEditor(); }
   bellCameraOptions() {
     const own = this.uiPrefs().bell_camera, cams = this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
     const bells = this.getModel().rows.filter(r=>['binary_sensor','event'].includes(r.domain) && r.attrs.device_class === 'doorbell');

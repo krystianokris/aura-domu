@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Back button on phones:** pressing Back while a window, picker, player, ring menu, camera full screen or expanded bottom menu is open now closes the topmost one and keeps the current page. Closing with X removes the extra history step cleanly.
+- **Room tile with watering:** a room such as Garden no longer shows the card title "Watering" when nothing is watering. It shows the active zone or program while watering, and "Not watering" or the normal room status when idle.
 - **Robot vacuum and lawn mower:** when the robot stops with an error, its tile says why, for example that the clean water tank is empty. It works with every robot that gives the reason to Home Assistant.
 
 ## 0.47.0
