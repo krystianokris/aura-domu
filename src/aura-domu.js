@@ -2651,7 +2651,7 @@ const EN = {
   'Kolejne terminy pojawią się, gdy rada je opublikuje.':'More dates will appear once the council publishes them.','Najbliższe terminy dla każdego kosza':'Next date for each bin','Nadchodzące odbiory':'Upcoming collections','Źródło':'Source',
   // pogoda
   'z kierunku {d}':'from {d}','wg prognozy na tę godzinę':'from the forecast for this hour','Wiatr':'Wind','Kierunek':'Direction','Wilgotność':'Humidity','Punkt rosy':'Dew point','Ciśnienie':'Pressure','Zachmurzenie':'Cloud cover','Indeks UV':'UV index','Widoczność':'Visibility',
-  'Słońce':'Sun','wschód':'sunrise','zachód':'sunset','Wschód':'Sunrise','Zachód':'Sunset','Dziś':'Today','Jutro':'Tomorrow','Kalendarz':'Calendar','cały dzień':'all day','teraz':'now','wydarzenie':'event','wydarzenia':'events','wydarzeń':'events','{x} w najbliższych {d} dniach':'{x} in the next {d} days','Brak wydarzeń w najbliższych {d} dniach.':'No events in the next {d} days.','Ukryj szczegóły wydarzeń':'Hide event details','Wczytuję kalendarz…':'Loading the calendar…','Brak odczytu: {n} z {m} kalendarzy':'No reading: {n} of {m} calendars','Brak odczytu kalendarza z Home Assistant.':'Could not read the calendar from Home Assistant.','Czekam na prognozę z Home Assistant…':'Waiting for the forecast from Home Assistant…','Prognoza niedostępna w Home Assistant.':'Forecast unavailable in Home Assistant.','Najbliższe godziny':'Next hours','Kolejne dni':'Next days',
+  'Słońce':'Sun','wschód':'sunrise','zachód':'sunset','Wschód':'Sunrise','Zachód':'Sunset','Dzień dłuższy od najkrótszego':'Longer than shortest day','Dzień krótszy od najdłuższego':'Shorter than longest day','Dziś':'Today','Jutro':'Tomorrow','Kalendarz':'Calendar','cały dzień':'all day','teraz':'now','wydarzenie':'event','wydarzenia':'events','wydarzeń':'events','{x} w najbliższych {d} dniach':'{x} in the next {d} days','Brak wydarzeń w najbliższych {d} dniach.':'No events in the next {d} days.','Ukryj szczegóły wydarzeń':'Hide event details','Wczytuję kalendarz…':'Loading the calendar…','Brak odczytu: {n} z {m} kalendarzy':'No reading: {n} of {m} calendars','Brak odczytu kalendarza z Home Assistant.':'Could not read the calendar from Home Assistant.','Czekam na prognozę z Home Assistant…':'Waiting for the forecast from Home Assistant…','Prognoza niedostępna w Home Assistant.':'Forecast unavailable in Home Assistant.','Najbliższe godziny':'Next hours','Kolejne dni':'Next days',
   'Brak encji pogody w Home Assistant.':'No weather entity in Home Assistant.','Prognoza na 5 dni':'5-day forecast',
   // ogrzewanie
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
@@ -4700,6 +4700,32 @@ const numberStep = (attrs,now,dir) => {
   const at = (now - base) / step, n = dir > 0 ? Math.floor(at + 1e-6) + 1 : Math.ceil(at - 1e-6) - 1;
   return Math.min(max,Math.max(min,Number((base + n * step).toFixed(Math.max(decimals(step),decimals(base))))));
 };
+// Day length from latitude without internet; returns null near the poles or when the change is under a minute
+const sunDayMinutes = (lat,decl) => {
+  const deg = Math.PI / 180, phi = lat * deg;
+  const cosH = (Math.sin(-0.833 * deg) - Math.sin(phi) * Math.sin(decl)) / (Math.cos(phi) * Math.cos(decl));
+  if (!Number.isFinite(cosH) || cosH <= -1 || cosH >= 1) return null;
+  return (1440 / Math.PI) * Math.acos(cosH);
+};
+const sunDeclination = ms => {
+  const deg = Math.PI / 180, d = ms / 86400000 - 10957.5;
+  const g = (357.529 + 0.98560028 * d) * deg;
+  const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * deg;
+  return Math.asin(Math.sin(23.439 * deg) * Math.sin(L));
+};
+const sunDayShift = (lat,now = Date.now()) => {
+  if (lat == null || lat === '') return null;
+  const phi = Number(lat);
+  if (!Number.isFinite(phi) || Math.abs(phi) >= 90) return null;
+  const ob = 23.439 * Math.PI / 180, a = sunDayMinutes(phi,ob), b = sunDayMinutes(phi,-ob);
+  if (a == null || b == null) return null;
+  const today = sunDayMinutes(phi,sunDeclination(now)), prev = sunDayMinutes(phi,sunDeclination(now - 86400000)), next = sunDayMinutes(phi,sunDeclination(now + 86400000));
+  if (today == null || prev == null || next == null) return null;
+  const min = Math.min(a,b), max = Math.max(a,b);
+  if (Math.round(today - min) <= 0 || Math.round(max - today) <= 0) return null;
+  const longer = next >= prev, minutes = Math.round(longer ? today - min : max - today);
+  return minutes > 0 ? {longer,minutes} : null;
+};
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 /* prosty zapis do YAML (obiekty, listy, teksty, liczby) dla generatora konfiguracji */
 const yamlStr = v => /^[\w.\-\/]+$/.test(v) && !/^(true|false|null|yes|no|on|off|~|-?\d[\d.e+\-]*)$/i.test(v) ? v : JSON.stringify(v);
@@ -5635,7 +5661,7 @@ const VIRTUAL_TILE = 'virtual.';
 const virtualIdOk = id => typeof id === 'string' && /^virtual:[a-f0-9]{32}$/.test(id);
 const virtualEntityOk = id => typeof id === 'string' && id.length <= 255 && ENTITY_REF.test(id) && !id.includes('#');
 const virtualTextOk = text => typeof text === 'string' && text.length <= VIRTUAL_NAME_LIMIT && !/[\u0000-\u001f]/.test(text);
-const virtualIconOk = value => value === 'device' || DEVICE_ICONS.some(([key])=>key === value);
+const virtualIconOk = value => typeof value === 'string' && value.length <= 140 && (value === 'device' || DEVICE_ICONS.some(([key])=>key === value) || OWN_ICON_MDI.test(value));
 const cleanVirtualDevice = value => {
   if (!isObj(value) || !virtualTextOk(value.name) || !value.name.trim() ||
       typeof value.room !== 'string' || value.room.length > 64 || !value.room.trim() ||
@@ -6631,6 +6657,15 @@ class AuraDomu extends HTMLElement {
         entry.add[at] = to;
         for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
         if (entry.size?.[key]) { entry.size[`ent:${to}`] = entry.size[key]; delete entry.size[key]; }
+        // Keep chips attached to the swapped tile when the new entity does not already have its own.
+        const copyChips = map => {
+          const src = map?.[from]?.chips, dst = map?.[to]?.chips;
+          if (!Array.isArray(src) || !src.length || Array.isArray(dst) && dst.length) return;
+          const moved = src.filter(c=>isObj(c) && c.e !== to).map(c=>({...c}));
+          if (moved.length) map[to] = {...(isObj(map[to]) ? map[to] : {}),chips:moved};
+        };
+        if (own && isObj(q.own?.[tab]?.presentation)) copyChips(q.own[tab].presentation);
+        if (isObj(q.entities)) copyChips(q.entities);
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
         const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
@@ -7655,7 +7690,7 @@ class AuraDomu extends HTMLElement {
     return `<div class="tile-edit-bar" role="group" aria-label="${escapeHTML(item.label)}"><b>${escapeHTML(item.label)}</b>${arrows}${widths}${
       item.action ? mini('sec-action-edit',`data-id="${escapeHTML(item.key.slice(4))}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')})
       : vid ? this.canManageVirtual() ? mini('virtual-edit',`data-val="${escapeHTML(vid)}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')}) : ''
-      : item.custom && entity === 'ent:' ? mini('edit',`data-id="${id}"${own ? ` data-tab="${t}"` : ''}`,'Chipy','Chipy: {n}',{glyph:icon('settings')})
+      : item.custom && entity === 'ent:' ? mini('edit',`data-id="${id}"${own ? ` data-tab="${t}"` : ''}`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')})
         + mini('tab-tile-swap',at,'Zmień encję','Zmień encję: {n}')
       : entity === 'entity:' ? mini('edit',`data-id="${id}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')}) : ''}${
       moveTo ? mini('own-sep-moveto',at,'Przenieś do…','Przenieś: {n}') : ''}${
@@ -9388,7 +9423,8 @@ class AuraDomu extends HTMLElement {
   // icon picker: any mdi: name can be typed, also one that is not on the list
   pickTyped(text) {
     const list = this.$('.pick-dialog')?.querySelector('.pick-list');
-    if (this.picking?.kind !== 'devicon' || !list) return;
+    const isIcon = this.picking?.kind === 'devicon' || this.picking?.kind === 'virtual-device' && this.picking?.id === 'icon';
+    if (!isIcon || !list) return;
     list.querySelector('[data-typed]')?.remove();
     const name = `mdi:${String(text).trim().toLowerCase().replace(/^mdi:/,'')}`;
     if (!OWN_ICON_MDI.test(name) || [...list.children].some(b=>b.dataset.val === name)) return;
@@ -9434,7 +9470,8 @@ class AuraDomu extends HTMLElement {
     }
     this.closePicker();
     // tylko wartość z aktualnej listy (pokój mógł w międzyczasie zniknąć), a ponowny wybór tego samego nic nie zapisuje
-    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val) && !(pick.kind === 'devicon' && OWN_ICON_MDI.test(val))) return;
+    const isIcon = pick.kind === 'devicon' || pick.kind === 'virtual-device' && pick.id === 'icon';
+    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val) && !(isIcon && OWN_ICON_MDI.test(val))) return;
     if (p.apply) { p.apply(val); return; }
     if (pick.kind === 'person-device') this.setPrefs(q=>{
       const key = personDevicePref(pick.id);
@@ -11324,7 +11361,7 @@ class AuraDomu extends HTMLElement {
     const title = T('Wirtualne urządzenia');
     const listing = rows.map(([id,d])=>{
       const room = this._hass?.areas?.[d.room];
-      return `<div class="f1-row">${icon(d.icon)}<div><b>${escapeHTML(d.name)}</b><small>${escapeHTML(room ? this.displayText(room.name || d.room) : T('Ten pokój nie istnieje'))}</small></div>
+      return `<div class="f1-row">${anyIcon(d.icon)}<div><b>${escapeHTML(d.name)}</b><small>${escapeHTML(room ? this.displayText(room.name || d.room) : T('Ten pokój nie istnieje'))}</small></div>
         ${manage ? `<button class="mini" data-act="virtual-edit" data-val="${escapeHTML(id)}" aria-haspopup="dialog">${T('Edytuj')}</button>` : ''}</div>`;
     }).join('');
     const message = available && this._hass?.connected !== false ? T('Wirtualne urządzenia zmienia tylko administrator.')
@@ -11358,7 +11395,8 @@ class AuraDomu extends HTMLElement {
     } else if (field === 'icon') {
       title = T('Ikona');
       value = d.icon;
-      options = [['device',T('Urządzenie'),icon('device')],...DEVICE_ICONS.map(([key,label])=>[key,T(label),icon(key)])];
+      const names = OWN_ICON_MDI.test(d.icon) && !OWN_MDI.includes(d.icon.slice(4)) ? [d.icon.slice(4),...OWN_MDI] : OWN_MDI;
+      options = [['device',T('Urządzenie'),icon('device')],...DEVICE_ICONS.map(([key,label])=>[key,T(label),icon(key)]),...names.map(n=>[`mdi:${n}`,n,ownIcon(`mdi:${n}`)])];
       apply = next=>{ d.icon = next; };
     } else {
       const index = /^row:\d+$/.test(field) ? Number(field.slice(4)) : -1;
@@ -11417,7 +11455,7 @@ class AuraDomu extends HTMLElement {
     };
     const pick = (field,label,disabled = false,glyph = '') => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${glyph}${escapeHTML(label)}</button>`;
     const roomLabel = area ? this.displayText(area.name || d.room) : d.room ? T('Ten pokój nie istnieje') : T('Wybierz pokój…');
-    const iconLabel = DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie';
+    const iconLabel = OWN_ICON_MDI.test(d.icon) ? d.icon : T(DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie');
     const rows = d.rows.map((row,i)=>`<div class="card-list"><div class="modes">
         ${pick(`row:${i}`,labelOf(row.entity))}${this.sectionArrows('ed-virtual',String(i),labelOf(row.entity),i,d.rows.length)}
         ${button('remove','Usuń',String(i),ed.saving)}</div>
@@ -11427,7 +11465,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list virtual-fields">
         <label class="ed-label">${T('Nazwa')}<input class="ed-input virtual-name" maxlength="${VIRTUAL_NAME_LIMIT}" value="${escapeHTML(d.name)}" autocomplete="off"${ed.saving ? ' disabled' : ''}></label>
         <p class="note-line">${T('Pokój')}</p>${pick('room',roomLabel)}
-        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel),false,icon(virtualIconOk(d.icon) ? d.icon : 'device'))}
+        <p class="note-line">${T('Ikona')}</p>${pick('icon',iconLabel,false,anyIcon(virtualIconOk(d.icon) ? d.icon : 'device'))}
         <p class="note-line">${T('Główny stan')}</p>${pick('status',d.status ? labelOf(d.status) : T('Brak'))}
         <button class="preset" data-act="ed-virtual-hide-unavailable" aria-pressed="${Boolean(d.hide_unavailable)}"${ed.saving ? ' disabled' : ''}>${escapeHTML(T('Ukryj niedostępne wiersze'))}</button>
         ${rows}${pick('add',T('Dodaj encję'),d.rows.length >= VIRTUAL_ROW_LIMIT)}
@@ -22512,14 +22550,20 @@ class AuraDomu extends HTMLElement {
 
   // Sun tile: the next event (sunrise at night, sunset by day) as the big time, the other one once below; each with its day,
   // because after sunset both times already belong to tomorrow and the sunrise shifts by a minute or so from day to day
-  sunTile(sun,night,row) {
+  sunTile(sun,night,row,now = Date.now()) {
     const ts = v => { const t = Date.parse(v); return v && Number.isFinite(t) ? t : null; };
     const rise = sun ? ts(sun.attrs.next_rising) : null, set = sun ? ts(sun.attrs.next_setting) : null;
     const day = t => { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('dziś') : d === 1 ? T('jutro') : dtf(loc(),{weekday:'short',timeZone:this._hass?.config?.time_zone}).format(t); };
     const [main,mainKey,other,otherKey] = night ? [rise,'Wschód',set,'Zachód'] : [set,'Zachód',rise,'Wschód'];
     const value = main == null ? '—' : this.time(main);
     const caption = main == null ? '' : `<span class="sun-when">${escapeHTML(`${T(mainKey)} ${day(main)}`)}</span>`;
-    const rows = other == null ? '' : `<div class="device-rows">${row(T(otherKey),`${day(other)} ${this.time(other)}`)}</div>`;
+    const shift = sun ? sunDayShift(this._hass?.config?.latitude ?? this._hass?.states?.['zone.home']?.attributes?.latitude,now) : null;
+    const shiftText = shift ? [Math.floor(shift.minutes / 60) && T('{n} godz.',{n:Math.floor(shift.minutes / 60)}),shift.minutes % 60 && T('{n} min',{n:shift.minutes % 60})].filter(Boolean).join(' ') : '';
+    const list = [
+      other != null && row(T(otherKey),`${day(other)} ${this.time(other)}`),
+      shift && row(T(shift.longer ? 'Dzień dłuższy od najkrótszego' : 'Dzień krótszy od najdłuższego'),shiftText),
+    ].filter(Boolean).join('');
+    const rows = list ? `<div class="device-rows">${list}</div>` : '';
     return `<article class="tile sun-tile"><span class="label">${icon(night ? 'moon' : 'sun')}${escapeHTML(T('Słońce'))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${caption}${rows}</div></article>`;
   }
 

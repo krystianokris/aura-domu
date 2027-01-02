@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "Menu e aspeto",
     "Ukryj tę zakładkę": "Ocultar este separador",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Oculto: {n}. Reponha-o aqui: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "desativar, ativar, mostrar, remover separador"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "desativar, ativar, mostrar, remover separador",
+    "Dzień dłuższy od najkrótszego": "Dia mais longo que o mais curto",
+    "Dzień krótszy od najdłuższego": "Dia mais curto que o mais longo"
   },
   "demo": {
     "Sufit": "Luz do teto",

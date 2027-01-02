@@ -2324,7 +2324,9 @@
     "Menu i wygląd": "Meniu și aspect",
     "Ukryj tę zakładkę": "Ascunde această filă",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Ascuns: {n}. Îl readuci de aici: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "dezactivează, activează, arată, elimină fila"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "dezactivează, activează, arată, elimină fila",
+    "Dzień dłuższy od najkrótszego": "Zi mai lungă decât cea mai scurtă",
+    "Dzień krótszy od najdłuższego": "Zi mai scurtă decât cea mai lungă"
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "เมนูและรูปลักษณ์",
     "Ukryj tę zakładkę": "ซ่อนแท็บนี้",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "ซ่อนแล้ว: {n} นำกลับมาได้ที่: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "ปิด เปิด แสดง ลบแท็บ"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "ปิด เปิด แสดง ลบแท็บ",
+    "Dzień dłuższy od najkrótszego": "กลางวันยาวกว่าวันที่สั้นที่สุด",
+    "Dzień krótszy od najdłuższego": "กลางวันสั้นกว่าวันที่ยาวที่สุด"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

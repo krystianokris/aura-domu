@@ -2328,7 +2328,9 @@
     "Menu i wygląd": "Меню та вигляд",
     "Ukryj tę zakładkę": "Приховати цю вкладку",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Приховано: {n}. Повернути можна тут: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "вимкнути, увімкнути, сховати, показати, прибрати вкладку"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "вимкнути, увімкнути, сховати, показати, прибрати вкладку",
+    "Dzień dłuższy od najkrótszego": "День довший за найкоротший",
+    "Dzień krótszy od najdłuższego": "День коротший за найдовший"
   },
   "demo": {
     "Sufit": "Стельове світло",

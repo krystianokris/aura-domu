@@ -2327,7 +2327,9 @@
     "Menu i wygląd": "Меню и внешний вид",
     "Ukryj tę zakładkę": "Скрыть эту вкладку",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Скрыто: {n}. Вернуть можно здесь: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "выключить, включить, спрятать, показать, убрать вкладку"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "выключить, включить, спрятать, показать, убрать вкладку",
+    "Dzień dłuższy od najkrótszego": "День длиннее самого короткого",
+    "Dzień krótszy od najdłuższego": "День короче самого длинного"
   },
   "demo": {
     "Sufit": "Потолочный свет",

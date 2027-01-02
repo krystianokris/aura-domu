@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "Menu og udseende",
     "Ukryj tę zakładkę": "Skjul denne fane",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Skjult: {n}. Hent den frem igen her: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "slå fra, slå til, deaktiver, vis, fjern fane"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "slå fra, slå til, deaktiver, vis, fjern fane",
+    "Dzień dłuższy od najkrótszego": "Dagen er længere end årets korteste",
+    "Dzień krótszy od najdłuższego": "Dagen er kortere end årets længste"
   },
   "demo": {
     "Sufit": "Loftlys",

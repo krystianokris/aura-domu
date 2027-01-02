@@ -2288,7 +2288,9 @@
     "Menu i wygląd": "Meny och utseende",
     "Ukryj tę zakładkę": "Dölj den här fliken",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Dold: {n}. Ta tillbaka den här: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "stäng av, slå på, inaktivera, visa, ta bort flik"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "stäng av, slå på, inaktivera, visa, ta bort flik",
+    "Dzień dłuższy od najkrótszego": "Dagen längre än årets kortaste",
+    "Dzień krótszy od najdłuższego": "Dagen kortare än årets längsta"
   },
   "countries": {
     "Australia": "Australien",

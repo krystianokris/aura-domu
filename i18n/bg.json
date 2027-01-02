@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "Меню и външен вид",
     "Ukryj tę zakładkę": "Скрий този раздел",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Скрито: {n}. Върни го оттук: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "изключи, включи, скрий, покажи, премахни раздел"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "изключи, включи, скрий, покажи, премахни раздел",
+    "Dzień dłuższy od najkrótszego": "Денят е по-дълъг от най-късия",
+    "Dzień krótszy od najdłuższego": "Денят е по-кратък от най-дългия"
   },
   "demo": {
     "Sufit": "Таван",

@@ -1140,6 +1140,10 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .device-rows div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding-bottom:4px}
 .device-rows .vrow-ctl,.device-rows .vrow-pick{padding:3px 9px;min-height:26px;font-size:12px;max-width:60%;flex-shrink:0}
 .device-rows span{color:var(--muted)}
+.device-rows .vrow-num{display:inline-flex;align-items:center;gap:4px;max-width:65%;flex-shrink:0}
+.device-rows .vrow-step{width:30px;padding:0;justify-content:center;font-size:15px;max-width:none}
+.device-rows .vrow-val{min-width:44px;min-height:26px;padding:0 4px;color:var(--ink);font-size:12px;font-weight:500;text-align:center;overflow-wrap:anywhere}
+@media (pointer:coarse){.device-rows .vrow-step{width:38px;min-height:34px}.device-rows .vrow-val{min-height:34px}}
 .device-rows b{font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
 .device-actions{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
 .mini[aria-pressed=true]{background:var(--concave);color:var(--accent);box-shadow:var(--sunken-sm)}
@@ -2647,7 +2651,7 @@ const EN = {
   'Kolejne terminy pojawią się, gdy rada je opublikuje.':'More dates will appear once the council publishes them.','Najbliższe terminy dla każdego kosza':'Next date for each bin','Nadchodzące odbiory':'Upcoming collections','Źródło':'Source',
   // pogoda
   'z kierunku {d}':'from {d}','wg prognozy na tę godzinę':'from the forecast for this hour','Wiatr':'Wind','Kierunek':'Direction','Wilgotność':'Humidity','Punkt rosy':'Dew point','Ciśnienie':'Pressure','Zachmurzenie':'Cloud cover','Indeks UV':'UV index','Widoczność':'Visibility',
-  'Słońce':'Sun','wschód':'sunrise','zachód':'sunset','Wschód':'Sunrise','Zachód':'Sunset','Dziś':'Today','Jutro':'Tomorrow','Kalendarz':'Calendar','cały dzień':'all day','teraz':'now','wydarzenie':'event','wydarzenia':'events','wydarzeń':'events','{x} w najbliższych {d} dniach':'{x} in the next {d} days','Brak wydarzeń w najbliższych {d} dniach.':'No events in the next {d} days.','Ukryj szczegóły wydarzeń':'Hide event details','Wczytuję kalendarz…':'Loading the calendar…','Brak odczytu: {n} z {m} kalendarzy':'No reading: {n} of {m} calendars','Brak odczytu kalendarza z Home Assistant.':'Could not read the calendar from Home Assistant.','Czekam na prognozę z Home Assistant…':'Waiting for the forecast from Home Assistant…','Prognoza niedostępna w Home Assistant.':'Forecast unavailable in Home Assistant.','Najbliższe godziny':'Next hours','Kolejne dni':'Next days',
+  'Słońce':'Sun','wschód':'sunrise','zachód':'sunset','Wschód':'Sunrise','Zachód':'Sunset','Dzień dłuższy od najkrótszego':'Longer than shortest day','Dzień krótszy od najdłuższego':'Shorter than longest day','Dziś':'Today','Jutro':'Tomorrow','Kalendarz':'Calendar','cały dzień':'all day','teraz':'now','wydarzenie':'event','wydarzenia':'events','wydarzeń':'events','{x} w najbliższych {d} dniach':'{x} in the next {d} days','Brak wydarzeń w najbliższych {d} dniach.':'No events in the next {d} days.','Ukryj szczegóły wydarzeń':'Hide event details','Wczytuję kalendarz…':'Loading the calendar…','Brak odczytu: {n} z {m} kalendarzy':'No reading: {n} of {m} calendars','Brak odczytu kalendarza z Home Assistant.':'Could not read the calendar from Home Assistant.','Czekam na prognozę z Home Assistant…':'Waiting for the forecast from Home Assistant…','Prognoza niedostępna w Home Assistant.':'Forecast unavailable in Home Assistant.','Najbliższe godziny':'Next hours','Kolejne dni':'Next days',
   'Brak encji pogody w Home Assistant.':'No weather entity in Home Assistant.','Prognoza na 5 dni':'5-day forecast',
   // ogrzewanie
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
@@ -2962,7 +2966,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-53a5643d1bc46959.json","checksum":"53a5643d1bc4695982f53ed57f0a252b6b2ac7e5511eb51c854a227682a86d75"},{"code":"cs","name":"Čeština","filename":"language-cs-cb3da3037f262915.json","checksum":"cb3da3037f26291524428f5fd87b2f8ba1cb6548a47e8879af423b5ec5a83d69"},{"code":"da","name":"Dansk","filename":"language-da-0855fe0a0b39c225.json","checksum":"0855fe0a0b39c22522f5748b47d5063ec5212a666a2b8cedea18f9d27ba8ebe9"},{"code":"de","name":"Deutsch","filename":"language-de-bde45a15b9ebbce6.json","checksum":"bde45a15b9ebbce603622da0ecc42b4ffd8c7f253826f61f3c12d62dd78eed01"},{"code":"el","name":"Ελληνικά","filename":"language-el-0a8ba13f0946f0a7.json","checksum":"0a8ba13f0946f0a76169dd96c901568181ea548cfbbe6a3bb3e6b9e85c4987a7"},{"code":"es","name":"Español","filename":"language-es-77ba34c3b0585f20.json","checksum":"77ba34c3b0585f2076af0322615b0d67e23b2624ad70568cbfb5c50c03a25670"},{"code":"fr","name":"Français","filename":"language-fr-2b82d861a1d20ca2.json","checksum":"2b82d861a1d20ca2b0c3f168cc1782e02e7d4c9db7b538e2025e146c7dc4a9b3"},{"code":"hu","name":"Magyar","filename":"language-hu-0e2794194f0d0002.json","checksum":"0e2794194f0d00023078ea964400c1020f71b1ef5a1a3dd28c4f2769acc9f458"},{"code":"it","name":"Italiano","filename":"language-it-025dc50d27a7b6a6.json","checksum":"025dc50d27a7b6a67a01884781fce36ed327ca8d1843d5c4be0bcd52c7eac8f1"},{"code":"nl","name":"Nederlands","filename":"language-nl-545ffe43ade23764.json","checksum":"545ffe43ade2376430e325a684993b414079bcd3ba67a9ffcd0575d86ed7dfa4"},{"code":"pt","name":"Português","filename":"language-pt-4c219394e1ac3491.json","checksum":"4c219394e1ac3491775e81337bccc5c9ce1457f7b7c21dcd02641d3f2c0b6d5c"},{"code":"ro","name":"Română","filename":"language-ro-2e9ea27c158f3aeb.json","checksum":"2e9ea27c158f3aeb9969525a998d980edc5acdf837c8d5fef54b1d0cb62ce211"},{"code":"ru","name":"Русский","filename":"language-ru-17a83cbda7253730.json","checksum":"17a83cbda7253730daa09f94c5721d729a554e7bb9dd18ea4e352bfcfc951868"},{"code":"sk","name":"Slovenčina","filename":"language-sk-85c92278f05b69f7.json","checksum":"85c92278f05b69f7282555f322fb273aea7abfac54da3e9f34f0636c8f410363"},{"code":"sv","name":"Svenska","filename":"language-sv-16627c0f9e273c60.json","checksum":"16627c0f9e273c6090e81a2ddfe64ed3644f46462c69e6ffb5faa1c56e2b1993"},{"code":"th","name":"ไทย","filename":"language-th-8878ec96d37b1672.json","checksum":"8878ec96d37b1672d0d0a1fc3e3511d8c32fff42fc112d47e9f1a3b612d2c080"},{"code":"uk","name":"Українська","filename":"language-uk-655f2474c7c024e0.json","checksum":"655f2474c7c024e044c88df7d73481063f9a72e8e584cb7248edc5f5760c319a"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-5e462898e5db1224.json","checksum":"5e462898e5db122459e636b312cff5130a3e045067090fc2b94c31b574a4faa5"},{"code":"cs","name":"Čeština","filename":"language-cs-68c72d75653965a3.json","checksum":"68c72d75653965a313532cbccfcf211e3d51a958d4ad8df7ddaa83e906418913"},{"code":"da","name":"Dansk","filename":"language-da-e8e06597a209f631.json","checksum":"e8e06597a209f631d4b338524d962487e7cbc5022ca53bd4e4594c77d6dd7acf"},{"code":"de","name":"Deutsch","filename":"language-de-99449d2d601d70d9.json","checksum":"99449d2d601d70d94901bc381b2357f80cf03c7a00cf25bc63e134e3e039ab42"},{"code":"el","name":"Ελληνικά","filename":"language-el-068f122a93cf532b.json","checksum":"068f122a93cf532be157fb1c0e34b474ece2c5a027fb01fcef9cd937823b2d98"},{"code":"es","name":"Español","filename":"language-es-36b57af11b1e88bf.json","checksum":"36b57af11b1e88bfa879d57d5a799819c978090df45eaf97a0ef62bd3c93d09d"},{"code":"fr","name":"Français","filename":"language-fr-d1a8f7420eab173a.json","checksum":"d1a8f7420eab173a2486a3e87fa73e17f6637e85b367dc7efed7071c2618e9b4"},{"code":"hu","name":"Magyar","filename":"language-hu-871a034b49afa9aa.json","checksum":"871a034b49afa9aac23bad09006b792ebd9bb7e9ba6ff83f82348e7d8bbe5db6"},{"code":"it","name":"Italiano","filename":"language-it-1bf22102aa507635.json","checksum":"1bf22102aa507635355c2326db9708bfab537d50355c495247ac237b89f66734"},{"code":"nl","name":"Nederlands","filename":"language-nl-5402b271bb7aa2c9.json","checksum":"5402b271bb7aa2c9d4fa4c7e65f676b1000b49f53ac214b451d6366a6fd09046"},{"code":"pt","name":"Português","filename":"language-pt-180937d9ea89ff0f.json","checksum":"180937d9ea89ff0fdf551c61a2c2fc3491509e4008865d7ea7a5c924bc11c649"},{"code":"ro","name":"Română","filename":"language-ro-0bde4ed4e459b11a.json","checksum":"0bde4ed4e459b11a52efc6a017fc20d16aac130c9a420f6c471389a870b622de"},{"code":"ru","name":"Русский","filename":"language-ru-54aac326327c8fc7.json","checksum":"54aac326327c8fc7101736e245f684e545e08648768a4da52228e87ea75b993e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b8cc07fcf082d11c.json","checksum":"b8cc07fcf082d11cf8eedb253d5ababf9ef84ce978166544b8af5828ee25a280"},{"code":"sv","name":"Svenska","filename":"language-sv-c70bac90601c0235.json","checksum":"c70bac90601c02358b3cf71067d65e9cfaf7cda052473b2fa7b62218fce7f3ed"},{"code":"th","name":"ไทย","filename":"language-th-f329a9b5250b6511.json","checksum":"f329a9b5250b65118c2d4516b098bc5038b61ae565bd224465aad8c2fe517949"},{"code":"uk","name":"Українська","filename":"language-uk-a39b4982dd6f45b6.json","checksum":"a39b4982dd6f45b6a1f9752842cec906478e3c6a98726d7d19e8eeef7e11116a"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -4688,6 +4692,41 @@ const cleanBinKinds = v => {
 };
 const BIN_PRESETS = [[/peterborough/i,{czarny:'odpady zmieszane','brązowy':'odpady ogrodowe',zielony:'recykling'}]];
 const W_ACC = {'poniedziałek':'w poniedziałek','wtorek':'we wtorek','środa':'w środę','czwartek':'w czwartek','piątek':'w piątek','sobota':'w sobotę','niedziela':'w niedzielę'};
+// #515 decimal places of a step or a value, e.g. 0.05 -> 2
+const decimals = v => { const m = /^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/i.exec(String(Number(v))); return m ? Math.min(10,Math.max(0,(m[1] || '').length - Number(m[2] || 0))) : 0; };
+// the next value on the grid of a number entity (min, max, step), without 0.30000000000000004
+const numberStep = (attrs,now,dir) => {
+  const num = (v,other) => v == null || v === '' || !Number.isFinite(Number(v)) ? other : Number(v);
+  const min = num(attrs?.min,-Infinity), max = num(attrs?.max,Infinity), step = num(attrs?.step,1) > 0 ? num(attrs?.step,1) : 1, base = Number.isFinite(min) ? min : 0;
+  const at = (now - base) / step, n = dir > 0 ? Math.floor(at + 1e-6) + 1 : Math.ceil(at - 1e-6) - 1;
+  return Math.min(max,Math.max(min,Number((base + n * step).toFixed(Math.max(decimals(step),decimals(base))))));
+};
+// Day length from latitude without internet; returns null near the poles or when the change is under a minute
+const sunDayMinutes = (lat,decl) => {
+  const deg = Math.PI / 180, phi = lat * deg;
+  const cosH = (Math.sin(-0.833 * deg) - Math.sin(phi) * Math.sin(decl)) / (Math.cos(phi) * Math.cos(decl));
+  if (!Number.isFinite(cosH) || cosH <= -1 || cosH >= 1) return null;
+  return (1440 / Math.PI) * Math.acos(cosH);
+};
+const sunDeclination = ms => {
+  const deg = Math.PI / 180, d = ms / 86400000 - 10957.5;
+  const g = (357.529 + 0.98560028 * d) * deg;
+  const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * deg;
+  return Math.asin(Math.sin(23.439 * deg) * Math.sin(L));
+};
+const sunDayShift = (lat,now = Date.now()) => {
+  if (lat == null || lat === '') return null;
+  const phi = Number(lat);
+  if (!Number.isFinite(phi) || Math.abs(phi) >= 90) return null;
+  const ob = 23.439 * Math.PI / 180, a = sunDayMinutes(phi,ob), b = sunDayMinutes(phi,-ob);
+  if (a == null || b == null) return null;
+  const today = sunDayMinutes(phi,sunDeclination(now)), prev = sunDayMinutes(phi,sunDeclination(now - 86400000)), next = sunDayMinutes(phi,sunDeclination(now + 86400000));
+  if (today == null || prev == null || next == null) return null;
+  const min = Math.min(a,b), max = Math.max(a,b);
+  if (Math.round(today - min) <= 0 || Math.round(max - today) <= 0) return null;
+  const longer = next >= prev, minutes = Math.round(longer ? today - min : max - today);
+  return minutes > 0 ? {longer,minutes} : null;
+};
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 /* prosty zapis do YAML (obiekty, listy, teksty, liczby) dla generatora konfiguracji */
 const yamlStr = v => /^[\w.\-\/]+$/.test(v) && !/^(true|false|null|yes|no|on|off|~|-?\d[\d.e+\-]*)$/i.test(v) ? v : JSON.stringify(v);
@@ -5623,7 +5662,7 @@ const VIRTUAL_TILE = 'virtual.';
 const virtualIdOk = id => typeof id === 'string' && /^virtual:[a-f0-9]{32}$/.test(id);
 const virtualEntityOk = id => typeof id === 'string' && id.length <= 255 && ENTITY_REF.test(id) && !id.includes('#');
 const virtualTextOk = text => typeof text === 'string' && text.length <= VIRTUAL_NAME_LIMIT && !/[\u0000-\u001f]/.test(text);
-const virtualIconOk = value => value === 'device' || DEVICE_ICONS.some(([key])=>key === value);
+const virtualIconOk = value => typeof value === 'string' && value.length <= 140 && (value === 'device' || DEVICE_ICONS.some(([key])=>key === value) || OWN_ICON_MDI.test(value));
 const cleanVirtualDevice = value => {
   if (!isObj(value) || !virtualTextOk(value.name) || !value.name.trim() ||
       typeof value.room !== 'string' || value.room.length > 64 || !value.room.trim() ||
@@ -6619,6 +6658,15 @@ class AuraDomu extends HTMLElement {
         entry.add[at] = to;
         for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
         if (entry.size?.[key]) { entry.size[`ent:${to}`] = entry.size[key]; delete entry.size[key]; }
+        // Keep chips attached to the swapped tile when the new entity does not already have its own.
+        const copyChips = map => {
+          const src = map?.[from]?.chips, dst = map?.[to]?.chips;
+          if (!Array.isArray(src) || !src.length || Array.isArray(dst) && dst.length) return;
+          const moved = src.filter(c=>isObj(c) && c.e !== to).map(c=>({...c}));
+          if (moved.length) map[to] = {...(isObj(map[to]) ? map[to] : {}),chips:moved};
+        };
+        if (own && isObj(q.own?.[tab]?.presentation)) copyChips(q.own[tab].presentation);
+        if (isObj(q.entities)) copyChips(q.entities);
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
         const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
@@ -7643,7 +7691,7 @@ class AuraDomu extends HTMLElement {
     return `<div class="tile-edit-bar" role="group" aria-label="${escapeHTML(item.label)}"><b>${escapeHTML(item.label)}</b>${arrows}${widths}${
       item.action ? mini('sec-action-edit',`data-id="${escapeHTML(item.key.slice(4))}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')})
       : vid ? this.canManageVirtual() ? mini('virtual-edit',`data-val="${escapeHTML(vid)}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')}) : ''
-      : item.custom && entity === 'ent:' ? mini('edit',`data-id="${id}"${own ? ` data-tab="${t}"` : ''}`,'Chipy','Chipy: {n}',{glyph:icon('settings')})
+      : item.custom && entity === 'ent:' ? mini('edit',`data-id="${id}"${own ? ` data-tab="${t}"` : ''}`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')})
         + mini('tab-tile-swap',at,'Zmień encję','Zmień encję: {n}')
       : entity === 'entity:' ? mini('edit',`data-id="${id}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')}) : ''}${
       moveTo ? mini('own-sep-moveto',at,'Przenieś do…','Przenieś: {n}') : ''}${
@@ -9376,7 +9424,8 @@ class AuraDomu extends HTMLElement {
   // icon picker: any mdi: name can be typed, also one that is not on the list
   pickTyped(text) {
     const list = this.$('.pick-dialog')?.querySelector('.pick-list');
-    if (this.picking?.kind !== 'devicon' || !list) return;
+    const isIcon = this.picking?.kind === 'devicon' || this.picking?.kind === 'virtual-device' && this.picking?.id === 'icon';
+    if (!isIcon || !list) return;
     list.querySelector('[data-typed]')?.remove();
     const name = `mdi:${String(text).trim().toLowerCase().replace(/^mdi:/,'')}`;
     if (!OWN_ICON_MDI.test(name) || [...list.children].some(b=>b.dataset.val === name)) return;
@@ -9422,7 +9471,8 @@ class AuraDomu extends HTMLElement {
     }
     this.closePicker();
     // tylko wartość z aktualnej listy (pokój mógł w międzyczasie zniknąć), a ponowny wybór tego samego nic nie zapisuje
-    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val) && !(pick.kind === 'devicon' && OWN_ICON_MDI.test(val))) return;
+    const isIcon = pick.kind === 'devicon' || pick.kind === 'virtual-device' && pick.id === 'icon';
+    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val) && !(isIcon && OWN_ICON_MDI.test(val))) return;
     if (p.apply) { p.apply(val); return; }
     if (pick.kind === 'person-device') this.setPrefs(q=>{
       const key = personDevicePref(pick.id);
@@ -11312,7 +11362,7 @@ class AuraDomu extends HTMLElement {
     const title = T('Wirtualne urządzenia');
     const listing = rows.map(([id,d])=>{
       const room = this._hass?.areas?.[d.room];
-      return `<div class="f1-row">${icon(d.icon)}<div><b>${escapeHTML(d.name)}</b><small>${escapeHTML(room ? this.displayText(room.name || d.room) : T('Ten pokój nie istnieje'))}</small></div>
+      return `<div class="f1-row">${anyIcon(d.icon)}<div><b>${escapeHTML(d.name)}</b><small>${escapeHTML(room ? this.displayText(room.name || d.room) : T('Ten pokój nie istnieje'))}</small></div>
         ${manage ? `<button class="mini" data-act="virtual-edit" data-val="${escapeHTML(id)}" aria-haspopup="dialog">${T('Edytuj')}</button>` : ''}</div>`;
     }).join('');
     const message = available && this._hass?.connected !== false ? T('Wirtualne urządzenia zmienia tylko administrator.')
@@ -11346,7 +11396,8 @@ class AuraDomu extends HTMLElement {
     } else if (field === 'icon') {
       title = T('Ikona');
       value = d.icon;
-      options = [['device',T('Urządzenie'),icon('device')],...DEVICE_ICONS.map(([key,label])=>[key,T(label),icon(key)])];
+      const names = OWN_ICON_MDI.test(d.icon) && !OWN_MDI.includes(d.icon.slice(4)) ? [d.icon.slice(4),...OWN_MDI] : OWN_MDI;
+      options = [['device',T('Urządzenie'),icon('device')],...DEVICE_ICONS.map(([key,label])=>[key,T(label),icon(key)]),...names.map(n=>[`mdi:${n}`,n,ownIcon(`mdi:${n}`)])];
       apply = next=>{ d.icon = next; };
     } else {
       const index = /^row:\d+$/.test(field) ? Number(field.slice(4)) : -1;
@@ -11405,7 +11456,7 @@ class AuraDomu extends HTMLElement {
     };
     const pick = (field,label,disabled = false,glyph = '') => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${glyph}${escapeHTML(label)}</button>`;
     const roomLabel = area ? this.displayText(area.name || d.room) : d.room ? T('Ten pokój nie istnieje') : T('Wybierz pokój…');
-    const iconLabel = DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie';
+    const iconLabel = OWN_ICON_MDI.test(d.icon) ? d.icon : T(DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie');
     const rows = d.rows.map((row,i)=>`<div class="card-list"><div class="modes">
         ${pick(`row:${i}`,labelOf(row.entity))}${this.sectionArrows('ed-virtual',String(i),labelOf(row.entity),i,d.rows.length)}
         ${button('remove','Usuń',String(i),ed.saving)}</div>
@@ -11415,7 +11466,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list virtual-fields">
         <label class="ed-label">${T('Nazwa')}<input class="ed-input virtual-name" maxlength="${VIRTUAL_NAME_LIMIT}" value="${escapeHTML(d.name)}" autocomplete="off"${ed.saving ? ' disabled' : ''}></label>
         <p class="note-line">${T('Pokój')}</p>${pick('room',roomLabel)}
-        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel),false,icon(virtualIconOk(d.icon) ? d.icon : 'device'))}
+        <p class="note-line">${T('Ikona')}</p>${pick('icon',iconLabel,false,anyIcon(virtualIconOk(d.icon) ? d.icon : 'device'))}
         <p class="note-line">${T('Główny stan')}</p>${pick('status',d.status ? labelOf(d.status) : T('Brak'))}
         <button class="preset" data-act="ed-virtual-hide-unavailable" aria-pressed="${Boolean(d.hide_unavailable)}"${ed.saving ? ' disabled' : ''}>${escapeHTML(T('Ukryj niedostępne wiersze'))}</button>
         ${rows}${pick('add',T('Dodaj encję'),d.rows.length >= VIRTUAL_ROW_LIMIT)}
@@ -17278,6 +17329,42 @@ class AuraDomu extends HTMLElement {
     if (!device || !this.row(ed.id) || this.config?.popups === false) return escapeHTML(T('Brak odczytu'));
     return this.deviceCard(device,{detail:true});
   }
+  // #515 one row of a device with a control: a picker for select / input_select, − value + for number / input_number.
+  // A tap on the value opens the Home Assistant window, for a value far away. '' = no control for this entity
+  valueControl(row,label,preview = false) {
+    if (!available(row)) return '';
+    const head = `<div><span>${escapeHTML(label)}</span>`, id = escapeHTML(row.id);
+    if (['select','input_select'].includes(row.domain) && Array.isArray(row.attrs.options) && row.attrs.options.length) {
+      const pick = preview ? `<button class="pick vrow-pick" disabled><span>${escapeHTML(this.programLabel(row,row.state))}</span></button>` : this.pickButton('select','vrow-pick',row.id);
+      return pick && `${head}${pick}</div>`;
+    }
+    if (!['number','input_number'].includes(row.domain) || String(row.state).trim() === '' || !Number.isFinite(Number(row.state))) return '';
+    const now = this.numberTarget(row), digits = Math.max(decimals(now),decimals(row.attrs.step)), unit = row.attrs.unit_of_measurement;
+    // format() rounds to one decimal place; a step of 0.05 needs two
+    const text = digits > 1 ? `${numf({maximumFractionDigits:Math.min(digits,6)}).format(now)}${unit ? ` ${unit}` : ''}` : format(now,unit);
+    const btn = (dir,name,sign) => `<button class="mini vrow-ctl vrow-step" data-act="number-step" data-id="${id}" data-step="${dir}" aria-label="${escapeHTML(`${T(name)}: ${label}`)}" ${preview || numberStep(row.attrs,now,dir) === now ? 'disabled' : ''}>${sign}</button>`;
+    return `${head}<span class="vrow-num" role="group" aria-label="${escapeHTML(label)}">${btn(-1,'Mniej','−')}<button class="vrow-val" data-act="details" data-ha="1" data-id="${id}" aria-label="${escapeHTML(`${label}: ${text}`)}" aria-haspopup="dialog" ${preview ? 'disabled' : ''}>${escapeHTML(text)}</button>${btn(1,'Więcej','+')}</span></div>`;
+  }
+  // the value just set with − / +, until Home Assistant reports it
+  numberTarget(row) { const t = this.targets.get(row.id); return t && Date.now() - t.at <= 8000 ? t.value : Number(row.state); }
+  // quick taps on − and + send one value, like the target temperature
+  stepNumber(id,dir) {
+    const row = this.row(id);
+    if (!row || !['number','input_number'].includes(row.domain) || !available(row) || !Number.isFinite(Number(row.state)) || ![-1,1].includes(dir) || this.readOnly(id)) return;
+    const now = this.numberTarget(row), value = numberStep(row.attrs,now,dir), target = {value,at:Date.now()};
+    if (value === now) return;
+    this.targets.set(id,target);
+    this.queue();
+    this.tempTimers ||= new Map();
+    clearTimeout(this.tempTimers.get(id));
+    const settle = () => { if (this.targets.get(id) === target) { this.targets.delete(id); this.queue(); } };
+    this.tempTimers.set(id,setTimeout(async ()=>{
+      this.tempTimers.delete(id);
+      if (!available(this.row(id)) || !await this.call(`number:${id}`,row.domain,'set_value',{entity_id:id,value},'Home Assistant nie przyjął polecenia.')) { settle(); return; }
+      // a device may round the value: after a moment the reading from Home Assistant counts again
+      setTimeout(settle,3000);
+    },650));
+  }
   deviceCard(device,{editing = false,preview = false,detail = false} = {}) {
     // kosiarka bez encji lawn_mower (np. integracja wyłączona na zimę) zostaje zwykłą kartą ze `status`
     if (device.type === 'vacuum' || device.type === 'mower' && this.row(device.entity)?.domain === 'lawn_mower') return this.vacuumCard(device);
@@ -17307,12 +17394,8 @@ class AuraDomu extends HTMLElement {
           const sure = this.needsConfirm(row.id);
           return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${escapeHTML(row.id)}"${sure ? this.confirmAttrs(row.id) : ''} aria-label="${escapeHTML(`${rowLabel}: ${T('Start')}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`;
         }
-        if (['select','input_select'].includes(row.domain) && rowAvailable && Array.isArray(row.attrs.options) && row.attrs.options.length) {
-          const ctl = preview
-            ? `<button class="pick vrow-pick" disabled><span>${escapeHTML(this.programLabel(row,row.state))}</span></button>`
-            : this.pickButton('select','vrow-pick',row.id);
-          if (ctl) return `<div><span>${escapeHTML(rowLabel)}</span>${ctl}</div>`;
-        }
+        const ctl = this.valueControl(row,rowLabel,preview);
+        if (ctl) return ctl;
       }
       return line(rowLabel,available(row) ? this.stateText(row) : T('Brak odczytu'));
     };
@@ -17328,9 +17411,21 @@ class AuraDomu extends HTMLElement {
       const name = key === 'duration' && device.type === 'litter_box' ? 'Czas wizyty' : deviceLabels[key];
       return line(label || (name ? T(name) : key || this.labelFor(row)),text);
     };
+    // #515 rows written in YAML: a picker for a list and − / + for a number, the same as on a virtual device.
+    // View only devices and an appliance with hidden buttons keep the plain text
+    const fixed = hide.includes('controls') || [status,main].some(r=>r && this.readOnly(r.id));
+    const yamlRow = ({entity,label}) => {
+      const row = this.row(entity), own = typeof label === 'string' ? label.trim() : '', name = own || (row ? this.labelFor(row) : '');
+      // the program of an appliance has its own picker with Start; here one tap could start the oven
+      if (appliance && row?.domain === 'select' && [device.program,device.start].includes(row.id)) return '';
+      const ctl = row && !fixed && !this.readOnly(row.id) ? this.valueControl(row,name,preview) : '';
+      if (ctl) return ctl;
+      if (row?.domain !== 'select') return extraRow(entity,undefined,own);
+      return available(row) ? line(name,this.programLabel(row,row.state)) : appliance && (detail || !busy) ? '' : line(name,this.applianceState(row));
+    };
     const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(virtualRow).join('') : [
       ...Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string' && !hide.includes(key)).map(([key,id])=>extraRow(id,key)),
-      ...(Array.isArray(device.rows) ? listOf(device.rows).map(({entity,label})=>extraRow(entity,undefined,typeof label === 'string' ? label.trim() : '')) : []),
+      ...(Array.isArray(device.rows) ? listOf(device.rows).map(yamlRow) : []),
     ].join('');
     const viewOnly = appliance && status && this.readOnly(status.id);
     const problems = listOf(device.problems).map(item=>this.row(item.entity)).filter(row=>row?.state === 'on');
@@ -22456,14 +22551,20 @@ class AuraDomu extends HTMLElement {
 
   // Sun tile: the next event (sunrise at night, sunset by day) as the big time, the other one once below; each with its day,
   // because after sunset both times already belong to tomorrow and the sunrise shifts by a minute or so from day to day
-  sunTile(sun,night,row) {
+  sunTile(sun,night,row,now = Date.now()) {
     const ts = v => { const t = Date.parse(v); return v && Number.isFinite(t) ? t : null; };
     const rise = sun ? ts(sun.attrs.next_rising) : null, set = sun ? ts(sun.attrs.next_setting) : null;
     const day = t => { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('dziś') : d === 1 ? T('jutro') : dtf(loc(),{weekday:'short',timeZone:this._hass?.config?.time_zone}).format(t); };
     const [main,mainKey,other,otherKey] = night ? [rise,'Wschód',set,'Zachód'] : [set,'Zachód',rise,'Wschód'];
     const value = main == null ? '—' : this.time(main);
     const caption = main == null ? '' : `<span class="sun-when">${escapeHTML(`${T(mainKey)} ${day(main)}`)}</span>`;
-    const rows = other == null ? '' : `<div class="device-rows">${row(T(otherKey),`${day(other)} ${this.time(other)}`)}</div>`;
+    const shift = sun ? sunDayShift(this._hass?.config?.latitude ?? this._hass?.states?.['zone.home']?.attributes?.latitude,now) : null;
+    const shiftText = shift ? [Math.floor(shift.minutes / 60) && T('{n} godz.',{n:Math.floor(shift.minutes / 60)}),shift.minutes % 60 && T('{n} min',{n:shift.minutes % 60})].filter(Boolean).join(' ') : '';
+    const list = [
+      other != null && row(T(otherKey),`${day(other)} ${this.time(other)}`),
+      shift && row(T(shift.longer ? 'Dzień dłuższy od najkrótszego' : 'Dzień krótszy od najdłuższego'),shiftText),
+    ].filter(Boolean).join('');
+    const rows = list ? `<div class="device-rows">${list}</div>` : '';
     return `<article class="tile sun-tile"><span class="label">${icon(night ? 'moon' : 'sun')}${escapeHTML(T('Słońce'))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${caption}${rows}</div></article>`;
   }
 
@@ -26320,6 +26421,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'room-lights') void (button.dataset.cmd === 'off' ? this.roomLightsOff(id) : this.toggleRoom(id,ev));
     if (act === 'all-off') void this.allOff();
     if (act === 'temp') this.stepTemp(id,Number(step));
+    if (act === 'number-step') this.stepNumber(id,Number(step));
     if (act === 'scene') {
       // podwójne, przypadkowe stuknięcie nie jest potwierdzeniem (np. otwarcie bramy)
       if (this.actionConfirm(id) && (this.lockArm === `confirm:${id}` && ev.detail > 1 || !this.confirmTap(id))) this.queue();

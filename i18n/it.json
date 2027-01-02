@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "Menu e aspetto",
     "Ukryj tę zakładkę": "Nascondi questa scheda",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Nascosta: {n}. Ripristinala qui: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "disattiva, attiva, mostra, rimuovi scheda"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "disattiva, attiva, mostra, rimuovi scheda",
+    "Dzień dłuższy od najkrótszego": "Giorno più lungo del più corto",
+    "Dzień krótszy od najdłuższego": "Giorno più corto del più lungo"
   },
   "demo": {
     "Sufit": "Plafoniera",

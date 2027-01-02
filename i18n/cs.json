@@ -2328,7 +2328,9 @@
     "Menu i wygląd": "Menu a vzhled",
     "Ukryj tę zakładkę": "Skrýt tuto kartu",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Skryto: {n}. Vrátíte ji zde: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "vypnout, zapnout, schovat, zobrazit, odebrat kartu"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "vypnout, zapnout, schovat, zobrazit, odebrat kartu",
+    "Dzień dłuższy od najkrótszego": "Den delší než nejkratší",
+    "Dzień krótszy od najdłuższego": "Den kratší než nejdelší"
   },
   "demo": {
     "Sufit": "Stropní světlo",

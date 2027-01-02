@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Devices in YAML and virtual devices:** `select` and `input_select` rows now show a picker, and `number` and `input_number` rows show `−` and `+` buttons that follow `min`, `max` and `step` (tap the value to open it in Home Assistant).
+- **Virtual devices:** any `mdi:` icon can now be chosen or typed in the icon picker, just like on regular devices.
+- **Custom tabs and added tiles:** the tile button in Customise now says **Edit** instead of **Chips** (since it also changes the name and icon), and **Change entity** copies the chips to the new entity when it has none yet.
+- **Weather — Sun tile:** shows how much longer today is than the shortest day of the year (or shorter than the longest day after the summer solstice), calculated locally from Home Assistant’s latitude on both hemispheres and hidden without coordinates or in polar day/night.
+
 ## 0.48.0
 
 - **Back button on phones:** pressing Back while a window, picker, player, ring menu, camera full screen or expanded bottom menu is open now closes the topmost one and keeps the current page. Closing with X removes the extra history step cleanly.

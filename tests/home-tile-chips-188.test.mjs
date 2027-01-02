@@ -76,14 +76,14 @@ test('#188: zły zapis chipów jest odrzucany; okno urządzenia ma sekcję chip�
   assert.doesNotMatch(html['.aura-dialog'], /data-pick="chip"/);
 });
 
-test('#188: „Dostosuj” Domu: dodany kafelek ma przycisk „Chipy” obok strzałek i „Usuń”', () => {
+test('#188: „Dostosuj” Domu: dodany kafelek ma przycisk „Edytuj” obok strzałek i „Usuń”', () => {
   const {c} = setup();
   const {visible} = c.resolveTabGroup('home', [], {includeAdd:true});
   const item = visible.find(x => x.key === 'ent:sensor.next_departure');
   const out = c.wrapEditableTile('home', item, 0, 1, [item.key]);
-  assert.match(out, /data-act="edit" data-id="sensor\.next_departure"[^>]*>[\s\S]*Chipy/);
+  assert.match(out, /data-act="edit" data-id="sensor\.next_departure"[^>]*>[\s\S]*Edytuj/);
   assert.match(out, /data-act="tile-pick" data-tab="home" data-val="ent:sensor\.next_departure"/);
   // wbudowane kafelki nie dostają przycisku
   const own = c.wrapEditableTile('home', {key:'lights', label:'Światła', html:'<article class="tile"></article>', on:true}, 0, 1, ['lights']);
-  assert.doesNotMatch(own, /Chipy/);
+  assert.doesNotMatch(own, /data-act="edit"/);
 });

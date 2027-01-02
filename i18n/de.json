@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "Menü und Aussehen",
     "Ukryj tę zakładkę": "Diesen Tab ausblenden",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Ausgeblendet: {n}. Hier wieder einblenden: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "ausschalten, einschalten, verstecken, anzeigen, Tab entfernen"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "ausschalten, einschalten, verstecken, anzeigen, Tab entfernen",
+    "Dzień dłuższy od najkrótszego": "Tag länger als der kürzeste",
+    "Dzień krótszy od najdłuższego": "Tag kürzer als der längste"
   },
   "demo": {
     "Sufit": "Deckenlicht",

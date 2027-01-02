@@ -2323,7 +2323,9 @@
     "Menu i wygląd": "Menü és megjelenés",
     "Ukryj tę zakładkę": "Lap elrejtése",
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Elrejtve: {n}. Itt hozhatod vissza: {p}",
-    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "kikapcsolás, bekapcsolás, megjelenítés, lap eltávolítása"
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "kikapcsolás, bekapcsolás, megjelenítés, lap eltávolítása",
+    "Dzień dłuższy od najkrótszego": "Nappal hosszabb a legrövidebbnél",
+    "Dzień krótszy od najdłuższego": "Nappal rövidebb a leghosszabbnál"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",
