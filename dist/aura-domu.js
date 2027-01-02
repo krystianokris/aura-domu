@@ -15854,6 +15854,7 @@ class AuraDomu extends HTMLElement {
       state:this.popState(this.stateText(row),tone),
       controls:buttons || speed ? `<div class="pop-controls">${this.vacuumRoomsHTML(row,rooms)}${buttons ? `<div class="pop-lock-btns">${buttons}</div>` : ''}${speed}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
       info:this.popRows([
+        [T('Błąd'),this.robotProblem(row),true],
         [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
         bat && bat.id !== row.id ? [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)] : a.battery_level != null && [T('Bateria'),`${format(a.battery_level)}%`],
       ].filter(r=>r && r[1])),
@@ -17030,6 +17031,22 @@ class AuraDomu extends HTMLElement {
   }
   // odkurzacz: stan, bateria, moc ssania; Sprzątaj / Wstrzymaj / Do stacji (usługi vacuum.*)
   // kosiarka (lawn_mower.*) ma tę samą kartę: Koś / Wstrzymaj / Do stacji, inne nazwy usług i bity supported_features
+  // a robot in the error state: the reason from its own attribute or from the error sensor of the same device, any brand.
+  // A bare number is a code nobody can read, so it is left out
+  robotProblem(row) {
+    if (row?.state !== 'error') return '';
+    const said = v => { const t = String(v ?? '').trim(); return /^(|-|none|ok|unknown|unavailable|null|false|true|error|brak|no[_ ]?errors?|[\d.]+)$/i.test(t) ? '' : t.slice(0,160); };
+    for (const key of ['error','error_message','error_description']) if (typeof row.attrs[key] === 'string' && said(row.attrs[key])) return this.displayText(said(row.attrs[key]));
+    const reg = this._hass?.entities || {}, device = reg[row.id]?.device_id;
+    if (!device) return '';
+    for (const id of Object.keys(reg)) {
+      if (!id.startsWith('sensor.') || reg[id].device_id !== device) continue;
+      if (!/^(vacuum_|mower_|last_)?error(_message|_description)?$/.test(reg[id].translation_key || '') && !/_error(_message|_description)?$/.test(id)) continue;
+      const sensor = this.row(id);
+      if (sensor && available(sensor) && said(sensor.state)) return said(this.stateText(sensor));
+    }
+    return '';
+  }
   vacuumCard(device) {
     const row = this.row(device.entity);
     if (!row) return '';
@@ -17040,7 +17057,7 @@ class AuraDomu extends HTMLElement {
     const busy = [working,'returning'].includes(row.state);
     const status = a.status ? String(a.status) : '';
     const statusLabel = vacuumStatusLabels.get(status.trim().toLowerCase());
-    const bin = this.row(device.bin_full);
+    const bin = this.row(device.bin_full), problem = this.robotProblem(row);
     const binWarning = bin?.domain === 'binary_sensor' && bin.state === 'on' ? `<small class="warn">${escapeHTML(T('Kosz pełny'))}</small>` : '';
     const rows = [
       level && [T('Bateria'),level],
@@ -17058,7 +17075,7 @@ class AuraDomu extends HTMLElement {
     const mow = (svc,label,glyph,bit,ok = true) => this.vacuumCan(row,bit) ? this.vacuumButton(row,svc,label,glyph,ok) : '';
     const actions = !mower ? this.vacuumButtons(row) : (row.state === working ? mow('pause','Wstrzymaj','power',2) : mow('start_mowing','Koś','arrow',1)) + mow('dock','Do stacji','home',4,row.state !== 'docked' && row.state !== 'returning');
     return `<article class="tile${busy ? ' active' : ''}">${mower ? `<span class="label">${icon(deviceGlyph.mower)}${title}</span>` : `<button class="label blind-open" data-act="details" data-id="${id}" title="${id}">${icon(deviceGlyph.vacuum)}<span>${title}</span></button>`}
-      <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${binWarning}${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
+      <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${problem ? `<small class="warn">${escapeHTML(problem)}</small>` : ''}${binWarning}${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }
 
   // #385: rekuperator — tryb, bieg, Boost / Nieobecność, cztery temperatury powietrza, przepływy, bypass, GWC, filtr i alarmy.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Robot vacuum and lawn mower:** when the robot stops with an error, its tile says why, for example that the clean water tank is empty. It works with every robot that gives the reason to Home Assistant.
+
 ## 0.47.0
 
 - **Green for sockets and switches that are on (optional):** choose Aura or Green in Settings → Menu and appearance → This screen. Lights keep their warm colour, and Aura stays the default.
