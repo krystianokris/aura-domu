@@ -100,7 +100,7 @@ Still stuck? [Ask or report a problem](../../issues/new/choose). Please add your
 - **Everyday life:** calendar, tasks, shopping, bins, people, pets, media, Formula 1 and football.
 - **Your own tabs:** up to five, with your own tiles, icons and pictures.
 - **Every screen:** phone, computer and wall tablet, light and dark theme, full screen and a screensaver.
-- **19 languages.** Aura follows the language of your Home Assistant profile.
+- **20 languages.** Aura follows the language of your Home Assistant profile.
 
 | Rooms | Energy | Weather |
 |---|---|---|

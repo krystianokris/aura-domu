@@ -129,7 +129,7 @@ Więcej przykładów:
 | `persons_address` | `true` pokazuje ulicę i miasto na kartach Osób. Domyślnie wyłączone; także w Ustawienia → Dom → Osoby. |
 | `persons_since` | `true` dopisuje na kartach Osób, od kiedy osoba jest w danej strefie (*Poza domem od 08:25*). Domyślnie wyłączone. |
 | `people` | Domownicy do chipu na ekranie Dom (*W domu 3/4*) i na zakładce Ochrona; domyślnie wszystkie `person.*`; `people: false` je ukrywa. |
-| `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es` albo `hu`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
+| `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu`, `uk`, `bg` albo `zh-hans`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
 | `labels` | Opcjonalne tłumaczenia własnych nazw i opisów, np. `labels: {en: {Salon: Living room}}`. Kluczem jest dokładny oryginalny napis. Bez wpisu karta pokazuje oryginał. |
 | `load_font` | `false` wyłącza dołączoną czcionkę Inter Tight; Aura używa wtedy czcionki systemowej. Czcionka wczytuje się z Twojego Home Assistanta, nigdy z Google. |
 

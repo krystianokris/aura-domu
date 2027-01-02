@@ -123,7 +123,7 @@ rooms:
 | `persons_address` | `true` shows the street and town on the People cards. Off by default; also in Settings → Home → People. |
 | `persons_since` | `true` adds since when a person is in their zone to the People cards (*Away since 08:25*). Off by default. |
 | `people` | Household members for the Home chip (*At home 3/4*) and the Security tab; default: every `person.*`; `people: false` hides them. |
-| `language` | `en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es` or `hu`. Default: the language of your HA profile, or `en` if it is not available. A choice made in **Settings → Language** on a device wins over this. |
+| `language` | `en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es`, `hu`, `uk`, `bg` or `zh-hans`. Default: the language of your HA profile, or `en` if it is not available. A choice made in **Settings → Language** on a device wins over this. |
 | `labels` | Optional translations for your own names and descriptions. For example, `labels: {en: {Salon: Living room}}`. Use the exact original text as the key. Missing labels keep the original name. |
 | `load_font` | `false` disables the bundled Inter Tight font; Aura then uses the system font. The font is loaded from your Home Assistant, never from Google. |
 

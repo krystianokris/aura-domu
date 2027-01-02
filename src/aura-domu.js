@@ -2990,6 +2990,7 @@ const languageSettingsLabels = {
   sv:['Hantera fler språk','Installerar…','Aura använder engelska.'],
   th:['จัดการภาษาเพิ่มเติม','กำลังติดตั้ง…','Aura กำลังใช้ภาษาอังกฤษ'],
   uk:['Керувати іншими мовами','Установлення…','Aura використовує англійську мову.'],
+  'zh-hans':['管理更多语言','正在安装…','Aura 当前使用英语。'],
 };
 
 const languageCacheKey = code => 'aura-domu:language:' + code;
@@ -6155,7 +6156,10 @@ class AuraDomu extends HTMLElement {
       (LANGUAGE_CATALOG && !this._hass ? 'en' : navigator.language || 'en');
     const code = String(src).toLowerCase().replaceAll('_','-');
     const codes = langCodes();
-    return codes.find(k=>code === k) || codes.find(k=>code.startsWith(k+'-')) || 'en';
+    const match = codes.find(k=>code === k) || codes.find(k=>code.startsWith(k+'-'));
+    if (match) return match;
+    if ((code === 'zh-cn' || code === 'zh-sg') && codes.includes('zh-hans')) return 'zh-hans';
+    return 'en';
   }
   applyLang() {
     const pref = this.langPref();
@@ -6548,9 +6552,11 @@ class AuraDomu extends HTMLElement {
       if (tab === 'security' && this.securityActions()[id]) continue;
       const r = this.row(id), homeCamera = tab === 'home' && id.startsWith('camera.');
       if (homeCamera && r?.hidden) continue;
+      const roomId = tab.startsWith('room:') ? tab.slice(5) : '';
+      const sameRoom = Boolean(roomId && r && String(this.prefs().entities[id]?.room || r.room || '') === roomId);
       const html = homeCamera && r
         ? this.cameraTile({entity:id},'',false,'visible')
-        : this.customEntityTile(id,{hideArea:tc.noarea});
+        : this.customEntityTile(id,{hideArea:tc.noarea || sameRoom});
       if (html) items.push({key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,on:true,canShow:true,custom:!homeCamera,homeCamera});
     }
     if (includeAdd && tc.special) for (const [id,inst] of Object.entries(tc.special)) {
@@ -6691,7 +6697,7 @@ class AuraDomu extends HTMLElement {
       edit(q);
       home.tiles = q.ui.tab_tiles?.home || {};
     })) return;
-    if (own) this.ownSave(edit); else this.setPrefs(edit);
+    if (own) this.ownSave(edit); else this.setPrefs(edit,false,Boolean(actionOptions.direct));
   }
   // Customise edits a draft: nothing reaches HA before Done. An unfinished draft waits in this browser, one per page.
   pageScope() { return this.ui.page === 'room' ? `room:${this.ui.area}` : this.ui.page; }
@@ -7705,9 +7711,10 @@ class AuraDomu extends HTMLElement {
     const sub = !hideArea && row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '';
     if (row.domain === 'climate') return this.climateCard({entity:id});
     if (row.domain === 'water_heater') return this.waterCard({entity:id});
+    if (row.domain === 'camera') return this.cameraTile({entity:id,chips:this.tileChips(id)});
     { const w = this.wateringOf(id); if (w && !w.zones.includes(id) && !w.programs.includes(id)) return this.wateringCard(this.wateringDevice(w)); }
     if (row.domain === 'cover' && this.coverKindOf(row) === 'shade') return this.blindTile({entity:id},sub);
-    const glyph = this.prefs().entities[id]?.icon || glyphFor[row.domain] || 'device';
+    const glyph = this.prefs().entities[id]?.icon || classGlyph(row) || glyphFor[row.domain] || 'device';
     const isOn = row.state === 'on' || row.state === 'playing' || ['heating','cooling'].includes(row.attrs.hvac_action);
     const ro = this.readOnly(id);
     const canToggle = !ro && toggleDomains.has(row.domain) && ['on','off'].includes(row.state);
@@ -7729,7 +7736,8 @@ class AuraDomu extends HTMLElement {
       const n = Number(r.state), num = String(r.state).trim() !== '' && Number.isFinite(n);
       if (c.zero && num && n === 0) return '';
       const hot = c.warn === true && num && n > 0;
-      return `<span class="state-chip${hot ? ' hot' : ''}" title="${escapeHTML(this.labelFor(r))}">${icon(glyphFor[r.domain] || 'sensor')}${escapeHTML(`${hot ? '+' : ''}${this.stateText(r)}`)}</span>`;
+      const glyph = this.prefs().entities[r.id]?.icon || classGlyph(r) || glyphFor[r.domain] || 'sensor';
+      return `<span class="state-chip${hot ? ' hot' : ''}" title="${escapeHTML(this.labelFor(r))}">${anyIcon(glyph)}${escapeHTML(`${hot ? '+' : ''}${this.stateText(r)}`)}</span>`;
     }).join('');
     return out ? `<div class="chips tile-chips">${out}</div>` : '';
   }
@@ -21145,20 +21153,22 @@ class AuraDomu extends HTMLElement {
   // Aura fills in the same helper form as Home Assistant, so the group also works in automations and by voice
   cgBlinds() { return this.getModel().rows.filter(r=>r.domain === 'cover' && !r.hidden && !this.coverMemberIds(r).length && this.coverKindOf(r) === 'shade'); }
   cgGroups() { return this.getModel().rows.filter(r=>r.domain === 'cover' && this.coverMemberIds(r).length && this._hass?.entities?.[r.id]?.platform === 'group'); }
-  cgCan() { return this.ttAdmin() && typeof this._hass.callWS === 'function' && this._hass.connected !== false && this.cgBlinds().length > 1; }
+  cgCan(edit = false) { return this.ttAdmin() && typeof this._hass.callWS === 'function' && this._hass.connected !== false && (edit || this.cgBlinds().length > 1); }
   cgSettings() {
-    if (!this.cgCan()) return '';
-    const rows = this.cgGroups().map(r=>`<div class="f1-row">${icon('blinds')}<div><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(this.coverMemberIds(r).map(id=>{ const m = this.row(id); return m ? this.labelFor(m) : id; }).join(', '))}</small></div>
+    const canNew = this.cgCan(), groups = this.cgCan(true) ? this.cgGroups() : [];
+    if (!canNew && !groups.length) return '';
+    const rows = groups.map(r=>`<div class="f1-row">${icon('blinds')}<div><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(this.coverMemberIds(r).map(id=>{ const m = this.row(id); return m ? this.labelFor(m) : id; }).join(', '))}</small></div>
       <button class="mini" data-act="cg-edit" data-val="${escapeHTML(r.id)}" aria-haspopup="dialog">${T('Edytuj')}</button></div>`).join('');
-    return `<p class="note-line set-label">${escapeHTML(T('Grupy rolet'))}</p>${rows ? `<div class="card-list">${rows}</div>` : ''}
-      <div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>`;
+    return `<p class="note-line set-label">${escapeHTML(T('Grupy rolet'))}</p>${rows ? `<div class="card-list">${rows}</div>` : ''}${canNew ? `
+      <div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>` : ''}`;
   }
   cgOpen(id = '') {
-    if (!this.cgCan()) return;
+    if (!this.cgCan(Boolean(id))) return;
     const row = id && this.row(id);
     if (id && !this.coverMemberIds(row).length) return;
     const name = row ? String(row.attrs.friendly_name || row.name) : '';
-    this.openEditor({type:'covergroup',id,name,was:name,picked:new Set(row ? this.coverMemberIds(row) : []),tabs:new Set(id ? [] : ['covers'])});
+    const tabs = new Set(id ? ['home','covers'].filter(t=>this.tabCustom(t).add.includes(id)) : ['covers']);
+    this.openEditor({type:'covergroup',id,name,was:name,picked:new Set(row ? this.coverMemberIds(row) : []),tabs,hadTabs:new Set(tabs)});
   }
   cgDialog(ed) {
     const blinds = this.cgBlinds(), known = new Set(blinds.map(r=>r.id));
@@ -21173,7 +21183,7 @@ class AuraDomu extends HTMLElement {
       <label class="ed-label">${escapeHTML(T('Nazwa'))}<input class="ed-input cg-name" maxlength="80" autocomplete="off" value="${escapeHTML(ed.name)}"${off}></label>
       <p class="note-line">${escapeHTML(T('Rolety w grupie'))}</p>
       <div class="cg-list">${list.map(([id,name])=>`<button class="pick-opt" data-act="cg-pick" data-val="${escapeHTML(id)}" aria-pressed="${ed.picked.has(id)}"${off}><span>${escapeHTML(name)}</span></button>`).join('')}</div>
-      ${ed.id ? '' : `<p class="note-line">${escapeHTML(T('Pokaż kafelek grupy'))}</p><div class="modes">${[['home','Dom'],['covers','Rolety']].map(([tab,label])=>`<button class="preset" data-act="cg-tab" data-val="${tab}" aria-pressed="${ed.tabs.has(tab)}"${off}>${escapeHTML(T(label))}</button>`).join('')}</div>`}
+      <p class="note-line">${escapeHTML(T('Pokaż kafelek grupy'))}</p><div class="modes">${[['home','Dom'],['covers','Rolety']].map(([tab,label])=>`<button class="preset" data-act="cg-tab" data-val="${tab}" aria-pressed="${ed.tabs.has(tab)}"${off}>${escapeHTML(T(label))}</button>`).join('')}</div>
       ${ed.err ? `<p class="note-line tt-err" role="alert">${escapeHTML(ed.err)}</p>` : ''}
       <div class="ed-actions"><button class="mini" data-act="ed-close">${T('Zamknij')}</button><button class="mini" data-act="cg-save"${off}>${escapeHTML(T(ed.busy ? 'Chwilę…' : 'Zapisz'))}</button></div>`;
   }
@@ -21187,7 +21197,7 @@ class AuraDomu extends HTMLElement {
   }
   async cgSave() {
     const ed = this.editing, hass = this._hass;
-    if (ed?.type !== 'covergroup' || ed.busy || !this.cgCan()) return;
+    if (ed?.type !== 'covergroup' || ed.busy || !this.cgCan(Boolean(ed.id))) return;
     this.cgRead(ed);
     const name = ed.name.trim(), entities = [...ed.picked];
     ed.err = !name ? T('Wpisz nazwę.') : entities.length < 2 ? T('Wybierz co najmniej 2 rolety.') : '';
@@ -21203,8 +21213,19 @@ class AuraDomu extends HTMLElement {
       return;
     }
     // the group exists from here on: a tile that could not be added never makes a second group
-    if (made) for (const tab of ed.tabs) this.editTabTile(tab,'add',made);
-    if (this.editing === ed) this.$('.aura-dialog')?.close?.();
+    const target = ed.id || made, d = this.activeDraft();
+    const put = (tab,act,key) => d && !(d.scope === tab && d.changes.has(`tab-edit\u0000${tab}`))
+      ? this.editTabTile(tab,act,key,[],1,{direct:true}) : this.editTabTile(tab,act,key);
+    if (target) {
+      if (ed.id) {
+        for (const tab of ['home','covers']) {
+          const want = ed.tabs.has(tab), had = ed.hadTabs?.has(tab);
+          if (want && !had) put(tab,'add',target);
+          else if (!want && had) put(tab,'remove',`ent:${target}`);
+        }
+      } else for (const tab of ed.tabs) put(tab,'add',target);
+    }
+    if (this.editing === ed) this.closeEditor();
     this.toast(ed.id ? T('Zapisano') : T('Dodano: {n}',{n:name}));
     this.queue();
   }

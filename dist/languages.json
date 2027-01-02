@@ -112,5 +112,11 @@
     "name": "Українська",
     "filename": "language-uk-a39b4982dd6f45b6.json",
     "checksum": "a39b4982dd6f45b6a1f9752842cec906478e3c6a98726d7d19e8eeef7e11116a"
+  },
+  {
+    "code": "zh-hans",
+    "name": "简体中文",
+    "filename": "language-zh-hans-7f98d8854da23a2e.json",
+    "checksum": "7f98d8854da23a2eea3503a09bceb7642c9791fb2988c8f6eed6f257678df201"
   }
 ]

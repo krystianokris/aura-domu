@@ -100,7 +100,7 @@ Dalej nie działa? [Zapytaj albo zgłoś problem](../../issues/new/choose). Poda
 - **Na co dzień:** kalendarz, zadania, zakupy, kosze, domownicy, zwierzęta, multimedia, Formuła 1 i piłka nożna.
 - **Własne zakładki:** do pięciu, z własnymi kafelkami, ikonami i obrazkami.
 - **Każdy ekran:** telefon, komputer i tablet na ścianie, jasny i ciemny motyw, pełny ekran i wygaszacz.
-- **19 języków.** Aura korzysta z języka profilu w Home Assistancie.
+- **20 języków.** Aura korzysta z języka profilu w Home Assistancie.
 
 | Pokoje | Energia | Pogoda |
 |---|---|---|

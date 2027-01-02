@@ -135,6 +135,55 @@ test('only an administrator can make groups', () => {
   assert.equal(c.editing,null);
 });
 
+test('#494: saving from Blinds Customise keeps tiles even after Cancel, and editing can change Home / Blinds', async () => {
+  const hass = makeHass({language:'en',entities:[...two(),{...group(['cover.a','cover.b']),platform:'group'}]});
+  hass.user = {...hass.user,is_admin:true};
+  hass.callApi = async (_m,path,data) => {
+    if (path === 'config/config_entries/flow') return {type:'menu',flow_id:'F',menu_options:['cover']};
+    if (path === 'config/config_entries/flow/F') return data?.next_step_id ? {type:'form',flow_id:'F',step_id:'cover'} : {type:'create_entry',result:{entry_id:'E1'}};
+    if (path === 'config/config_entries/options/flow') return {type:'form',flow_id:'O',data_schema:[{name:'entities'},{name:'hide_members',default:false}]};
+    return {type:'create_entry'};
+  };
+  hass.callWS = async msg => {
+    if (msg.type === 'config/entity_registry/list') return [{entity_id:'cover.kitchen_blinds',config_entry_id:'E1'}];
+    if (msg.type === 'config/entity_registry/get') return {entity_id:msg.entity_id,config_entry_id:'E1'};
+    return {};
+  };
+  const c = cardWith(hass,{});
+  c.cgWait = 0; c.toast = () => {}; c.renderEditor = () => {}; c.openEditor = ed => { c.editing = ed; }; c.queue = () => {};
+  // live Blinds Customise draft is active
+  c.ui.page = 'covers'; c.tabEdit = 'covers'; c.openDraft('covers');
+  c.cgOpen(); c.editing.name = 'Kitchen blinds';
+  c.cgPick('picked','cover.a'); c.cgPick('picked','cover.b'); c.cgPick('tabs','home');
+  await c.cgSave();
+  c.closeDraft('covers'); // Cancel in Customise must not drop the saved group tiles
+  assert.ok(c.tabCustom('covers').add.includes('cover.kitchen_blinds'));
+  assert.ok(c.tabCustom('home').add.includes('cover.kitchen_blinds'));
+
+  // editing an existing group shows Home / Blinds toggles and applies changes
+  c.editTabTile('covers','add','cover.group');
+  c.cgOpen('cover.group');
+  const html = c.cgDialog(c.editing);
+  assert.match(html,/data-act="cg-tab" data-val="home" aria-pressed="false"/);
+  assert.match(html,/data-act="cg-tab" data-val="covers" aria-pressed="true"/);
+  c.cgPick('tabs','home');
+  c.cgPick('tabs','covers');
+  await c.cgSave();
+  assert.ok(c.tabCustom('home').add.includes('cover.group'));
+  assert.ok(!c.tabCustom('covers').add.includes('cover.group'));
+  clearTimeout(c.prefsTimer);
+});
+
+test('#494: an existing group stays editable even when its member blinds are hidden', () => {
+  const {c} = admin([...two(),{...group(['cover.a','cover.b']),platform:'group'}]);
+  c.setPrefs(p=>{ p.entities['cover.a'] = {hidden:true}; p.entities['cover.b'] = {hidden:true}; });
+  clearTimeout(c.prefsTimer);
+  assert.match(c.cgSettings(),/data-act="cg-edit" data-val="cover\.group"/);
+  assert.doesNotMatch(c.cgSettings(),/data-act="cg-new"/);
+  c.cgOpen('cover.group');
+  assert.equal(c.editing?.id,'cover.group');
+});
+
 // #502, #503: commands for a group look at the covers inside it
 const wired = entities => {
   const c = card(entities), calls = [];
